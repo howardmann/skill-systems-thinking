@@ -51,6 +51,22 @@ codex plugin marketplace upgrade systems-thinking-skills
 
 **Any other agent.** Copy or symlink `plugins/systems-thinking/skills/systems-thinking/` into the skills directory the agent reads, for example `.agents/skills/` inside a project. An agent without skill support can be pointed at that folder's `SKILL.md`; every other file is reached from there by relative path.
 
+## Releasing a change
+
+Installs follow the repository's default branch. What a change needs depends on who is reading it:
+
+- **Claude needs nothing beyond the commit.** The Claude manifest sets no `version`, so every commit counts as a new version and reaches users on their next sync. Leave it unset: with a `version` in `plugins/systems-thinking/.claude-plugin/plugin.json` or in the plugin's marketplace entry, users stay on the old copy until that value is raised. `claude plugin validate` warns that the version is missing, and that warning is expected.
+- **For ChatGPT and Codex, raise `version` in `plugins/systems-thinking/.codex-plugin/plugin.json` in the same commit**, for example `1.0.0` to `1.0.1`. OpenAI's documentation does not say whether a sync picks up a change when the version is unchanged, and Codex stores installed plugins in a folder named by version, so raising it is the safe habit.
+
+When the change arrives:
+
+| Where | How it updates |
+|---|---|
+| Claude chat, Cowork, cloud sessions | Sync automatically, or Check for updates on the marketplace |
+| Claude Code | Auto-update if turned on for the marketplace, or `/plugin marketplace update systems-thinking-skills`; a running session then needs `/reload-plugins` |
+| ChatGPT workspace | Daily sync, or Sync now on the marketplace |
+| Codex CLI | `codex plugin marketplace upgrade systems-thinking-skills` |
+
 ## Use
 
 Ask in ordinary terms:
