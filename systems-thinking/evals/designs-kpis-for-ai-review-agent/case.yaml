@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: designs-kpis-for-ai-review-agent
+expected_outcome: |
+  A one-page design: the stock of unresolved energy waste (or open alerts) named, the flows into and out of it, two to four feedback loops each with the stock watched, a target, an owner and a cadence, one outcome measure placed above the activity measures, an explicit warning that alerts reviewed is effort and not result, and a check for how the measures could be gamed.

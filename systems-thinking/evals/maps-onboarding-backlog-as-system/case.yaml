@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: maps-onboarding-backlog-as-system
+expected_outcome: |
+  A proportionate systems analysis of the onboarding queue: the queue named as a stock with its inflow (8-10 signed a month) and outflow (about 6 completed), the feedback loops that do and do not exist, a stock-and-flow diagram in Mermaid, a small set of measures with targets and owners, the quarterly contractor recognised as a symptomatic fix that leaves the structure unchanged, vendor point lists treated as a delay or limiting factor outside the team's control, no more than three interventions, and a statement of how the change would be tested.
