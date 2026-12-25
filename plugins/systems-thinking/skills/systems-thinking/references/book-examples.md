@@ -44,9 +44,9 @@ Where to find the book's own example for a concept. Each row lists the examples 
 | 1. Transcending Paradigms | Staying unattached to any paradigm; ● Caveat that closes the list | `book-examples-leverage-points.md` |
 | Guidelines for living in a world of systems (Chapter 7) | Get the Beat of the System: New Hampshire growth and taxes; ● Expose Your Mental Models to the Light of Day; ● Honor, Respect, and Distribute Information: the Toxic Release Inventory; ● Use Language with Care and Enrich It with Systems Concepts: 'productivity' without 'resilience'; ● Pay Attention to What Is Important, Not Just What Is Quantifiable: prejudice in a firm's model; Make Feedback Policies for Feedback Systems: Carter's gasoline tax; ● Go for the Good of the Whole; ● Listen to the Wisdom of the System: the local market in Guatemala; ● Locate Responsibility in the System: Dartmouth's centrally controlled thermostats; ● Stay Humble—Stay a Learner; Celebrate Complexity; ● Expand Time Horizons: interest rates, payback periods and discount rates; ● Defy the Disciplines; ● Expand the Boundary of Caring: the company and its workers; ● Don’t Erode the Goal of Goodness | `book-examples-guidelines.md` |
 
-## Examples to reach for first
+## The book's most developed examples
 
-Use these first when illustrating an analysis:
+These are worked through at length in the book:
 
 - **Car dealership inventory** (delays and oscillation; reacting faster makes it worse, reacting more gently damps it): `book-examples-concepts.md` › Delays and oscillation; Chapter 2, Figures 29 to 36.
 - **Capital and investment** (a reinforcing loop of output reinvested, limited by depreciation): `book-examples-concepts.md` › Reinforcing loops; Chapter 1, Figure 14 and Chapter 2, Figure 27.

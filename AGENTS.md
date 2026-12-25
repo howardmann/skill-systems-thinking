@@ -1,12 +1,17 @@
 # Working in this repository
 
-This repository is a plugin marketplace. Installs on Claude, ChatGPT and Codex follow its default branch, so a commit there is a release.
+This repository is a plugin marketplace. Installs on Claude, ChatGPT and Codex follow its default branch, so a merge to `main` is a release.
 
 ## Releasing
 
-- When a commit changes anything under `plugins/systems-thinking/`, raise the patch `version` in `plugins/systems-thinking/.codex-plugin/plugin.json` in the same commit. ChatGPT and Codex may keep serving their cached copy otherwise.
-- Do not add a `version` to `plugins/systems-thinking/.claude-plugin/plugin.json` or to the plugin's entry in `.claude-plugin/marketplace.json`. With none set, Claude treats each commit as a new version. A fixed version would hold users on the old copy until it is raised.
-- Run `claude plugin validate .` before pushing. The one expected warning is the missing version in the Claude manifest.
-- Push to the default branch. If the default branch is not `main`, keep the two at the same commit.
+- Every change merged to `main` raises `version` in both `plugins/systems-thinking/.claude-plugin/plugin.json` and `plugins/systems-thinking/.codex-plugin/plugin.json`, to the same value. Claude delivers a change only when the version differs, and the number is how anyone tells which release an install is on.
+- Raise the last number for a correction, the middle one for new or changed guidance, and the first for a change to the elements or the layout.
+- Keep the version in the two plugin manifests only. Do not add one to the marketplace files.
+- Run `claude plugin validate .` before pushing.
+- If the default branch is not `main`, keep the two at the same commit.
 
-The README's "Releasing a change" section explains the reasons and how each surface picks up an update.
+## Content
+
+- `core-concepts.md` has been reviewed by the owner. Do not change it unless asked.
+- The skill gives the agent a vocabulary and leaves the thinking to it. Avoid adding rules about what may be said, cited or used as an example.
+- Say each thing once. `core-concepts.md` defines the terms and the elements; other files point to it.

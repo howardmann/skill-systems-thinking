@@ -1,6 +1,6 @@
 # Measures and targets
 
-For the cases where someone needs measures, targets or SLAs designed or reviewed. Once the stocks, flows and loops are named, the measures follow from the structure. Text in curly quotes is verbatim from the book.
+For the cases where someone needs measures, targets or SLAs designed or reviewed. Once the stocks, flows and loops are named, the measures follow from the structure.
 
 ## What to measure
 
@@ -76,14 +76,6 @@ The first three are system traps from Chapter 5 (see `system-traps.md`); the fou
 | The target is quietly relaxed after each miss | Drift to low performance | Hold the standard absolute, or benchmark against the best result achieved |
 | Only what is easy to count gets managed | Chapter 7: pay attention to what is important, not just what is quantifiable | Name the unmeasured quality explicitly and review it in words |
 
-## One way to lay measures out
+## Laying measures out
 
-When a table of measures is useful, this layout works: the outcome first, then a row for each stock that carries a target. The rows are the worked example's, and thresholds belong to the case in hand.
-
-| Measure | Kind | Target | Owner | Cadence | If off target |
-|---|---|---|---|---|---|
-| Priority actions completed in the month | Outcome | 80% | Manager | Monthly | Report, escalate backlog, adjust the loops |
-| Unassigned priority alerts older than 7 days | Stock with a target | 0 | Engineer on triage | Weekly | Assign or escalate the ownership gap |
-| Priority actions older than 30 days without update | Stock with a target | 0 | Agent follows up, engineer reviews | Monthly | Follow up on each one |
-
-Section 7 of `worked-example-ai-governance-stack.md` shows a shorter form of this table.
+When a table helps, put the outcome first, then one row for each stock that carries a target, with columns for the measure, its target, the owner, the cadence and what happens when it is off target. Section 7 of `worked-example-ai-governance-stack.md` has one.

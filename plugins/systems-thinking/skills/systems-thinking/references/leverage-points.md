@@ -2,7 +2,7 @@
 
 Chapter 6 of *Thinking in Systems* (`thinking-in-systems/06-leverage-points.md`) ranks twelve places to intervene in a system, from least to most effective. Use it to check whether a proposed change is working on the structure or only on its settings.
 
-Text in curly quotes is verbatim from the book. The "In operations" lines are this skill's application.
+The order is a guide, not a law. The book says of it: “It is a tentative list and its order is slithery.”
 
 ## How to use the list
 
