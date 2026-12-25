@@ -50,22 +50,27 @@ The elements are explained in `diagram-elements.md`. What to notice:
 The same structure in Mermaid:
 
 ```mermaid
-flowchart LR
-  na([New alerts]) ==> ua[Unassigned alerts] ==> nact([New actions]) ==> oa[Open actions] ==> ra([Resolve actions]) ==> res[Resolved actions]
-  ua ==> a7([Ages past 7 days]) ==> s7["Unassigned P1-2 alerts > 7d<br/>◎ target 0 · weekly"]:::target
-  oa ==> a30([No update for 30 days]) ==> s30["Stale P1-2 actions > 30d<br/>◎ target 0 · monthly"]:::target
-  rcs([Reassign to CS team]) ==> scs["Actions assigned to CS team > 2d<br/>◎ target 0 · weekly"]:::target
-  s7 -.-> d1{"CSE<br/>triage"}
-  d1 == "assigns an owner" ==> nact
-  s30 -.-> d2{"AI Agent<br/>+ CSE"}
-  d2 == "follows up" ==> ra
-  oa -. "requiring support" .-> d3{"AI Agent<br/>review"}
-  res -. "linked alerts still in fault, or requiring support" .-> d3
-  d3 == "reopens, reassigns" ==> rcs
-  scs -.-> d4{"CSE"}
-  d4 == "resolves" ==> ra
-  d4 == "reassigns" ==> oa
-  classDef target fill:#f6d5d5,stroke-width:4px,color:#111;
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#ffffff", "primaryBorderColor": "#1b1f2a", "primaryTextColor": "#1b1f2a", "lineColor": "#1b1f2a", "edgeLabelBackground": "#ffffff", "clusterBkg": "#ffffff", "clusterBorder": "#9aa0a6"}, "flowchart": {"curve": "linear"}}}%%
+flowchart TB
+  subgraph canvas[" "]
+    direction TB
+    na([New alerts]) ==> ua[Unassigned alerts] ==> nact([New actions]) ==> oa[Open actions] ==> ra([Resolve actions]) ==> res[Resolved actions]
+    ua ==> a7([Ages past 7 days]) ==> s7["Unassigned P1-2 alerts > 7d<br/><b>◎ target 0 · weekly</b>"]:::target
+    oa ==> a30([No update for 30 days]) ==> s30["Stale P1-2 actions > 30d<br/><b>◎ target 0 · monthly</b>"]:::target
+    rcs([Reassign to CS team]) ==> scs["Actions assigned to CS team > 2d<br/><b>◎ target 0 · weekly</b>"]:::target
+    s7 -.-> d1{"CSE<br/>triage"}
+    d1 == "assigns an owner" ==> nact
+    s30 -.-> d2{"AI Agent<br/>+ CSE"}
+    d2 == "follows up" ==> ra
+    oa -. "requiring support" .-> d3{"AI Agent<br/>review"}
+    res -. "linked alerts still in fault, or requiring support" .-> d3
+    d3 == "reopens, reassigns" ==> rcs
+    scs -.-> d4{"CSE"}
+    d4 == "resolves" ==> ra
+    d4 == "reassigns" ==> oa
+  end
+  style canvas fill:#ffffff,stroke:none
+  classDef target fill:#f6d5d5,stroke:#1b1f2a,stroke-width:4px;
 ```
 
 ## 5. The decision points

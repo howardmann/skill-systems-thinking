@@ -107,10 +107,14 @@ Stocks change over time through the actions of a **flow**. Flows are filling and
 ![Figure 1](figures/fig-01.png)
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#ffffff", "primaryBorderColor": "#1b1f2a", "primaryTextColor": "#1b1f2a", "lineColor": "#1b1f2a", "edgeLabelBackground": "#ffffff", "clusterBkg": "#ffffff", "clusterBorder": "#9aa0a6"}, "flowchart": {"curve": "linear"}}}%%
 flowchart LR
-  src((☁)) ==> inflow([inflow]) ==> stock[stock]:::stock ==> outflow([outflow]) ==> sink((☁))
-  classDef stock stroke-width:2px;
-  classDef aux fill:none,stroke:none;
+  subgraph canvas[" "]
+    direction LR
+    src((☁)):::outside ==> inflow([inflow]) ==> stock[stock] ==> outflow([outflow]) ==> sink((☁)):::outside
+  end
+  style canvas fill:#ffffff,stroke:none
+  classDef outside stroke-dasharray:3 3;
 ```
 
 **Figure 1. How to read stock-and-flow diagrams.** In this book, stocks are shown as boxes, and flows as arrow-headed “pipes” leading into or out of the stocks. The small T on each flow signifies a “faucet;” it can be turned higher or lower, on or off. The “clouds” stand for wherever the flows come from and go to—the sources and sinks that are being ignored for the purposes of the present discussion.
@@ -120,10 +124,14 @@ For example, an underground mineral deposit is a stock, out of which comes a flo
 ![Figure 2](figures/fig-02.png)
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#ffffff", "primaryBorderColor": "#1b1f2a", "primaryTextColor": "#1b1f2a", "lineColor": "#1b1f2a", "edgeLabelBackground": "#ffffff", "clusterBkg": "#ffffff", "clusterBorder": "#9aa0a6"}, "flowchart": {"curve": "linear"}}}%%
 flowchart LR
-  deposit[mineral deposit]:::stock ==> mining([mining]) ==> sink((☁))
-  classDef stock stroke-width:2px;
-  classDef aux fill:none,stroke:none;
+  subgraph canvas[" "]
+    direction LR
+    deposit[mineral deposit] ==> mining([mining]) ==> sink((☁)):::outside
+  end
+  style canvas fill:#ffffff,stroke:none
+  classDef outside stroke-dasharray:3 3;
 ```
 
 **Figure 2.** A stock of minerals depleted by mining.
@@ -133,13 +141,17 @@ Water in a reservoir behind a dam is a stock, into which flow rain and river wat
 ![Figure 3](figures/fig-03.png)
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#ffffff", "primaryBorderColor": "#1b1f2a", "primaryTextColor": "#1b1f2a", "lineColor": "#1b1f2a", "edgeLabelBackground": "#ffffff", "clusterBkg": "#ffffff", "clusterBorder": "#9aa0a6"}, "flowchart": {"curve": "linear"}}}%%
 flowchart LR
-  s1((☁)) ==> rain([rain]) ==> res[water in reservoir]:::stock
-  s2((☁)) ==> river([river inflow]) ==> res
-  res ==> evap([evaporation]) ==> k1((☁))
-  res ==> dis([discharge]) ==> k2((☁))
-  classDef stock stroke-width:2px;
-  classDef aux fill:none,stroke:none;
+  subgraph canvas[" "]
+    direction LR
+    s1((☁)):::outside ==> rain([rain]) ==> res[water in reservoir]
+    s2((☁)):::outside ==> river([river inflow]) ==> res
+    res ==> evap([evaporation]) ==> k1((☁)):::outside
+    res ==> dis([discharge]) ==> k2((☁)):::outside
+  end
+  style canvas fill:#ffffff,stroke:none
+  classDef outside stroke-dasharray:3 3;
 ```
 
 **Figure 3.** A stock of water in a reservoir with multiple inflows and outflows.
@@ -149,12 +161,16 @@ The volume of wood in the living trees in a forest is a stock. Its inflow is the
 ![Figure 4](figures/fig-04.png)
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#ffffff", "primaryBorderColor": "#1b1f2a", "primaryTextColor": "#1b1f2a", "lineColor": "#1b1f2a", "edgeLabelBackground": "#ffffff", "clusterBkg": "#ffffff", "clusterBorder": "#9aa0a6"}, "flowchart": {"curve": "linear"}}}%%
 flowchart LR
-  s((☁)) ==> growth([tree growth]) ==> trees[wood in living trees]:::stock
-  trees ==> logging([logging]) ==> lumber[lumber inventory]:::stock ==> sales([lumber sales]) ==> k2((☁))
-  trees ==> deaths([tree deaths]) ==> k1((☁))
-  classDef stock stroke-width:2px;
-  classDef aux fill:none,stroke:none;
+  subgraph canvas[" "]
+    direction LR
+    s((☁)):::outside ==> growth([tree growth]) ==> trees[wood in living trees]
+    trees ==> logging([logging]) ==> lumber[lumber inventory] ==> sales([lumber sales]) ==> k2((☁)):::outside
+    trees ==> deaths([tree deaths]) ==> k1((☁)):::outside
+  end
+  style canvas fill:#ffffff,stroke:none
+  classDef outside stroke-dasharray:3 3;
 ```
 
 **Figure 4.** A stock of lumber linked to a stock of trees in a forest.
@@ -164,10 +180,14 @@ If you understand the **dynamics** of stocks and flows—their behavior over tim
 ![Figure 5](figures/fig-05.png)
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#ffffff", "primaryBorderColor": "#1b1f2a", "primaryTextColor": "#1b1f2a", "lineColor": "#1b1f2a", "edgeLabelBackground": "#ffffff", "clusterBkg": "#ffffff", "clusterBorder": "#9aa0a6"}, "flowchart": {"curve": "linear"}}}%%
 flowchart LR
-  src((☁)) ==> inflow([inflow]) ==> tub[water in tub]:::stock ==> outflow([outflow]) ==> sink((☁))
-  classDef stock stroke-width:2px;
-  classDef aux fill:none,stroke:none;
+  subgraph canvas[" "]
+    direction LR
+    src((☁)):::outside ==> inflow([inflow]) ==> tub[water in tub] ==> outflow([outflow]) ==> sink((☁)):::outside
+  end
+  style canvas fill:#ffffff,stroke:none
+  classDef outside stroke-dasharray:3 3;
 ```
 
 **Figure 5.** The structure of a bathtub system—one stock with one inflow and one outflow.
@@ -249,19 +269,23 @@ Feedback loops can cause stocks to maintain their level within a range or grow o
 ![Figure 8](figures/fig-08.png)
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#ffffff", "primaryBorderColor": "#1b1f2a", "primaryTextColor": "#1b1f2a", "lineColor": "#1b1f2a", "edgeLabelBackground": "#ffffff", "clusterBkg": "#ffffff", "clusterBorder": "#9aa0a6"}, "flowchart": {"curve": "linear"}}}%%
 flowchart LR
-  subgraph A["stock adjusts its inflow"]
+  subgraph canvas[" "]
     direction LR
-    s((☁)) ==> inflow([inflow]) ==> stockA[stock]:::stock
-    stockA -. information link .-> inflow
+    subgraph A["stock adjusts its inflow"]
+      direction LR
+      s((☁)):::outside ==> inflow([inflow]) ==> stockA[stock]
+      stockA -. information link .-> inflow
+    end
+    subgraph B["stock adjusts its outflow"]
+      direction LR
+      stockB[stock] ==> outflow([outflow]) ==> k((☁)):::outside
+      stockB -. information link .-> outflow
+    end
   end
-  subgraph B["stock adjusts its outflow"]
-    direction LR
-    stockB[stock]:::stock ==> outflow([outflow]) ==> k((☁))
-    stockB -. information link .-> outflow
-  end
-  classDef stock stroke-width:2px;
-  classDef aux fill:none,stroke:none;
+  style canvas fill:#ffffff,stroke:none
+  classDef outside stroke-dasharray:3 3;
 ```
 
 **Figure 8.** How to read a stock-and-flow diagram with feedback loops. Each diagram distinguishes the stock, the flow that changes the stock, and the information link (shown as a thin, curved arrow) that directs the action. It emphasizes that action or change always proceeds through adjusting flows.
@@ -279,14 +303,19 @@ If you’re a coffee drinker, when you feel your energy level run low, you may g
 ![Figure 9](figures/fig-09.png)
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#ffffff", "primaryBorderColor": "#1b1f2a", "primaryTextColor": "#1b1f2a", "lineColor": "#1b1f2a", "edgeLabelBackground": "#ffffff", "clusterBkg": "#ffffff", "clusterBorder": "#9aa0a6"}, "flowchart": {"curve": "linear"}}}%%
 flowchart LR
-  stored[stored energy in body]:::stock ==> mob([metabolic mobilization of energy]) ==> avail[energy available for work]:::stock ==> spend([energy expenditure]) ==> k((☁))
-  avail -.-> disc(discrepancy):::aux
-  desired(desired energy level):::aux -.-> disc
-  disc -.-> coffee(coffee intake):::aux
-  coffee -. B .-> mob
-  classDef stock stroke-width:2px;
-  classDef aux fill:none,stroke:none;
+  subgraph canvas[" "]
+    direction LR
+    stored[stored energy in body] ==> mob([metabolic mobilization of energy]) ==> avail[energy available for work] ==> spend([energy expenditure]) ==> k((☁)):::outside
+    avail -.-> disc(discrepancy):::plain
+    desired(desired energy level):::plain -.-> disc
+    disc -.-> coffee(coffee intake):::plain
+    coffee -. B .-> mob
+  end
+  style canvas fill:#ffffff,stroke:none
+  classDef outside stroke-dasharray:3 3;
+  classDef plain fill:none,stroke:none;
 ```
 
 **Figure 9.** Energy level of a coffee drinker.
@@ -302,23 +331,28 @@ Here’s another balancing feedback loop that involves coffee, but one that work
 ![Figure 10](figures/fig-10.png)
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#ffffff", "primaryBorderColor": "#1b1f2a", "primaryTextColor": "#1b1f2a", "lineColor": "#1b1f2a", "edgeLabelBackground": "#ffffff", "clusterBkg": "#ffffff", "clusterBorder": "#9aa0a6"}, "flowchart": {"curve": "linear"}}}%%
 flowchart LR
-  subgraph C["cooling"]
+  subgraph canvas[" "]
     direction LR
-    hot[coffee temperature]:::stock ==> cooling([cooling]) ==> k((☁))
-    hot -.-> d1(discrepancy):::aux
-    room1(room temperature):::aux -.-> d1
-    d1 -. B .-> cooling
+    subgraph C["cooling"]
+      direction LR
+      hot[coffee temperature] ==> cooling([cooling]) ==> k((☁)):::outside
+      hot -.-> d1(discrepancy):::plain
+      room1(room temperature):::plain -.-> d1
+      d1 -. B .-> cooling
+    end
+    subgraph H["warming"]
+      direction LR
+      s((☁)):::outside ==> heating([heating]) ==> cold[coffee temperature]
+      cold -.-> d2(discrepancy):::plain
+      room2(room temperature):::plain -.-> d2
+      d2 -. B .-> heating
+    end
   end
-  subgraph H["warming"]
-    direction LR
-    s((☁)) ==> heating([heating]) ==> cold[coffee temperature]:::stock
-    cold -.-> d2(discrepancy):::aux
-    room2(room temperature):::aux -.-> d2
-    d2 -. B .-> heating
-  end
-  classDef stock stroke-width:2px;
-  classDef aux fill:none,stroke:none;
+  style canvas fill:#ffffff,stroke:none
+  classDef outside stroke-dasharray:3 3;
+  classDef plain fill:none,stroke:none;
 ```
 
 **Figure 10.** A cup of coffee cooling (*left*) or warming (*right*).
@@ -360,12 +394,17 @@ Reinforcing loops are found wherever a system element has the ability to reprodu
 ![Figure 12](figures/fig-12.png)
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#ffffff", "primaryBorderColor": "#1b1f2a", "primaryTextColor": "#1b1f2a", "lineColor": "#1b1f2a", "edgeLabelBackground": "#ffffff", "clusterBkg": "#ffffff", "clusterBorder": "#9aa0a6"}, "flowchart": {"curve": "linear"}}}%%
 flowchart LR
-  s((☁)) ==> interest([interest added]) ==> money[money in bank account]:::stock
-  money -. R .-> interest
-  rate(interest rate):::aux -.-> interest
-  classDef stock stroke-width:2px;
-  classDef aux fill:none,stroke:none;
+  subgraph canvas[" "]
+    direction LR
+    s((☁)):::outside ==> interest([interest added]) ==> money[money in bank account]
+    money -. R .-> interest
+    rate(interest rate):::plain -.-> interest
+  end
+  style canvas fill:#ffffff,stroke:none
+  classDef outside stroke-dasharray:3 3;
+  classDef plain fill:none,stroke:none;
 ```
 
 **Figure 12.** Interest-bearing bank account.
@@ -385,13 +424,18 @@ In Figure 14, the more machines and factories (collectively called “capital”
 ![Figure 14](figures/fig-14.png)
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#ffffff", "primaryBorderColor": "#1b1f2a", "primaryTextColor": "#1b1f2a", "lineColor": "#1b1f2a", "edgeLabelBackground": "#ffffff", "clusterBkg": "#ffffff", "clusterBorder": "#9aa0a6"}, "flowchart": {"curve": "linear"}}}%%
 flowchart LR
-  s((☁)) ==> inv([investment]) ==> capital[capital]:::stock
-  capital -.-> output(output):::aux
-  output -. R .-> inv
-  frac(fraction of output invested):::aux -.-> inv
-  classDef stock stroke-width:2px;
-  classDef aux fill:none,stroke:none;
+  subgraph canvas[" "]
+    direction LR
+    s((☁)):::outside ==> inv([investment]) ==> capital[capital]
+    capital -.-> output(output):::plain
+    output -. R .-> inv
+    frac(fraction of output invested):::plain -.-> inv
+  end
+  style canvas fill:#ffffff,stroke:none
+  classDef outside stroke-dasharray:3 3;
+  classDef plain fill:none,stroke:none;
 ```
 
 **Figure 14.** Reinvestment in capital.

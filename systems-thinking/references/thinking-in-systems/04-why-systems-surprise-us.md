@@ -157,10 +157,14 @@ Whether it is important to keep track of raw materials or consumers’ home stoc
 ![Figure 47](figures/fig-47.png)
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#ffffff", "primaryBorderColor": "#1b1f2a", "primaryTextColor": "#1b1f2a", "lineColor": "#1b1f2a", "edgeLabelBackground": "#ffffff", "clusterBkg": "#ffffff", "clusterBorder": "#9aa0a6"}, "flowchart": {"curve": "linear"}}}%%
 flowchart LR
-  s((☁)) ==> proc([raw materials processing]) ==> raw[raw materials]:::stock ==> prod([production]) ==> inv[inventory]:::stock ==> sales([sales]) ==> home[consumers' home stocks]:::stock ==> discard([depreciation or discard]) ==> k((☁))
-  classDef stock stroke-width:2px;
-  classDef aux fill:none,stroke:none;
+  subgraph canvas[" "]
+    direction LR
+    s((☁)):::outside ==> proc([raw materials processing]) ==> raw[raw materials] ==> prod([production]) ==> inv[inventory] ==> sales([sales]) ==> home[consumers' home stocks] ==> discard([depreciation or discard]) ==> k((☁)):::outside
+  end
+  style canvas fill:#ffffff,stroke:none
+  classDef outside stroke-dasharray:3 3;
 ```
 
 **Figure 47.** Revealing some of the stocks behind the clouds.
@@ -176,10 +180,14 @@ Which is not to say that every model, mental or computer, has to follow each con
 ![Figure 48](figures/fig-48.png)
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#ffffff", "primaryBorderColor": "#1b1f2a", "primaryTextColor": "#1b1f2a", "lineColor": "#1b1f2a", "edgeLabelBackground": "#ffffff", "clusterBkg": "#ffffff", "clusterBorder": "#9aa0a6"}, "flowchart": {"curve": "linear"}}}%%
 flowchart LR
-  s((☁)) ==> births([births]) ==> pop[population]:::stock ==> deaths([deaths]) ==> k((☁))
-  classDef stock stroke-width:2px;
-  classDef aux fill:none,stroke:none;
+  subgraph canvas[" "]
+    direction LR
+    s((☁)):::outside ==> births([births]) ==> pop[population] ==> deaths([deaths]) ==> k((☁)):::outside
+  end
+  style canvas fill:#ffffff,stroke:none
+  classDef outside stroke-dasharray:3 3;
 ```
 
 **Figure 48.** More clouds.
@@ -207,14 +215,18 @@ Ideally, we would have the mental flexibility to find the appropriate boundary f
 ![Figure 49](figures/fig-49.png)
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#ffffff", "primaryBorderColor": "#1b1f2a", "primaryTextColor": "#1b1f2a", "lineColor": "#1b1f2a", "edgeLabelBackground": "#ffffff", "clusterBkg": "#ffffff", "clusterBorder": "#9aa0a6"}, "flowchart": {"curve": "linear"}}}%%
 flowchart LR
-  s1((☁)) ==> sent([new sentences]) ==> jail[criminals in jail]:::stock ==> done([sentence completion]) ==> k1((☁))
-  s2((☁)) ==> newrods([new fuel rods]) ==> rods[fuel rods in nuclear power plants]:::stock ==> repl([fuel rod replacements]) ==> k2((☁))
-  s3((☁)) ==> layoff([layoff rate]) ==> unemp[registered unemployed]:::stock
-  unemp ==> hiring([hiring rate]) ==> k3((☁))
-  unemp ==> lapse([registration lapses]) ==> k4((☁))
-  classDef stock stroke-width:2px;
-  classDef aux fill:none,stroke:none;
+  subgraph canvas[" "]
+    direction LR
+    s1((☁)):::outside ==> sent([new sentences]) ==> jail[criminals in jail] ==> done([sentence completion]) ==> k1((☁)):::outside
+    s2((☁)):::outside ==> newrods([new fuel rods]) ==> rods[fuel rods in nuclear power plants] ==> repl([fuel rod replacements]) ==> k2((☁)):::outside
+    s3((☁)):::outside ==> layoff([layoff rate]) ==> unemp[registered unemployed]
+    unemp ==> hiring([hiring rate]) ==> k3((☁)):::outside
+    unemp ==> lapse([registration lapses]) ==> k4((☁)):::outside
+  end
+  style canvas fill:#ffffff,stroke:none
+  classDef outside stroke-dasharray:3 3;
 ```
 
 **Figure 49.** Examples of more clouds. These are systems in which a boundary or cloud should not stop you from thinking beyond the borders of the system, but start you thinking beyond those borders. What is driving the supply of people being given new sentences? Where do the fuel rods go after replacement? What happens to an unemployed person whose registration for unemployment lapses?

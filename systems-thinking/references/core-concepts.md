@@ -47,10 +47,14 @@ A stock is what you could count if time stopped: inventory, backlog, cash, headc
 The supply chain in the same notation:
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#ffffff", "primaryBorderColor": "#1b1f2a", "primaryTextColor": "#1b1f2a", "lineColor": "#1b1f2a", "edgeLabelBackground": "#ffffff", "clusterBkg": "#ffffff", "clusterBorder": "#9aa0a6"}, "flowchart": {"curve": "linear"}}}%%
 flowchart LR
-  src((☁)) ==> make([production]) ==> dist[distributor inventory]:::stock ==> ship([shipments]) ==> shop[retail inventory]:::stock ==> sales([sales]) ==> sink((☁))
-  classDef stock stroke-width:2px;
-  classDef aux fill:none,stroke:none;
+  subgraph canvas[" "]
+    direction LR
+    src((☁)):::outside ==> make([production]) ==> dist[distributor inventory] ==> ship([shipments]) ==> shop[retail inventory] ==> sales([sales]) ==> sink((☁)):::outside
+  end
+  style canvas fill:#ffffff,stroke:none
+  classDef outside stroke-dasharray:3 3;
 ```
 
 - “Stocks act as delays or buffers or shock absorbers in systems.”
@@ -67,10 +71,14 @@ Flows are rates: arrivals, completions, hires, departures, spend. People watch i
 **Example: building a workforce.** A company can grow its headcount by hiring more, or by losing fewer people to quitting and firing. Both raise the stock, and the book points out that the two strategies can have very different costs.
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#ffffff", "primaryBorderColor": "#1b1f2a", "primaryTextColor": "#1b1f2a", "lineColor": "#1b1f2a", "edgeLabelBackground": "#ffffff", "clusterBkg": "#ffffff", "clusterBorder": "#9aa0a6"}, "flowchart": {"curve": "linear"}}}%%
 flowchart LR
-  src((☁)) ==> hire([hiring]) ==> staff[workforce]:::stock ==> leave([quitting and firing]) ==> sink((☁))
-  classDef stock stroke-width:2px;
-  classDef aux fill:none,stroke:none;
+  subgraph canvas[" "]
+    direction LR
+    src((☁)):::outside ==> hire([hiring]) ==> staff[workforce] ==> leave([quitting and firing]) ==> sink((☁)):::outside
+  end
+  style canvas fill:#ffffff,stroke:none
+  classDef outside stroke-dasharray:3 3;
 ```
 
 A stock can have several of each. The book's reservoir:
@@ -126,12 +134,17 @@ If any of the three is missing, the loop is open and the stock is unmanaged.
 The checking account, drawn with this skill's elements:
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#ffffff", "primaryBorderColor": "#1b1f2a", "primaryTextColor": "#1b1f2a", "lineColor": "#1b1f2a", "edgeLabelBackground": "#ffffff", "clusterBkg": "#ffffff", "clusterBorder": "#9aa0a6"}, "flowchart": {"curve": "linear"}}}%%
 flowchart LR
-  src((☁)) ==> earn([earnings]) ==> cash["cash in account<br/>◎ target: a comfortable balance"]:::target ==> spend([spending]) ==> sink((☁))
-  cash -. "balance" .-> you{"You<br/>each statement"}
-  you == "work more or fewer hours" ==> earn
-  classDef target fill:#f6d5d5,stroke-width:4px,color:#111;
-  classDef aux fill:none,stroke:none;
+  subgraph canvas[" "]
+    direction LR
+    src((☁)):::outside ==> earn([earnings]) ==> cash["cash in account<br/><b>◎ target: a comfortable balance</b>"]:::target ==> spend([spending]) ==> sink((☁)):::outside
+    cash -. "balance" .-> you{"You<br/>each statement"}
+    you == "work more or fewer hours" ==> earn
+  end
+  style canvas fill:#ffffff,stroke:none
+  classDef target fill:#f6d5d5,stroke:#1b1f2a,stroke-width:4px;
+  classDef outside stroke-dasharray:3 3;
 ```
 
 - Feedback cannot fix the past: “The information delivered by a feedback loop—even nonphysical feedback—can affect only future behavior; it can’t deliver a signal fast enough to correct behavior that drove the current feedback.”
@@ -153,14 +166,20 @@ A balancing loop pulls a stock toward a goal: a thermostat, a reorder point, an 
 With this skill's elements:
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#ffffff", "primaryBorderColor": "#1b1f2a", "primaryTextColor": "#1b1f2a", "lineColor": "#1b1f2a", "edgeLabelBackground": "#ffffff", "clusterBkg": "#ffffff", "clusterBorder": "#9aa0a6"}, "flowchart": {"curve": "linear"}}}%%
 flowchart LR
-  s((☁)) ==> furnace([heat from furnace]) ==> room["room temperature<br/>◎ target: thermostat setting"]:::target ==> leak([heat to outside]) ==> k((☁))
-  room -. "reading" .-> t{"Thermostat"}
-  t == "furnace on or off" ==> furnace
-  room -. "the warmer than outside, the faster it leaks" .-> leak
-  outside(outside temperature):::aux -.-> leak
-  classDef target fill:#f6d5d5,stroke-width:4px,color:#111;
-  classDef aux fill:none,stroke:none;
+  subgraph canvas[" "]
+    direction LR
+    s((☁)):::outside ==> furnace([heat from furnace]) ==> room["room temperature<br/><b>◎ target: thermostat setting</b>"]:::target ==> leak([heat to outside]) ==> k((☁)):::outside
+    room -. "reading" .-> t{"Thermostat"}
+    t == "furnace on or off" ==> furnace
+    room -. "the warmer than outside, the faster it leaks" .-> leak
+    outside(outside temperature):::plain -.-> leak
+  end
+  style canvas fill:#ffffff,stroke:none
+  classDef target fill:#f6d5d5,stroke:#1b1f2a,stroke-width:4px;
+  classDef outside stroke-dasharray:3 3;
+  classDef plain fill:none,stroke:none;
 ```
 
 - The goal has to allow for everything else acting on the stock: “A stock-maintaining balancing feedback loop must have its goal set appropriately to compensate for draining or inflowing processes that affect that stock. Otherwise, the feedback process will fall short of or exceed the target for the stock.”
@@ -189,12 +208,17 @@ The book's first balancing loop shows the goal and the discrepancy as named part
 With this skill's elements:
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#ffffff", "primaryBorderColor": "#1b1f2a", "primaryTextColor": "#1b1f2a", "lineColor": "#1b1f2a", "edgeLabelBackground": "#ffffff", "clusterBkg": "#ffffff", "clusterBorder": "#9aa0a6"}, "flowchart": {"curve": "linear"}}}%%
 flowchart LR
-  stored[stored energy in body] ==> mob([metabolic mobilization of energy]) ==> avail["energy available for work<br/>◎ target: desired energy level"]:::target ==> spend([energy expenditure]) ==> k((☁))
-  avail -. "how tired" .-> you{"The coffee drinker"}
-  you == "drinks coffee" ==> mob
-  classDef target fill:#f6d5d5,stroke-width:4px,color:#111;
-  classDef aux fill:none,stroke:none;
+  subgraph canvas[" "]
+    direction LR
+    stored[stored energy in body] ==> mob([metabolic mobilization of energy]) ==> avail["energy available for work<br/><b>◎ target: desired energy level</b>"]:::target ==> spend([energy expenditure]) ==> k((☁)):::outside
+    avail -. "how tired" .-> you{"The coffee drinker"}
+    you == "drinks coffee" ==> mob
+  end
+  style canvas fill:#ffffff,stroke:none
+  classDef target fill:#f6d5d5,stroke:#1b1f2a,stroke-width:4px;
+  classDef outside stroke-dasharray:3 3;
 ```
 
 - *Source:* `01-the-basics.md` › Stabilizing Loops—Balancing Feedback, Figure 9; `02-a-brief-visit-to-the-systems-zoo.md` › A Stock with Two Competing Balancing Loops—a Thermostat
@@ -214,12 +238,17 @@ More leads to more: interest on savings, capital that produces output that is re
 With this skill's elements:
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#ffffff", "primaryBorderColor": "#1b1f2a", "primaryTextColor": "#1b1f2a", "lineColor": "#1b1f2a", "edgeLabelBackground": "#ffffff", "clusterBkg": "#ffffff", "clusterBorder": "#9aa0a6"}, "flowchart": {"curve": "linear"}}}%%
 flowchart LR
-  s((☁)) ==> inv([investment]) ==> capital[capital]
-  capital -. "↻ feeds itself: more capital, more output to reinvest" .-> inv
-  frac(fraction of output invested):::aux -.-> inv
-  classDef target fill:#f6d5d5,stroke-width:4px,color:#111;
-  classDef aux fill:none,stroke:none;
+  subgraph canvas[" "]
+    direction LR
+    s((☁)):::outside ==> inv([investment]) ==> capital[capital]
+    capital -. "↻ feeds itself: more capital, more output to reinvest" .-> inv
+    frac(fraction of output invested):::plain -.-> inv
+  end
+  style canvas fill:#ffffff,stroke:none
+  classDef outside stroke-dasharray:3 3;
+  classDef plain fill:none,stroke:none;
 ```
 
 A reinforcing loop grows by a percentage, so it doubles on a schedule. The book's shortcut: doubling time is about 70 divided by the growth rate in percent. $100 at 7% doubles in 10 years; at 5% it takes 14.
@@ -243,14 +272,19 @@ Growth that levels off, or a stable system that suddenly runs away, is usually o
 With this skill's elements:
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#ffffff", "primaryBorderColor": "#1b1f2a", "primaryTextColor": "#1b1f2a", "lineColor": "#1b1f2a", "edgeLabelBackground": "#ffffff", "clusterBkg": "#ffffff", "clusterBorder": "#9aa0a6"}, "flowchart": {"curve": "linear"}}}%%
 flowchart LR
-  s((☁)) ==> inv([investment]) ==> capital[capital stock] ==> dep([depreciation]) ==> k((☁))
-  capital -. "↻ feeds itself: more capital, more output to reinvest" .-> inv
-  frac(investment fraction):::aux -.-> inv
-  capital -. "the more capital, the more wears out" .-> dep
-  life(capital lifetime):::aux -.-> dep
-  classDef target fill:#f6d5d5,stroke-width:4px,color:#111;
-  classDef aux fill:none,stroke:none;
+  subgraph canvas[" "]
+    direction LR
+    s((☁)):::outside ==> inv([investment]) ==> capital[capital stock] ==> dep([depreciation]) ==> k((☁)):::outside
+    capital -. "↻ feeds itself: more capital, more output to reinvest" .-> inv
+    frac(investment fraction):::plain -.-> inv
+    capital -. "the more capital, the more wears out" .-> dep
+    life(capital lifetime):::plain -.-> dep
+  end
+  style canvas fill:#ffffff,stroke:none
+  classDef outside stroke-dasharray:3 3;
+  classDef plain fill:none,stroke:none;
 ```
 
 The thermostat shows the same shift over a day: on a very cold night the leak overwhelms the furnace and the room cools with the heating full on; as the outside warms the furnace loop takes over again.
@@ -272,14 +306,20 @@ Delays sit in perceiving a change, deciding to respond, and the response taking 
 With this skill's elements:
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#ffffff", "primaryBorderColor": "#1b1f2a", "primaryTextColor": "#1b1f2a", "lineColor": "#1b1f2a", "edgeLabelBackground": "#ffffff", "clusterBkg": "#ffffff", "clusterBorder": "#9aa0a6"}, "flowchart": {"curve": "linear"}}}%%
 flowchart LR
-  s((☁)) ==> deliveries([deliveries]) ==> lot["inventory of cars on the lot<br/>◎ target: ten days of sales"]:::target ==> sales([sales]) ==> k((☁))
-  demand(customer demand):::aux -.-> sales
-  lot -. "cars on the lot" .-> dealer{"The dealer"}
-  sales -. "recent sales ⏱ averaged" .-> dealer
-  dealer == "orders to factory ⏱ delivery" ==> deliveries
-  classDef target fill:#f6d5d5,stroke-width:4px,color:#111;
-  classDef aux fill:none,stroke:none;
+  subgraph canvas[" "]
+    direction LR
+    s((☁)):::outside ==> deliveries([deliveries]) ==> lot["inventory of cars on the lot<br/><b>◎ target: ten days of sales</b>"]:::target ==> sales([sales]) ==> k((☁)):::outside
+    demand(customer demand):::plain -.-> sales
+    lot -. "cars on the lot" .-> dealer{"The dealer"}
+    sales -. "recent sales ⏱ averaged" .-> dealer
+    dealer == "orders to factory ⏱ delivery" ==> deliveries
+  end
+  style canvas fill:#ffffff,stroke:none
+  classDef target fill:#f6d5d5,stroke:#1b1f2a,stroke-width:4px;
+  classDef outside stroke-dasharray:3 3;
+  classDef plain fill:none,stroke:none;
 ```
 
 When sales rise by 10 percent and stay there:
@@ -339,13 +379,18 @@ Subsystems nested in larger systems reduce the information any one part must han
 **Example: the two watchmakers.** Hora and Tempus both made watches of about a thousand parts. Tempus assembled each watch in one piece, and it fell apart whenever he was interrupted. Hora built stable subassemblies of about ten elements, combined ten of those into larger assemblies and ten of those into a watch, so an interruption cost him only the piece in hand. Hora prospered. Stable intermediate forms are what let complex systems be built and survive.
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#ffffff", "primaryBorderColor": "#1b1f2a", "primaryTextColor": "#1b1f2a", "lineColor": "#1b1f2a", "edgeLabelBackground": "#ffffff", "clusterBkg": "#ffffff", "clusterBorder": "#9aa0a6"}, "flowchart": {"curve": "linear"}}}%%
 flowchart TB
-  whole[Whole system: the company] --> a[Subsystem: division]
-  whole --> b[Subsystem: division]
-  a --> a1[Team]
-  a --> a2[Team]
-  b --> b1[Team]
-  b --> b2[Team]
+  subgraph canvas[" "]
+    direction TB
+    whole[Whole system: the company] --> a[Subsystem: division]
+    whole --> b[Subsystem: division]
+    a --> a1[Team]
+    a --> a2[Team]
+    b --> b1[Team]
+    b --> b2[Team]
+  end
+  style canvas fill:#ffffff,stroke:none
 ```
 
 Suboptimization in the book is the team member who cares more for personal glory than for the team winning, and the corporation that bribes a government for its own advantage. Overcontrol is the coach who interferes with a good player's on-the-spot judgement.
@@ -362,9 +407,14 @@ Suboptimization in the book is the team member who cares more for personal glory
 Three levels of explanation. Explanations at the event level invite blame and one-off fixes; explanations at the structure level show what to change.
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#ffffff", "primaryBorderColor": "#1b1f2a", "primaryTextColor": "#1b1f2a", "lineColor": "#1b1f2a", "edgeLabelBackground": "#ffffff", "clusterBkg": "#ffffff", "clusterBorder": "#9aa0a6"}, "flowchart": {"curve": "linear"}}}%%
 flowchart TB
-  e["Events: what happened today"] --> b["Behaviour: the pattern over months or years"]
-  b --> s["Structure: the stocks, flows and loops that produce the pattern"]
+  subgraph canvas[" "]
+    direction TB
+    e["Events: what happened today"] --> b["Behaviour: the pattern over months or years"]
+    b --> s["Structure: the stocks, flows and loops that produce the pattern"]
+  end
+  style canvas fill:#ffffff,stroke:none
 ```
 
 **Example: a company losing market share.** The event-level explanation is whatever a competitor just did. The book's reading is that competitors are there to pick up the advantage but rarely cause the loss; the company produces it, at least in part, through its own policies. Its other example is the nightly news explaining each day's stock-market move by another event (the dollar, an election), which gives no ability to change anything.
@@ -400,10 +450,14 @@ The clouds in a diagram mark where you chose to stop looking. Draw the boundary 
 **Example: behind the car dealer's clouds.** In the dealership diagram cars arrive from a cloud and leave into one. Behind the first cloud are raw materials, processing and production; behind the second are the stocks consumers hold and eventually discard.
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#ffffff", "primaryBorderColor": "#1b1f2a", "primaryTextColor": "#1b1f2a", "lineColor": "#1b1f2a", "edgeLabelBackground": "#ffffff", "clusterBkg": "#ffffff", "clusterBorder": "#9aa0a6"}, "flowchart": {"curve": "linear"}}}%%
 flowchart LR
-  c1((☁)) ==> del([deliveries]) ==> lot[inventory of cars on the lot]:::stock ==> sales([sales]) ==> c2((☁))
-  classDef stock stroke-width:2px;
-  classDef aux fill:none,stroke:none;
+  subgraph canvas[" "]
+    direction LR
+    c1((☁)):::outside ==> del([deliveries]) ==> lot[inventory of cars on the lot] ==> sales([sales]) ==> c2((☁)):::outside
+  end
+  style canvas fill:#ffffff,stroke:none
+  classDef outside stroke-dasharray:3 3;
 ```
 
 ![Book, Figure 47](thinking-in-systems/figures/fig-47.png)
@@ -411,10 +465,14 @@ flowchart LR
 *Book, Figure 47: some of the stocks behind the clouds.*
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#ffffff", "primaryBorderColor": "#1b1f2a", "primaryTextColor": "#1b1f2a", "lineColor": "#1b1f2a", "edgeLabelBackground": "#ffffff", "clusterBkg": "#ffffff", "clusterBorder": "#9aa0a6"}, "flowchart": {"curve": "linear"}}}%%
 flowchart LR
-  s((☁)) ==> proc([raw materials processing]) ==> raw[raw materials]:::stock ==> prod([production]) ==> inv[inventory]:::stock ==> sales([sales]) ==> home[consumers' home stocks]:::stock ==> discard([depreciation or discard]) ==> k((☁))
-  classDef stock stroke-width:2px;
-  classDef aux fill:none,stroke:none;
+  subgraph canvas[" "]
+    direction LR
+    s((☁)):::outside ==> proc([raw materials processing]) ==> raw[raw materials] ==> prod([production]) ==> inv[inventory] ==> sales([sales]) ==> home[consumers' home stocks] ==> discard([depreciation or discard]) ==> k((☁)):::outside
+  end
+  style canvas fill:#ffffff,stroke:none
+  classDef outside stroke-dasharray:3 3;
 ```
 
 Whether the wider chain matters depends on the question. The book warns against both errors: a boundary too narrow (highways built to relieve traffic that attract housing along their length) and one too wide (diagrams that connect everything to everything).
@@ -431,11 +489,16 @@ Adding more of what is already plentiful does nothing. Growth itself changes whi
 **Example: a fast-growing company.** In Jay Forrester's corporate-growth model the limit moves each time the company removes one:
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#ffffff", "primaryBorderColor": "#1b1f2a", "primaryTextColor": "#1b1f2a", "lineColor": "#1b1f2a", "edgeLabelBackground": "#ffffff", "clusterBkg": "#ffffff", "clusterBorder": "#9aa0a6"}, "flowchart": {"curve": "linear"}}}%%
 flowchart TB
-  l1["Sales win orders faster than the factory can fill them: delivery delays lose customers"] --> f1([Expand production capacity])
-  f1 --> l2["Hiring in a hurry, training too little: poor quality loses customers"]
-  l2 --> f2([Invest in worker training])
-  f2 --> l3["Quality improves, orders pour in: order fulfilment and record keeping clog"]
+  subgraph canvas[" "]
+    direction TB
+    l1["Sales win orders faster than the factory can fill them: delivery delays lose customers"] --> f1([Expand production capacity])
+    f1 --> l2["Hiring in a hurry, training too little: poor quality loses customers"]
+    l2 --> f2([Invest in worker training])
+    f2 --> l3["Quality improves, orders pour in: order fulfilment and record keeping clog"]
+  end
+  style canvas fill:#ffffff,stroke:none
 ```
 
 "And so forth," the book says. Its conclusion is that there will always be limits, and that managers who do not choose and enforce their own will have them imposed.
@@ -452,9 +515,14 @@ People act sensibly on the information, incentives and pressures in front of the
 **Example: the critic in the manager's seat.** Move someone into a position they used to criticise and they meet its information flows, incentives and pressures, and will most likely behave as their predecessors did. Business people over- and under-invest for the same reason: none of them knows what the others plan or what customers will buy.
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#ffffff", "primaryBorderColor": "#1b1f2a", "primaryTextColor": "#1b1f2a", "lineColor": "#1b1f2a", "edgeLabelBackground": "#ffffff", "clusterBkg": "#ffffff", "clusterBorder": "#9aa0a6"}, "flowchart": {"curve": "linear"}}}%%
 flowchart LR
-  pos["What the position can see, is rewarded for and is pressed by"] --> dec([Decisions that are sensible from there]) --> res[Result for the whole system]
-  res -. "often invisible from the position" .-> pos
+  subgraph canvas[" "]
+    direction LR
+    pos["What the position can see, is rewarded for and is pressed by"] --> dec([Decisions that are sensible from there]) --> res[Result for the whole system]
+    res -. "often invisible from the position" .-> pos
+  end
+  style canvas fill:#ffffff,stroke:none
 ```
 
 The book's remedy is to change the position's information. In a Dutch suburb of near-identical houses, families whose electricity meter was in the front hall used less than those whose meter was in the basement.

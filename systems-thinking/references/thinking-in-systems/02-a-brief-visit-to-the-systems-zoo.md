@@ -23,16 +23,21 @@ One example of such a system is the thermostat mechanism that regulates the heat
 ![Figure 15](figures/fig-15.png)
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#ffffff", "primaryBorderColor": "#1b1f2a", "primaryTextColor": "#1b1f2a", "lineColor": "#1b1f2a", "edgeLabelBackground": "#ffffff", "clusterBkg": "#ffffff", "clusterBorder": "#9aa0a6"}, "flowchart": {"curve": "linear"}}}%%
 flowchart LR
-  s((☁)) ==> furnace([heat from furnace]) ==> room[room temperature]:::stock ==> leak([heat to outside]) ==> k((☁))
-  setting(thermostat setting):::aux -.-> gap1(discrepancy between desired and actual room temperatures):::aux
-  room -.-> gap1
-  gap1 -. B .-> furnace
-  room -.-> gap2(discrepancy between inside and outside temperatures):::aux
-  outside(outside temperature):::aux -.-> gap2
-  gap2 -. B .-> leak
-  classDef stock stroke-width:2px;
-  classDef aux fill:none,stroke:none;
+  subgraph canvas[" "]
+    direction LR
+    s((☁)):::outside ==> furnace([heat from furnace]) ==> room[room temperature] ==> leak([heat to outside]) ==> k((☁)):::outside
+    setting(thermostat setting):::plain -.-> gap1(discrepancy between desired and actual room temperatures):::plain
+    room -.-> gap1
+    gap1 -. B .-> furnace
+    room -.-> gap2(discrepancy between inside and outside temperatures):::plain
+    outside(outside temperature):::plain -.-> gap2
+    gap2 -. B .-> leak
+  end
+  style canvas fill:#ffffff,stroke:none
+  classDef outside stroke-dasharray:3 3;
+  classDef plain fill:none,stroke:none;
 ```
 
 **Figure 15.** Room temperature regulated by a thermostat and furnace.
@@ -100,14 +105,19 @@ What happens when a reinforcing and a balancing loop are both pulling on the sam
 ![Figure 21](figures/fig-21.png)
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#ffffff", "primaryBorderColor": "#1b1f2a", "primaryTextColor": "#1b1f2a", "lineColor": "#1b1f2a", "edgeLabelBackground": "#ffffff", "clusterBkg": "#ffffff", "clusterBorder": "#9aa0a6"}, "flowchart": {"curve": "linear"}}}%%
 flowchart LR
-  s((☁)) ==> births([births]) ==> pop[population]:::stock ==> deaths([deaths]) ==> k((☁))
-  pop -. R .-> births
-  fertility(fertility):::aux -.-> births
-  pop -. B .-> deaths
-  mortality(mortality):::aux -.-> deaths
-  classDef stock stroke-width:2px;
-  classDef aux fill:none,stroke:none;
+  subgraph canvas[" "]
+    direction LR
+    s((☁)):::outside ==> births([births]) ==> pop[population] ==> deaths([deaths]) ==> k((☁)):::outside
+    pop -. R .-> births
+    fertility(fertility):::plain -.-> births
+    pop -. B .-> deaths
+    mortality(mortality):::plain -.-> deaths
+  end
+  style canvas fill:#ffffff,stroke:none
+  classDef outside stroke-dasharray:3 3;
+  classDef plain fill:none,stroke:none;
 ```
 
 **Figure 21.** Population governed by a reinforcing loop of births and a balancing loop of deaths.
@@ -189,16 +199,21 @@ One important piece of the larger system that affects population is the economy.
 ![Figure 27](figures/fig-27.png)
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#ffffff", "primaryBorderColor": "#1b1f2a", "primaryTextColor": "#1b1f2a", "lineColor": "#1b1f2a", "edgeLabelBackground": "#ffffff", "clusterBkg": "#ffffff", "clusterBorder": "#9aa0a6"}, "flowchart": {"curve": "linear"}}}%%
 flowchart LR
-  s((☁)) ==> inv([investment]) ==> capital[capital stock]:::stock ==> dep([depreciation]) ==> k((☁))
-  capital -.-> output(annual output):::aux
-  opc(output per unit capital):::aux -.-> output
-  output -. R .-> inv
-  frac(investment fraction):::aux -.-> inv
-  capital -. B .-> dep
-  life(capital lifetime):::aux -.-> dep
-  classDef stock stroke-width:2px;
-  classDef aux fill:none,stroke:none;
+  subgraph canvas[" "]
+    direction LR
+    s((☁)):::outside ==> inv([investment]) ==> capital[capital stock] ==> dep([depreciation]) ==> k((☁)):::outside
+    capital -.-> output(annual output):::plain
+    opc(output per unit capital):::plain -.-> output
+    output -. R .-> inv
+    frac(investment fraction):::plain -.-> inv
+    capital -. B .-> dep
+    life(capital lifetime):::plain -.-> dep
+  end
+  style canvas fill:#ffffff,stroke:none
+  classDef outside stroke-dasharray:3 3;
+  classDef plain fill:none,stroke:none;
 ```
 
 **Figure 27.** Like a living population, economic capital has a reinforcing loop (investment of output) governing growth and a balancing loop (depreciation) governing decline.
@@ -242,19 +257,24 @@ Picture a stock of inventory in a store—a car dealership—with an inflow of d
 ![Figure 29](figures/fig-29.png)
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#ffffff", "primaryBorderColor": "#1b1f2a", "primaryTextColor": "#1b1f2a", "lineColor": "#1b1f2a", "edgeLabelBackground": "#ffffff", "clusterBkg": "#ffffff", "clusterBorder": "#9aa0a6"}, "flowchart": {"curve": "linear"}}}%%
 flowchart LR
-  s((☁)) ==> deliveries([deliveries]) ==> inv[inventory of cars on the lot]:::stock ==> sales([sales]) ==> k((☁))
-  inv -. B .-> sales
-  demand(customer demand):::aux -.-> sales
-  sales -.-> perceived(perceived sales):::aux
-  perceived -.-> desired(desired inventory):::aux
-  desired -.-> disc(discrepancy):::aux
-  inv -.-> disc
-  disc -.-> orders(orders to factory):::aux
-  perceived -.-> orders
-  orders -. B .-> deliveries
-  classDef stock stroke-width:2px;
-  classDef aux fill:none,stroke:none;
+  subgraph canvas[" "]
+    direction LR
+    s((☁)):::outside ==> deliveries([deliveries]) ==> inv[inventory of cars on the lot] ==> sales([sales]) ==> k((☁)):::outside
+    inv -. B .-> sales
+    demand(customer demand):::plain -.-> sales
+    sales -.-> perceived(perceived sales):::plain
+    perceived -.-> desired(desired inventory):::plain
+    desired -.-> disc(discrepancy):::plain
+    inv -.-> disc
+    disc -.-> orders(orders to factory):::plain
+    perceived -.-> orders
+    orders -. B .-> deliveries
+  end
+  style canvas fill:#ffffff,stroke:none
+  classDef outside stroke-dasharray:3 3;
+  classDef plain fill:none,stroke:none;
 ```
 
 **Figure 29.** Inventory at a car dealership is kept steady by two competing balancing loops, one through sales and one through deliveries.
@@ -276,22 +296,27 @@ First, there is a perception delay, intentional in this case. The car dealer doe
 ![Figure 31](figures/fig-31.png)
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#ffffff", "primaryBorderColor": "#1b1f2a", "primaryTextColor": "#1b1f2a", "lineColor": "#1b1f2a", "edgeLabelBackground": "#ffffff", "clusterBkg": "#ffffff", "clusterBorder": "#9aa0a6"}, "flowchart": {"curve": "linear"}}}%%
 flowchart LR
-  s((☁)) ==> deliveries([deliveries]) ==> inv[inventory of cars on the lot]:::stock ==> sales([sales]) ==> k((☁))
-  inv -. B .-> sales
-  demand(customer demand):::aux -.-> sales
-  sales -.-> perceived(perceived sales):::aux
-  pdelay(perception delay):::aux -.-> perceived
-  perceived -.-> desired(desired inventory):::aux
-  desired -.-> disc(discrepancy):::aux
-  inv -.-> disc
-  disc -.-> orders(orders to factory):::aux
-  perceived -.-> orders
-  rdelay(response delay):::aux -.-> orders
-  orders -. B .-> deliveries
-  ddelay(delivery delay):::aux -.-> deliveries
-  classDef stock stroke-width:2px;
-  classDef aux fill:none,stroke:none;
+  subgraph canvas[" "]
+    direction LR
+    s((☁)):::outside ==> deliveries([deliveries]) ==> inv[inventory of cars on the lot] ==> sales([sales]) ==> k((☁)):::outside
+    inv -. B .-> sales
+    demand(customer demand):::plain -.-> sales
+    sales -.-> perceived(perceived sales):::plain
+    pdelay(perception delay):::plain -.-> perceived
+    perceived -.-> desired(desired inventory):::plain
+    desired -.-> disc(discrepancy):::plain
+    inv -.-> disc
+    disc -.-> orders(orders to factory):::plain
+    perceived -.-> orders
+    rdelay(response delay):::plain -.-> orders
+    orders -. B .-> deliveries
+    ddelay(delivery delay):::plain -.-> deliveries
+  end
+  style canvas fill:#ffffff,stroke:none
+  classDef outside stroke-dasharray:3 3;
+  classDef plain fill:none,stroke:none;
 ```
 
 **Figure 31.** Inventory at a car dealership with three common delays now included in the picture—a perception delay, a response delay, and a delivery delay.
@@ -379,23 +404,28 @@ The diagram in Figure 37 may look complicated, but it’s no more than a capital
 ![Figure 37](figures/fig-37.png)
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#ffffff", "primaryBorderColor": "#1b1f2a", "primaryTextColor": "#1b1f2a", "lineColor": "#1b1f2a", "edgeLabelBackground": "#ffffff", "clusterBkg": "#ffffff", "clusterBorder": "#9aa0a6"}, "flowchart": {"curve": "linear"}}}%%
 flowchart LR
-  s((☁)) ==> inv([investment]) ==> capital[capital]:::stock ==> dep([depreciation]) ==> k1((☁))
-  resource[resource]:::stock ==> extraction([extraction]) ==> k2((☁))
-  capital -.-> goal(growth goal):::aux
-  goal -.-> inv
-  capital -.-> profit(profit):::aux
-  profit -. R .-> inv
-  capital -. B .-> dep
-  life(capital lifetime):::aux -.-> dep
-  capital -. B .-> extraction
-  resource -.-> yield(yield per unit capital):::aux
-  yield -.-> extraction
-  yield -.-> price(price):::aux
-  price -.-> profit
-  extraction -.-> profit
-  classDef stock stroke-width:2px;
-  classDef aux fill:none,stroke:none;
+  subgraph canvas[" "]
+    direction LR
+    s((☁)):::outside ==> inv([investment]) ==> capital[capital] ==> dep([depreciation]) ==> k1((☁)):::outside
+    resource[resource] ==> extraction([extraction]) ==> k2((☁)):::outside
+    capital -.-> goal(growth goal):::plain
+    goal -.-> inv
+    capital -.-> profit(profit):::plain
+    profit -. R .-> inv
+    capital -. B .-> dep
+    life(capital lifetime):::plain -.-> dep
+    capital -. B .-> extraction
+    resource -.-> yield(yield per unit capital):::plain
+    yield -.-> extraction
+    yield -.-> price(price):::plain
+    price -.-> profit
+    extraction -.-> profit
+  end
+  style canvas fill:#ffffff,stroke:none
+  classDef outside stroke-dasharray:3 3;
+  classDef plain fill:none,stroke:none;
 ```
 
 **Figure 37.** Economic capital, with its reinforcing growth loop constrained by a nonrenewable resource.
@@ -457,26 +487,31 @@ The regeneration rate of the fish is not constant, but is dependent on the numbe
 ![Figure 42](figures/fig-42.png)
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#ffffff", "primaryBorderColor": "#1b1f2a", "primaryTextColor": "#1b1f2a", "lineColor": "#1b1f2a", "edgeLabelBackground": "#ffffff", "clusterBkg": "#ffffff", "clusterBorder": "#9aa0a6"}, "flowchart": {"curve": "linear"}}}%%
 flowchart LR
-  s((☁)) ==> inv([investment]) ==> capital[capital]:::stock ==> dep([depreciation]) ==> k1((☁))
-  s2((☁)) ==> regen([regeneration]) ==> resource[resource]:::stock ==> harvest([harvest]) ==> k2((☁))
-  capital -.-> goal(growth goal):::aux
-  goal -.-> inv
-  capital -.-> profit(profit):::aux
-  profit -. R .-> inv
-  capital -. B .-> dep
-  life(capital lifetime):::aux -.-> dep
-  capital -. B .-> harvest
-  resource -.-> yield(yield per unit capital):::aux
-  yield -.-> harvest
-  yield -.-> price(price):::aux
-  price -.-> profit
-  harvest -.-> profit
-  resource -.-> rate(regeneration rate):::aux
-  rate -.-> regen
-  resource -.-> regen
-  classDef stock stroke-width:2px;
-  classDef aux fill:none,stroke:none;
+  subgraph canvas[" "]
+    direction LR
+    s((☁)):::outside ==> inv([investment]) ==> capital[capital] ==> dep([depreciation]) ==> k1((☁)):::outside
+    s2((☁)):::outside ==> regen([regeneration]) ==> resource[resource] ==> harvest([harvest]) ==> k2((☁)):::outside
+    capital -.-> goal(growth goal):::plain
+    goal -.-> inv
+    capital -.-> profit(profit):::plain
+    profit -. R .-> inv
+    capital -. B .-> dep
+    life(capital lifetime):::plain -.-> dep
+    capital -. B .-> harvest
+    resource -.-> yield(yield per unit capital):::plain
+    yield -.-> harvest
+    yield -.-> price(price):::plain
+    price -.-> profit
+    harvest -.-> profit
+    resource -.-> rate(regeneration rate):::plain
+    rate -.-> regen
+    resource -.-> regen
+  end
+  style canvas fill:#ffffff,stroke:none
+  classDef outside stroke-dasharray:3 3;
+  classDef plain fill:none,stroke:none;
 ```
 
 **Figure 42.** Economic capital with its reinforcing growth loop constrained by a renewable resource.

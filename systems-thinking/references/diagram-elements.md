@@ -48,38 +48,52 @@ Three stocks carry targets, and each has a decision point that names who acts. A
 
 ## In Mermaid
 
-Mermaid has the same shapes and renders in GitHub, most Markdown viewers and many chat interfaces.
+Mermaid has the same shapes and renders in GitHub, most Markdown viewers and many chat interfaces. Copy this block and change the middle. The first line and the last lines are the house style: black lines on white, one accent colour, straight line segments, and a white canvas so the diagram also reads on a dark page.
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#ffffff", "primaryBorderColor": "#1b1f2a", "primaryTextColor": "#1b1f2a", "lineColor": "#1b1f2a", "edgeLabelBackground": "#ffffff", "clusterBkg": "#ffffff", "clusterBorder": "#9aa0a6"}, "flowchart": {"curve": "linear"}}}%%
 flowchart LR
-  arrive([Work arrives]) ==> backlog[Open work]
-  backlog ==> finish([Work completed]) ==> done[Completed work]
-  backlog ==> age([Ages past limit]) ==> stale["Open work older than limit<br/>◎ target 0 · weekly"]:::target
-  stale -. "count" .-> lead{"Team lead<br/>weekly"}
-  lead == "reassigns, escalates" ==> finish
-  classDef target fill:#f6d5d5,stroke-width:4px,color:#111;
+  subgraph canvas[" "]
+    direction LR
+    arrive([Work arrives]) ==> backlog[Open work]
+    backlog ==> finish([Work completed]) ==> done[Completed work]
+    backlog ==> age([Ages past limit]) ==> stale["Open work older than limit<br/><b>◎ target 0 · weekly</b>"]:::target
+    stale -. "count" .-> lead{"Team lead<br/>weekly"}
+    lead == "reassigns, escalates" ==> finish
+  end
+  style canvas fill:#ffffff,stroke:none
+  classDef target fill:#f6d5d5,stroke:#1b1f2a,stroke-width:4px;
 ```
+
+- Line 1 sets the colours and the line style. Leave it as it is.
+- `subgraph canvas` and `style canvas` put a white panel behind the diagram. Draw everything between `direction` and `end`.
+- Keep whichever `classDef` lines the diagram uses: `target` for a stock with a target, `outside` for a source or sink, `plain` for a loose label.
 
 | Element | Mermaid |
 |---|---|
 | Stock | `[name]` |
-| Stock with a target | `["name<br/>◎ target 0 · weekly"]:::target`, with the `classDef target` line above |
+| Stock with a target | `["name<br/><b>◎ target 0 · weekly</b>"]:::target` |
 | Flow | `([name])` |
 | Decision point | `{"who<br/>how often"}` |
 | Pipe | `==>`, or `== "the action" ==>` out of a decision point |
 | Signal | `-.->`, or `-. "what is read" .->` |
-| Outside the boundary | `((☁))` |
-| Plain label | `(name):::aux` with `classDef aux fill:none,stroke:none;` |
+| Outside the boundary | `((☁)):::outside` |
+| Plain label | `(name):::plain` |
 
 A loop that feeds itself:
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#ffffff", "primaryBorderColor": "#1b1f2a", "primaryTextColor": "#1b1f2a", "lineColor": "#1b1f2a", "edgeLabelBackground": "#ffffff", "clusterBkg": "#ffffff", "clusterBorder": "#9aa0a6"}, "flowchart": {"curve": "linear"}}}%%
 flowchart LR
-  arrive([Tickets arrive]) ==> open[Open tickets] ==> solve([Tickets solved])
-  open -. "↻ feeds itself: long waits bring repeat contacts" .-> arrive
+  subgraph canvas[" "]
+    direction LR
+    arrive([Tickets arrive]) ==> open[Open tickets] ==> solve([Tickets solved])
+    open -. "↻ feeds itself: long waits bring repeat contacts" .-> arrive
+  end
+  style canvas fill:#ffffff,stroke:none
 ```
 
-Mermaid chooses its own layout. A chain of more than about four stocks gets too wide to read left to right, so use `flowchart TB` or split it into two diagrams. For a slide, draw the same elements by hand; the images in this guide were laid out that way, and their SVG sources are in `images/`.
+Mermaid chooses its own layout. A chain of more than about four stocks gets too wide to read left to right, so use `flowchart TB` (and `direction TB`) or split it into two diagrams. For a slide, draw the same elements by hand; the images in this guide were laid out that way, and their SVG sources are in `images/`.
 
 Where Mermaid will not render, give the same structure as a short list: the stocks and their targets, the flows, then each decision point on a line as `stock → who checks → what they do → flow it changes`.
 
