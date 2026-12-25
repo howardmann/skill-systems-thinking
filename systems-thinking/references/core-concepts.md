@@ -56,7 +56,7 @@ A steady backlog is not an idle one. Work may be pouring through it. A level tha
 
 “A feedback loop is a closed chain of causal connections from a stock, through a set of decisions or rules or physical laws or actions that are dependent on the level of the stock, and back again through a flow to change the stock.”
 
-This definition is the test for any control, review or governance step. It must:
+This definition works as a test for any control, review or governance step. A closed loop will:
 
 1. look at a **stock** (which one?),
 2. run through a **decision or rule** (whose, comparing against what?),

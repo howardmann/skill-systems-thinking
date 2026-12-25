@@ -1,8 +1,8 @@
 # Worked example: the AI Governance Stack
 
-CIM's AI Governance Stack is the house example of this method applied to an operations problem: priority building faults (P1-2) were being detected faster than they were being resolved. The facts and figures below come from the "AI Governance Stack" deck (Google Slides); the section "Why this is systems thinking" is this skill's reading of it against the book.
+CIM's AI Governance Stack is the house example of these ideas applied to an operations problem: priority building faults (P1-2) were being detected faster than they were being resolved. The facts and figures below come from the "AI Governance Stack" deck (Google Slides); the section "Why this is systems thinking" is this skill's reading of it against the book.
 
-Use it as a model for depth when applying the method elsewhere. Its section order follows the deck; for a new analysis use the sections in `SKILL.md`. Do not copy its nodes or thresholds.
+It shows one way the ideas combine and how far a full treatment can go. It is not a template: its sections follow the deck, and its nodes and thresholds belong to this portfolio.
 
 ## 1. The problem, stated as behaviour over time
 
@@ -76,7 +76,7 @@ What to notice in the drawing:
 
 - The main chain along the top is ordinary work: alerts become actions, actions get resolved.
 - Each pink box is a slice of a stock that has aged past a limit. Splitting it out is what lets it carry a target and an owner.
-- Every dashed arrow names who acts. The deck draws B2 to the stock Open actions; in a new diagram draw it to the flow it changes (Resolve actions), as rule 2 in `diagramming.md` says.
+- Every dashed arrow names who acts. The deck draws B2 to the stock Open actions; drawing it to the flow it changes (Resolve actions) would show the loop more exactly.
 
 ## 5. The feedback loops
 

@@ -1,6 +1,6 @@
 # Measures and targets
 
-Once the stocks, flows and loops are named, the measures follow from the structure. Text in curly quotes is verbatim from the book.
+For the cases where someone needs measures, targets or SLAs designed or reviewed. Once the stocks, flows and loops are named, the measures follow from the structure. Text in curly quotes is verbatim from the book.
 
 ## What to measure
 
@@ -19,7 +19,7 @@ Net flow tells you direction before the stock does. If inflow exceeds outflow th
 
 ## Setting a target that a loop can hold
 
-A target is the goal of a balancing loop. For it to work, state all five:
+A target is the goal of a balancing loop. It can do its job when five things are clear:
 
 1. **Stock:** exactly what is counted, including the threshold (older than 7 days, above priority 2).
 2. **Target level:** a number.
@@ -37,7 +37,7 @@ An age threshold (older than 7 days, no update in 30) defines the slice of a sto
 - shorter than the time at which waiting starts to cost something the system cares about;
 - different for different priorities if the cost of waiting differs.
 
-The thresholds in the worked example are that portfolio's. Do not carry them into another problem without checking them against its cadence and cost of delay.
+The thresholds in the worked example are that portfolio's. They rarely transfer; a new problem needs its own, checked against its cadence and cost of delay.
 
 ## Before there is a baseline
 
@@ -75,9 +75,9 @@ The first three are system traps from Chapter 5 (see `system-traps.md`); the fou
 | The target is quietly relaxed after each miss | Drift to low performance | Hold the standard absolute, or benchmark against the best result achieved |
 | Only what is easy to count gets managed | Chapter 7: pay attention to what is important, not just what is quantifiable | Name the unmeasured quality explicitly and review it in words |
 
-## A compact measures table
+## One way to lay measures out
 
-Use this shape in a deliverable: outcome first, then one row per target stock. The rows below are the worked example's; set your own thresholds.
+When a table of measures is useful, this layout works: the outcome first, then a row for each stock that carries a target. The rows are the worked example's, and thresholds belong to the case in hand.
 
 | Measure | Kind | Target | Owner | Cadence | If off target |
 |---|---|---|---|---|---|

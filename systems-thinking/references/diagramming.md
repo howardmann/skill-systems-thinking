@@ -1,6 +1,6 @@
 # Diagramming a system
 
-A reader should be able to point at the diagram and say where the problem accumulates, what moves it, and who is supposed to notice. Draw the smallest diagram that does that.
+A diagram is one way to show a system's structure. It earns its place when it helps someone see where a problem accumulates, what moves it and who is meant to notice, or when one is asked for. Many answers are clearer as prose or a small table, and a diagram is never required.
 
 ## Notation
 
@@ -13,16 +13,16 @@ Four marks, the same ones used in the AI Governance Stack design-system diagram 
 | Solid arrow | **Causal link:** material moving between a flow and a stock, or one step feeding the next | Usually unlabelled |
 | Dashed arrow | **Feedback:** information about a stock that changes a flow | The actor and the action: "CSE assigns", "Agent follows up" |
 
-Two additions:
+Two additions are often useful:
 
 - **Target stocks** are filled (pink) and annotated with the target, the owner and the review cadence. These are the stocks someone has promised to keep near a number.
 - **Loop tags** `B` (balancing) or `R` (reinforcing) go on the dashed arrow that closes the loop.
 
 The book draws the same structures with boxes, pipes with faucets, clouds and thin curved arrows (Chapter 1, Figures 1 and 8). A cloud is a source or sink deliberately left outside the boundary; show one only when the reader needs reminding that the chain continues.
 
-## Mermaid template
+## A Mermaid starting point
 
-Mermaid renders in GitHub, most Markdown viewers and many chat interfaces. Copy this and rename the nodes.
+Mermaid renders in GitHub, most Markdown viewers and many chat interfaces. This shows the notation; change it freely.
 
 ```mermaid
 flowchart LR
@@ -36,30 +36,30 @@ flowchart LR
   classDef annotation fill:none,stroke:none,color:#c0392b;
 ```
 
-- `[text]` stock, `([text])` flow, `-->` causal link, `-. "label" .->` feedback.
-- `:::target` marks a stock with a target; attach its annotation with `---` so the two stay together.
-- Add `((☁))` for a source or sink outside the boundary.
-- Use `flowchart LR` for up to four stocks in a row. A longer chain renders too wide to read, so switch to `flowchart TB`.
+- `[text]` is a stock, `([text])` a flow, `-->` a causal link, `-. "label" .->` feedback.
+- `:::target` marks a stock with a target. Attaching its annotation with `---` keeps the two together.
+- `((☁))` shows a source or sink outside the boundary.
+- A chain of more than about four stocks gets too wide to read left to right; `flowchart TB` handles it better.
 
-When the output cannot render Mermaid (plain chat, a slide outline), give the same content as a short list: stocks, then flows, then each loop on one line as `stock → who sees it → what they do → flow it changes`.
+Where Mermaid will not render, the same structure reads well as a short list: the stocks, the flows, then each loop on a line as `stock → who sees it → what they do → flow it changes`.
 
-## Drawing rules
+## What makes a diagram useful
 
-1. **Start from the stock that hurts.** Draw the accumulation the problem is about, then its inflows and outflows, then widen only as far as the question needs.
-2. **Every feedback arrow starts at a stock and changes a flow.** Draw it to the flow, or to the stock that flow fills when the flow is not worth its own ellipse. If an arrow starts from a person or a meeting, ask which stock they are looking at; if you cannot say which flow it speeds up or slows down, the loop is not closed.
-3. **Split a stock when part of it is governed differently.** "Unassigned alerts" and "Unassigned alerts older than 7 days" are separate boxes because only the second has a target and an owner. The flow between them is ageing.
-4. **Name the actor on every feedback arrow.** Without a named owner nobody acts on the reading.
-5. **Show the delay when it matters.** Label the arrow ("monthly report", "30-day wait") when a loop acts slowly compared with how fast the stock changes; that is where oscillation and late surprises come from.
-6. **Keep it to one screen.** Roughly three to six boxes (the one to three problem stocks, their aged slices and any downstream stock) and two to four loops. A second diagram is better than a crowded first one.
-7. **Mark what sits outside your control.** A different colour or a boundary box for flows owned by other parties shows where leverage is.
+- **Begin with the stock the problem is about.** Its inflows and outflows come next, and the diagram widens only as far as the question needs.
+- **Feedback arrows start at a stock and change a flow.** This follows from the book's definition of a feedback loop. If an arrow starts from a person or a meeting, the question is which stock they are looking at. If it is unclear which flow it speeds up or slows down, the loop may not be closed, and that is worth saying. Drawing the arrow to the stock a flow fills is a fair shorthand when the flow is not worth its own ellipse.
+- **A stock is worth splitting when part of it is governed differently.** "Unassigned alerts" and "Unassigned alerts older than 7 days" are separate boxes in the worked example because only the second has a target and an owner. The flow between them is ageing.
+- **Naming the actor on a feedback arrow shows who is expected to act.** An arrow with nobody on it is a sign that nobody is.
+- **A delay is worth marking when it is long compared with how fast the stock changes.** That is where oscillation and late surprises come from.
+- **Small enough to take in at a glance.** A second diagram is better than a crowded first one.
+- **Show what sits outside the person's control.** A different colour or a boundary box for flows owned by other parties shows where leverage is.
 
-## Check before sharing
+## Questions to ask of a diagram
 
-- Can each rectangle be counted today, and does someone know the number?
-- Does each stock have at least one inflow and one outflow, or a cloud? Two exceptions: an aged slice drains through its parent stock's outflow, and the last stock in a chain (completed work) needs no outflow.
-- Does each dashed arrow start at a stock, change a flow, and name an actor?
-- Does each target stock state a target, an owner and a cadence?
-- Is there a stock that nobody watches? Say so; a missing loop is often the finding.
+- Can each stock be counted today, and does someone know the number?
+- Where does each stock fill from and drain to? An aged slice drains through its parent stock's outflow, and the last stock in a chain needs no outflow.
+- Does each feedback arrow start at a stock, change a flow and name who acts?
+- Does each stock with a target say what the target is and whose it is?
+- Is there a stock that nobody watches? A missing loop is often the finding.
 
 ## Book diagrams to borrow from
 

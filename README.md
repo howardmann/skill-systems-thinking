@@ -1,12 +1,12 @@
 # skill-systems-thinking
 
-An agent skill for applying systems thinking to real problems, built on Donella Meadows' *Thinking in Systems* (2008). It works from the core of the book: stocks, flows, feedback loops, targets, delays, system traps and leverage points. It does not attempt simulation modelling.
+An agent skill for applying systems thinking to real problems, built on Donella Meadows' *Thinking in Systems* (2008). It gives the agent a way of seeing (stocks, flows, feedback loops, goals, delays, traps and leverage points) and the reference material to apply it with judgement. It is a framework, not a procedure: it prescribes no fixed steps and no fixed output.
 
 ## Layout
 
 ```
 systems-thinking/                  the skill; install or package this folder
-├── SKILL.md                       the method and when to use it
+├── SKILL.md                       the framework, and how to use the references
 └── references/
     ├── core-concepts.md           terms and principles, with the book's definitions
     ├── diagramming.md             stock-and-flow notation and a Mermaid template

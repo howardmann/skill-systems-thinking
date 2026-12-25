@@ -10,7 +10,7 @@ Text in curly quotes is verbatim from the book. The "In operations" lines are th
 - Knowing where the leverage is does not settle which way to push. Meadows reports Jay Forrester's observation that “although people deeply involved in a system often know intuitively where to find leverage points, more often than not they push the change in the *wrong direction*.” State the direction and the reason.
 - For most operating problems the practical range is points 9 to 3: delays, loop strength, information, rules, self-organization and goals. Points 2 and 1 are about how people see the world; note them when they explain resistance, but they are rarely an action item.
 - The closer to point 1, the more the system pushes back. Expect that and plan for it.
-- Tie each intervention to a named stock, flow or loop.
+- An intervention is easier to act on when it names the stock, flow or loop it changes.
 
 ## The twelve, in the book's order
 

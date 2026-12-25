@@ -2,7 +2,7 @@
 
 Eight structures that reliably produce bad behaviour, from Chapter 5 of *Thinking in Systems* (`thinking-in-systems/05-system-traps-and-opportunities.md`). Meadows calls them traps and also opportunities, because each has a known way out.
 
-Name a trap only when the evidence fits.
+A trap is worth naming when the evidence fits it. Forcing one onto a situation misleads.
 
 Text in curly quotes is verbatim from `thinking-in-systems/08-appendix.md` › Springing the System Traps (for Shifting the Burden, single sentences from a longer entry). The box that ends each trap's section in Chapter 5 is worded differently in three places (the Policy Resistance trap, the Drift to Low Performance way out, the Rule Beating trap), so cite the appendix for these quotations, or open the chapter section named under "Discussed in" and quote the box. The "In operations" lines are this skill's application, not the book's words. For the book's examples with quotations, see `book-examples-traps.md`.
 
