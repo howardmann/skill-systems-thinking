@@ -19,13 +19,14 @@ Net flow tells you direction before the stock does. If inflow exceeds outflow th
 
 ## Setting a target that a loop can hold
 
-A target is the goal of a balancing loop. In a diagram it sits on the stock, and the owner sits at the decision point (see `diagram-elements.md`). It can do its job when five things are clear:
+A target is the goal of a balancing loop. In a diagram it sits on the stock, the owner sits at the decision point, and the signal between them carries the gap between the two (see `diagram-elements.md`). It can do its job when six things are clear:
 
 1. **Stock:** exactly what is counted, including the threshold (older than 7 days, above priority 2).
 2. **Target level:** a number.
-3. **Owner:** the person or agent who acts on the gap.
-4. **Cadence:** how often the stock is read. This is the loop's delay; make it short compared with how fast the stock changes.
-5. **Action and flow:** what the owner does and which flow it changes.
+3. **Gap:** the difference between the two, reported as such. "Target 0, actual 12" tells the owner what to do; "12" alone does not.
+4. **Owner:** the person or agent who acts on the gap.
+5. **Cadence:** how often the gap is read. This is the loop's delay; make it short compared with how fast the stock changes.
+6. **Action and flow:** what the owner does and which flow it changes.
 
 Check the target against the drain it is fighting. In the book's thermostat example the room settles slightly below the setting, because the leak drains heat while the furnace is still getting the signal to replace it: “A stock-maintaining balancing feedback loop must have its goal set appropriately to compensate for draining or inflowing processes that affect that stock.” A team that can clear 20 items a week will not hold a backlog at zero against 30 arriving, whatever the target says.
 

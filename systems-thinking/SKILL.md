@@ -23,8 +23,8 @@ A handful of ideas do most of the work:
 
 - **Stocks.** Whatever accumulates: a backlog, inventory, cash, capacity, trust. Stocks are where persistent problems sit, and they are why change takes time. A problem that keeps returning is usually a stock whose inflow is outrunning its outflow.
 - **Flows.** What fills a stock and what drains it. People attend to inflows and overlook outflows, which hides half the options.
-- **Feedback loops.** In the book's definition a loop runs from a stock, through a decision or rule that depends on the stock's level, to a flow that changes the stock. A loop is information, and the point where it is acted on is a decision point: someone or something checks the stock against a target and changes a flow. That definition is a test for any control, meeting or report: which stock does it read, and which flow does it change? Balancing loops pull a stock toward a goal. Reinforcing loops amplify growth or decline. A stock that nobody reads has no loop, and that absence is often the finding.
-- **Goals.** A balancing loop is only as good as its goal. An unstated goal cannot be held, a goal that drifts takes the system with it, and a goal that measures the wrong thing gets delivered faithfully.
+- **Feedback loops.** In the book's definition a loop runs from a stock, through a decision or rule that depends on the stock's level, to a flow that changes the stock. That definition is a test for any control, meeting or report: which stock does it read, and which flow does it change? A loop is information, and the point where it is acted on is a decision point. Balancing loops pull a stock toward a goal. Reinforcing loops amplify growth or decline. A stock that nobody reads has no loop, and that absence is often the finding.
+- **Goals and the gap.** A balancing loop runs on the gap between a stock and its target. That gap is the information: a level with no target says nothing about what to do, and a target nobody compares with the level changes nothing. So a loop is only as good as its goal. An unstated goal cannot be held, a goal that drifts takes the system with it, and a goal that measures the wrong thing gets delivered faithfully.
 - **Delays.** Feedback can only shape what happens next. When information arrives late or action lands slowly, systems overshoot and oscillate, and reacting faster can make the swings worse.
 - **Purpose and boundary.** A system's purpose shows in what it reliably produces, whatever it is said to be for. Where its boundary is drawn is a choice, and what lies outside often explains why a sensible fix stalls.
 - **Traps and leverage.** Some structures fail in recognisable ways: standards erode, measures get gamed, a fix creates dependence. Some places to intervene are far stronger than others. Changing who can see what, or what a loop is aiming at, usually does more than adjusting a number.
@@ -40,7 +40,8 @@ Questions that tend to open a problem up:
 - What has been happening over time, as distinct from what happened last week?
 - What is piling up or running down, and does anyone know its level?
 - What fills it and what drains it, and which of those can this person influence?
-- When it changes, who notices, how soon, and what do they then do differently?
+- Where is it meant to be, and how big is the gap today?
+- Who sees that gap, how soon, and what do they then do differently?
 - What is the system aiming at in practice, and is that the right aim?
 - If the proposed fix works, what will be different, and what would show that it has not held?
 
@@ -60,7 +61,7 @@ The references exist to inform judgement. None is required reading and none is a
 | `references/system-traps.md` | The eight traps: how each sounds in conversation, its structure, the book's way out | A situation sounds like a recurring pattern, such as a fix that fails, slipping standards or a gamed measure |
 | `references/leverage-points.md` | The twelve places to intervene, in the book's order, with its example for each | Weighing where to intervene, or judging whether a proposed change touches structure or only a setting |
 | `references/measures-and-targets.md` | How stocks, flows and loops translate into measures, targets and owners, and how measures go wrong | Someone is designing or reviewing KPIs, SLAs or a governance loop |
-| `references/diagram-elements.md` | The six elements every diagram is drawn with (stock, stock with a target, flow, decision point, pipe, signal), how a feedback loop reads in them, and the Mermaid for each | A diagram is wanted, or a feedback loop needs explaining to someone |
+| `references/diagram-elements.md` | The six elements every diagram is drawn with (stock, stock with a target, flow, decision point, pipe, signal), how the gap between a stock and its target travels as a signal, how a feedback loop reads, and the Mermaid for each | A diagram is wanted, or a feedback loop needs explaining to someone |
 | `references/book-examples.md` | An index of the book's examples by concept, business ones marked | An illustration from the book would help |
 | `references/worked-example-ai-governance-stack.md` | One real application to an operations problem, from framing through to measures | Seeing how the ideas combine in practice and how far a full treatment can go |
 | `references/thinking-in-systems/` | The book itself, by chapter, with its figures | The guides are not enough, or the exact passage and its context are needed |

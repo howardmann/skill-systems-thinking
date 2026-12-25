@@ -43,7 +43,7 @@ The elements are explained in `diagram-elements.md`. What to notice:
 
 - The top row is the work. Alerts become actions and actions get resolved, along the pipes.
 - Each stock with a target is a slice of a stock that has waited too long, or that has been handed to the CS team. Splitting it out is what lets it carry a target.
-- Each diamond is a decision point: it names who checks the stock against its target. The dotted signal into it is what they read. The solid pipe out of it is the work they do and where that work goes.
+- Each diamond is a decision point: it names who acts. The dotted signal into it is what they read. Out of a stock with a target that is the gap between the count and the target, marked Δ gap; with targets of zero the gap is the count. The solid pipe out of the diamond is the work they do and where that work goes.
 - The AI Agent's review reads two things: resolved actions whose linked alerts are still in fault, and open or resolved actions that need support (the comments show an unhappy customer, or a question about rules or tuning). It reopens and reassigns those to the CS team. It does not read unassigned alerts.
 - The CSE has two pipes out, because an action assigned to the CS team is either resolved or reassigned.
 
@@ -58,14 +58,14 @@ flowchart TB
     ua ==> a7([Ages past 7 days]) ==> s7["Unassigned P1-2 alerts > 7d<br/><b>◎ target 0 · weekly</b>"]:::target
     oa ==> a30([No update for 30 days]) ==> s30["Stale P1-2 actions > 30d<br/><b>◎ target 0 · monthly</b>"]:::target
     rcs([Reassign to CS team]) ==> scs["Actions assigned to CS team > 2d<br/><b>◎ target 0 · weekly</b>"]:::target
-    s7 -.-> d1{"CSE<br/>triage"}
+    s7 -. "Δ gap" .-> d1{"CSE<br/>triage"}
     d1 == "assigns an owner" ==> nact
-    s30 -.-> d2{"AI Agent<br/>+ CSE"}
+    s30 -. "Δ gap" .-> d2{"AI Agent<br/>+ CSE"}
     d2 == "follows up" ==> ra
     oa -. "requiring support" .-> d3{"AI Agent<br/>review"}
     res -. "linked alerts still in fault, or requiring support" .-> d3
     d3 == "reopens, reassigns" ==> rcs
-    scs -.-> d4{"CSE"}
+    scs -. "Δ gap" .-> d4{"CSE"}
     d4 == "resolves" ==> ra
     d4 == "reassigns" ==> oa
   end

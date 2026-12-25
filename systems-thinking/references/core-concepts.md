@@ -6,7 +6,7 @@ The working vocabulary from *Thinking in Systems*. Each term has the book's defi
 
 - [Reading the diagrams](#reading-the-diagrams): the six elements and what each means
 - [The building blocks](#the-building-blocks): system, stock, flow, dynamic equilibrium
-- [Feedback](#feedback): feedback loop, balancing loop, goal and discrepancy, reinforcing loop, shifting dominance, delay
+- [Feedback](#feedback): feedback loop, balancing loop, goal, target and the gap, reinforcing loop, shifting dominance, delay
 - [Why systems hold together](#why-systems-hold-together): resilience, self-organization, hierarchy
 - [Why systems surprise us](#why-systems-surprise-us): events and structure, nonlinearity, boundaries, limiting factors, bounded rationality
 - [Principles to keep in view](#principles-to-keep-in-view)
@@ -20,21 +20,22 @@ Every diagram in this guide is drawn with the same six elements.
 | Element | Drawn as | What it means | How to label it |
 |---|---|---|---|
 | **Stock** | Rectangle | Something that builds up and can be counted | A noun and a quantity: "Open actions" |
-| **Stock with a target** | Rectangle with a heavy border and a band at the bottom | A stock someone has committed to hold at a level | The stock's name, then "◎ target 0 · weekly" in the band |
+| **Stock with a target** | Rectangle with a heavy border and a band at the bottom | A stock someone has committed to hold at a level. Level and target together give the gap | The stock's name, then "◎ target 0 · weekly" in the band |
 | **Flow** | Ellipse | A rate that fills or drains a stock | A verb or event: "New alerts", "Resolve actions" |
-| **Decision point** | Diamond | Who or what checks a stock against its target and acts. Information goes in, work comes out | Who, and how often: "CSE triage" |
+| **Decision point** | Diamond | Who or what reads the gap between a stock and its target, and acts on it. Information goes in, work comes out | Who, and how often: "CSE triage" |
 | **Pipe** | Solid arrow | Work moves along it, or is done: between stocks and flows, and out of a decision point as the action it takes | Unlabelled between stocks and flows; out of a decision point, the action: "assigns an owner" |
-| **Signal** | Dotted arrow | Information: what a decision point reads, or an outside influence on a flow | What is read, when it is not obvious: "linked alerts still in fault" |
+| **Signal** | Dotted arrow | Information that is read. Out of a stock with a target it is the gap (Δ): how far the level is from the target. Otherwise it is a reading, or an outside influence on a flow | "Δ gap" out of a stock with a target. Otherwise what is read: "linked alerts still in fault" |
 
-Dotted is information. Solid is work. A decision point takes information in and puts work out.
+Dotted is information. Solid is work. A decision point takes information in and puts work out, and the information it acts on is the gap between a stock and its target.
 
-Three more marks appear:
+Four more marks appear:
 
 - A small dashed circle is a source or sink outside the boundary of the diagram.
 - A plain label with no shape is something outside the system that influences a flow, such as customer demand.
+- Δ gap on a signal marks the discrepancy between a stock and its target, which is what a decision point acts on.
 - ↻ on a signal marks a loop that feeds itself, and ⏱ marks a delay.
 
-A feedback loop has no symbol of its own. It is the circuit you can trace: out of a stock along a signal, into a decision point, out along a pipe as the action taken, into a flow, and back into the stock. The book marks its loops B for balancing and R for reinforcing. Here a balancing loop is one with a decision point holding a stock to a target, and a reinforcing loop is a signal marked ↻.
+A feedback loop has no symbol of its own. It is the circuit you can trace: out of a stock along a signal that carries the gap to its target, into a decision point, out along a pipe as the action taken, into a flow, and back into the stock. The book marks its loops B for balancing and R for reinforcing. Here a balancing loop is a Δ gap signal into a decision point that holds a stock to a target, and a reinforcing loop is a signal marked ↻.
 
 `diagram-elements.md` has the Mermaid for each element and a full example.
 
@@ -148,12 +149,13 @@ The level stops at whatever it had reached when the two flows became equal. Noth
 This definition works as a test for any control, review or governance step. A closed loop will:
 
 1. look at a **stock** (which one?),
-2. run through a **decision or rule** (whose, comparing against what?),
-3. change a **flow** (which one, by how much?).
+2. compare it with a **target**, which gives a **gap** (what target, and how big is the gap today?),
+3. run through a **decision or rule** that acts on the gap (whose?),
+4. change a **flow** (which one, by how much?).
 
-If any of the three is missing, the loop is open and the stock is unmanaged.
+If any of the four is missing, the loop is open and the stock is unmanaged. The second is the one most often missing: a number is reported, but nothing says what it should be, so nobody can tell whether to act. (A loop that feeds itself has no target and no gap; see Reinforcing loop.)
 
-**Example: a checking account.** As the cash in the account falls, you decide to work more hours, which raises the money coming in. When the balance is comfortable you ease off. You could act on spending instead. Either way the level of the stock, read by you, changes one of its own flows.
+**Example: a checking account.** As the cash in the account falls, you decide to work more hours, which raises the money coming in. When the balance is comfortable you ease off. You could act on spending instead. Either way the gap between the balance and what feels comfortable, read by you, changes one of the stock's own flows.
 
 ![Book, Figure 8](thinking-in-systems/figures/fig-08.png)
 
@@ -167,7 +169,7 @@ flowchart LR
   subgraph canvas[" "]
     direction LR
     src((☁)):::outside ==> earn([earnings]) ==> cash["cash in account<br/><b>◎ target: a comfortable balance</b>"]:::target ==> spend([spending]) ==> sink((☁)):::outside
-    cash -. "balance" .-> you{"You<br/>each statement"}
+    cash -. "Δ gap: balance against a comfortable balance" .-> you{"You<br/>each statement"}
     you == "work more or fewer hours" ==> earn
   end
   style canvas fill:#ffffff,stroke:none
@@ -183,7 +185,7 @@ flowchart LR
 
 “Balancing feedback loops are equilibrating or goal-seeking structures in systems and are both sources of stability and sources of resistance to change.”
 
-A balancing loop pulls a stock toward a goal: a thermostat, a reorder point, an SLA, a budget. It works on the gap between the goal and the actual level.
+A balancing loop pulls a stock toward a goal: a thermostat, a reorder point, an SLA, a budget. It runs on the gap between the goal and the actual level. The gap is the information the loop carries, and the correction is sized by it.
 
 **Example: the thermostat.** The furnace loop pulls the room toward the setting. A second balancing loop, heat leaking outside, pulls it toward the outdoor temperature. With the thermostat set at 18°C the room levels off slightly below 18°C, because the leak keeps draining heat while the furnace is still responding.
 
@@ -199,7 +201,7 @@ flowchart LR
   subgraph canvas[" "]
     direction LR
     s((☁)):::outside ==> furnace([heat from furnace]) ==> room["room temperature<br/><b>◎ target: thermostat setting</b>"]:::target ==> leak([heat to outside]) ==> k((☁)):::outside
-    room -. "reading" .-> t{"Thermostat"}
+    room -. "Δ gap: room against setting" .-> t{"Thermostat"}
     t == "furnace on or off" ==> furnace
     room -. "the warmer than outside, the faster it leaks" .-> leak
     outside(outside temperature):::plain -.-> leak
@@ -215,9 +217,17 @@ flowchart LR
 - *Ask:* What is the target, who set it, and is the corrective flow strong enough for the drain it is fighting?
 - *Source:* `01-the-basics.md` › Stabilizing Loops—Balancing Feedback; `02-a-brief-visit-to-the-systems-zoo.md` › A Stock with Two Competing Balancing Loops—a Thermostat, Figure 15
 
-### Goal, target and discrepancy
+### Goal, target and the gap
 
-Every balancing loop holds a desired level. The difference between desired and actual is the discrepancy, and the size of the discrepancy drives the response. An unstated goal cannot be managed, a goal that drifts drags the system with it (see Drift to Low Performance in `system-traps.md`), and a goal that measures the wrong thing will be met faithfully (see Seeking the Wrong Goal).
+Every balancing loop holds a desired level. The difference between desired and actual is the gap, which the book calls the discrepancy: “It is the gap, the discrepancy, between your actual and desired levels of energy for work that drives your decisions to adjust your daily caffeine intake.”
+
+The gap is the information a balancing loop runs on. In the diagrams it is the signal labelled Δ gap, running from the stock with a target to the decision point. Three things follow:
+
+- **A level without a target is not a signal.** "42 open tickets" says nothing about what to do until it is set against where the stock is meant to be.
+- **A target nobody compares with the level changes nothing.** Someone or something has to see the gap, at a decision point, often enough to act on it.
+- **The response follows the size of the gap.** A large gap brings a strong correction, and the correction eases as the gap closes: “The change is faster at first, and then slower, as the discrepancy between the stock and the goal decreases.”
+
+The goal itself deserves the same scrutiny. An unstated goal cannot be managed, a goal that drifts drags the system with it (see Drift to Low Performance in `system-traps.md`), and a goal that measures the wrong thing will be met faithfully (see Seeking the Wrong Goal).
 
 **Examples: the thermostat lesson in business.** The book draws the same lesson three times: a goal that ignores what drains the stock in the meantime will be missed.
 
@@ -227,13 +237,13 @@ Every balancing loop holds a desired level. The difference between desired and a
 | Grow the workforce to a new headcount | People keep leaving during the hiring | Headcount falls short |
 | Pay off a credit card | New charges and interest accrue while you pay | The debt does not come down as planned |
 
-The book's first balancing loop shows the goal and the discrepancy as named parts of the loop:
+The book's first balancing loop shows the goal and the gap as named parts of the loop:
 
 ![Book, Figure 9](thinking-in-systems/figures/fig-09.png)
 
 *Book, Figure 9: the energy level of a coffee drinker. The desired level and the actual level meet in the discrepancy, which drives the correction.*
 
-With this skill's elements:
+With this skill's elements, the target sits on the stock and the gap travels on the signal:
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"primaryColor": "#ffffff", "primaryBorderColor": "#1b1f2a", "primaryTextColor": "#1b1f2a", "lineColor": "#1b1f2a", "edgeLabelBackground": "#ffffff", "clusterBkg": "#ffffff", "clusterBorder": "#9aa0a6"}, "flowchart": {"curve": "linear"}}}%%
@@ -241,7 +251,7 @@ flowchart LR
   subgraph canvas[" "]
     direction LR
     stored[stored energy in body] ==> mob([metabolic mobilization of energy]) ==> avail["energy available for work<br/><b>◎ target: desired energy level</b>"]:::target ==> spend([energy expenditure]) ==> k((☁)):::outside
-    avail -. "how tired" .-> you{"The coffee drinker"}
+    avail -. "Δ gap: actual against desired energy" .-> you{"The coffee drinker"}
     you == "drinks coffee" ==> mob
   end
   style canvas fill:#ffffff,stroke:none
@@ -249,6 +259,7 @@ flowchart LR
   classDef outside stroke-dasharray:3 3;
 ```
 
+- *Ask:* What is the target, how big is the gap today, and who sees that number?
 - *Source:* `01-the-basics.md` › Stabilizing Loops—Balancing Feedback, Figure 9; `02-a-brief-visit-to-the-systems-zoo.md` › A Stock with Two Competing Balancing Loops—a Thermostat
 
 ### Reinforcing loop (R)
@@ -340,7 +351,7 @@ flowchart LR
     direction LR
     s((☁)):::outside ==> deliveries([deliveries]) ==> lot["inventory of cars on the lot<br/><b>◎ target: ten days of sales</b>"]:::target ==> sales([sales]) ==> k((☁)):::outside
     demand(customer demand):::plain -.-> sales
-    lot -. "cars on the lot" .-> dealer{"The dealer"}
+    lot -. "Δ gap: lot against ten days of sales" .-> dealer{"The dealer"}
     sales -. "recent sales ⏱ averaged" .-> dealer
     dealer == "orders to factory ⏱ delivery" ==> deliveries
   end

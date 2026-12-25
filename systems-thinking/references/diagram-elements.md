@@ -11,29 +11,42 @@ A diagram is never required. Use one when it helps someone see where a problem a
 | Element | Drawn as | What it means | How to label it |
 |---|---|---|---|
 | **Stock** | Rectangle | Something that builds up and can be counted | A noun and a quantity: "Open actions" |
-| **Stock with a target** | Rectangle with a heavy border and a band at the bottom | A stock someone has committed to hold at a level | The stock's name, then "◎ target 0 · weekly" in the band |
+| **Stock with a target** | Rectangle with a heavy border and a band at the bottom | A stock someone has committed to hold at a level. Level and target together give the gap | The stock's name, then "◎ target 0 · weekly" in the band |
 | **Flow** | Ellipse | A rate that fills or drains a stock | A verb or event: "New alerts", "Resolve actions" |
-| **Decision point** | Diamond | Who or what checks a stock against its target and acts. Information goes in, work comes out | Who, and how often: "CSE triage" |
+| **Decision point** | Diamond | Who or what reads the gap between a stock and its target, and acts on it. Information goes in, work comes out | Who, and how often: "CSE triage" |
 | **Pipe** | Solid arrow | Work moves along it, or is done: between stocks and flows, and out of a decision point as the action it takes | Unlabelled between stocks and flows; out of a decision point, the action: "assigns an owner" |
-| **Signal** | Dotted arrow | Information: what a decision point reads, or an outside influence on a flow | What is read, when it is not obvious: "linked alerts still in fault" |
+| **Signal** | Dotted arrow | Information that is read. Out of a stock with a target it is the gap (Δ): how far the level is from the target. Otherwise it is a reading, or an outside influence on a flow | "Δ gap" out of a stock with a target. Otherwise what is read: "linked alerts still in fault" |
 
-Dotted is information. Solid is work. A decision point takes information in and puts work out.
+Dotted is information. Solid is work. A decision point takes information in and puts work out, and the information it acts on is the gap between a stock and its target.
 
 A source or sink outside the boundary is a small dashed circle. A plain label with no shape is something that feeds a signal from outside, such as customer demand.
 
 The words are the book's. It describes flows of information as “signals that go to decision points or action points within a system”, and says of its own diagrams: “It emphasizes that action or change always proceeds through adjusting flows.” (`thinking-in-systems/01-the-basics.md` › Look Beyond the Players to the Rules of the Game; Figure 8.)
 
+## The gap is the signal
+
+A decision point does not act on a stock's level alone. It acts on the gap between the level and the target, which the book calls the discrepancy: “It is the gap, the discrepancy, between your actual and desired levels of energy for work that drives your decisions to adjust your daily caffeine intake.” (`thinking-in-systems/01-the-basics.md` › Stabilizing Loops—Balancing Feedback.)
+
+So the signal leaving a stock with a target is labelled **Δ gap**. It carries one number: how far the stock is from where it is meant to be.
+
+- Say what is compared when the target band does not make it obvious: "Δ gap: lot against ten days of sales".
+- Put the numbers on it when they are known: "Δ gap: 14 over target".
+- With a target of zero the gap is the count.
+- A signal out of a stock with no target carries a reading, and is labelled with what is read.
+
+The size of the gap sets the size of the response: “Usually the greater the discrepancy between the goal and the actual situation, the more emphatic the action will be.” (`thinking-in-systems/05-system-traps-and-opportunities.md` › Policy Resistance—Fixes that Fail.) A decision point that is shown the level without the target, or the target without the level, has nothing to act on. That is a common way for a loop to exist on paper and do nothing.
+
 ## Reading a feedback loop
 
-A feedback loop has no symbol of its own. It is a circuit you can trace with a finger: out of a stock along a signal, into a decision point, out along a pipe as the action taken, into a flow, and back into the stock.
+A feedback loop has no symbol of its own. It is a circuit you can trace with a finger: out of a stock along a signal that carries the gap to its target, into a decision point, out along a pipe as the action taken, into a flow, and back into the stock.
 
 ![Car dealership inventory](images/car-dealership-inventory.png)
 
-In the book's car dealership the circuit is: cars on the lot → the dealer compares the lot with ten days of sales → orders to the factory → deliveries → cars on the lot. A second signal brings recent sales into the same decision point, because sales set the target. The ⏱ marks where a delay sits.
+In the book's car dealership the circuit is: cars on the lot → the gap between the lot and ten days of sales → the dealer → orders to the factory → deliveries → cars on the lot. A second signal brings recent sales into the same decision point, because sales set the target. The ⏱ marks where a delay sits.
 
 Four cases cover most loops:
 
-- **A loop that holds a stock to a target** has a decision point. This is nearly every loop in an operating system, and it is what the book calls a balancing loop.
+- **A loop that holds a stock to a target** has a Δ gap signal and a decision point. This is nearly every loop in an operating system, and it is what the book calls a balancing loop.
 - **A loop that feeds itself** has no target and nobody deciding, so it has no decision point. Draw one signal from the stock back to its own flow and mark it ↻ with a few words. This is the book's reinforcing loop.
 - **A physical effect** such as heat leaking from a warm room is a signal from the stock to the flow, with a few words on it. No one decides, so there is no diamond.
 - **Several inputs** are several signals arriving at one decision point.
@@ -44,7 +57,7 @@ The letters B and R are not used. A reader can see the difference: a diamond mea
 
 ![AI Governance Stack](images/ai-governance-stack.png)
 
-Three stocks carry targets, and each has a decision point that names who acts. A fourth decision point, the AI Agent's review, reads two stocks and acts on one flow. The CSE decision point at the bottom has two pipes out, because the CSE either resolves an action or reassigns it. The worked example in `worked-example-ai-governance-stack.md` explains it.
+Three stocks carry targets. Each sends its gap to a decision point that names who acts. A fourth decision point, the AI Agent's review, reads two stocks and acts on one flow. The CSE decision point at the bottom has two pipes out, because the CSE either resolves an action or reassigns it. The worked example in `worked-example-ai-governance-stack.md` explains it.
 
 ## In Mermaid
 
@@ -58,7 +71,7 @@ flowchart LR
     arrive([Work arrives]) ==> backlog[Open work]
     backlog ==> finish([Work completed]) ==> done[Completed work]
     backlog ==> age([Ages past limit]) ==> stale["Open work older than limit<br/><b>◎ target 0 · weekly</b>"]:::target
-    stale -. "count" .-> lead{"Team lead<br/>weekly"}
+    stale -. "Δ gap" .-> lead{"Team lead<br/>weekly"}
     lead == "reassigns, escalates" ==> finish
   end
   style canvas fill:#ffffff,stroke:none
@@ -76,7 +89,7 @@ flowchart LR
 | Flow | `([name])` |
 | Decision point | `{"who<br/>how often"}` |
 | Pipe | `==>`, or `== "the action" ==>` out of a decision point |
-| Signal | `-.->`, or `-. "what is read" .->` |
+| Signal | `-. "Δ gap" .->` out of a stock with a target; otherwise `-.->` or `-. "what is read" .->` |
 | Outside the boundary | `((☁)):::outside` |
 | Plain label | `(name):::plain` |
 
@@ -95,12 +108,13 @@ flowchart LR
 
 Mermaid chooses its own layout. A chain of more than about four stocks gets too wide to read left to right, so use `flowchart TB` (and `direction TB`) or split it into two diagrams. For a slide, draw the same elements by hand; the images in this guide were laid out that way, and their SVG sources are in `images/`.
 
-Where Mermaid will not render, give the same structure as a short list: the stocks and their targets, the flows, then each decision point on a line as `stock → who checks → what they do → flow it changes`.
+Where Mermaid will not render, give the same structure as a short list: the stocks and their targets, the flows, then each decision point on a line as `stock and its target → who reads the gap → what they do → flow it changes`.
 
 ## What makes a diagram useful
 
 - **Begin with the stock the problem is about.** Its flows come next, and the diagram widens only as far as the question needs.
 - **Put the target on the stock.** A target is a level someone wants a stock to hold, so it belongs on the stock, with how often it is checked.
+- **Label the signal out of that stock as the gap.** The decision point acts on the difference between level and target, so that difference is what the signal carries.
 - **Split a stock when part of it is governed differently.** "Unassigned alerts" and "Unassigned alerts older than 7 days" are separate boxes because only the second has a target. The flow between them is ageing.
 - **A signal runs from a stock to a decision point, and the pipe leaving the decision point ends at the flow it changes.** This follows from the book's definition of a feedback loop. If a signal starts from a person or a meeting, the question is which stock they are looking at. If it is unclear which flow the decision point changes, the loop may not be closed, and that is worth saying.
 - **Name who is at each decision point.** A diamond with nobody in it is a sign that nobody is.
@@ -111,7 +125,8 @@ Where Mermaid will not render, give the same structure as a short list: the stoc
 
 - Can each stock be counted today, and does someone know the number?
 - Does each stock with a target say what the target is and how often it is checked?
-- Does each decision point read a stock, name who acts, and change a flow?
+- Does each decision point read a gap or a stock, name who acts, and change a flow?
+- Could whoever is at a decision point say today how big the gap is?
 - Is there a stock that nobody watches? A missing loop is often the finding.
 - Would it still read correctly printed in black and white?
 
@@ -125,7 +140,8 @@ The book draws stocks as boxes, flows as pipes with faucets, sources and sinks a
 | Pipe with a faucet | Flow (the ellipse) on a pipe |
 | Thin curved arrow from a small circle | Signal into a decision point, pipe out of it |
 | Goal written as a loose label | The target band on the stock |
-| Discrepancy and the decision that follows, as loose labels | Decision point |
+| Discrepancy, as a loose label | The Δ gap on the signal out of a stock with a target |
+| The decision that follows, as a loose label | Decision point |
 | B in the loop | A decision point is present |
 | R in the loop | A signal marked ↻ |
 
