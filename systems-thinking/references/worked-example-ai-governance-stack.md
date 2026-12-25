@@ -97,8 +97,8 @@ Assigning alerts and following up actions are leading indicators. The outcome me
 | Level | Owner | Cadence | Job | AI or human |
 |---|---|---|---|---|
 | 1 Detect | PEAK platform (FDD rules engine) | 24/7 real time | Detect faults, prioritise, notify site teams of P1-2 issues | AI |
-| Site-owned: Approve | Site FM | — | Review, assign owner, approve work | Human |
-| Site-owned: Action | Contractor and Site FM | — | Update, fix or close | Human |
+| Site-owned: Approve | Site FM | As work arrives | Review, assign owner, approve work | Human |
+| Site-owned: Action | Contractor and Site FM | As work arrives | Update, fix or close | Human |
 | 2 Assure | PEAK AI Agent Hannah (P1-5) | Scheduled review | Review alerts and actions, flag false alerts, reopen actions not fixed, follow up overdue actions | AI |
 | 3 Escalate | CIM CS Engineer | Daily / weekly | Review Hannah's escalations, triage P1-2 unassigned for 7 days, support site-team escalations | Human + AI |
 | 4 Govern | CIM CS Manager | Monthly | Report portfolio performance, escalate backlogs, recognise top performers, drive action | Human + AI |

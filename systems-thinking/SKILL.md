@@ -11,9 +11,9 @@ The central idea: a system's behaviour comes from its structure. Problems that p
 
 ## Pick the mode
 
-- **Apply** — the person has a problem, process or design to work on. Follow the method below.
-- **Look up** — the person asks what the book says, wants a definition, a principle or an example. Answer from the references, quote the book exactly, and say where it comes from. See "Using the book".
-- **Diagram** — the person wants a system drawn. Follow `references/diagramming.md`; steps 2 to 4 of the method supply the content.
+- **Apply:** the person has a problem, process or design to work on. Follow the method below.
+- **Look up:** the person asks what the book says, wants a definition, a principle or an example. Answer from the references, quote the book exactly, and say where it comes from. See "Using the book".
+- **Diagram:** the person wants a system drawn. Follow `references/diagramming.md`; steps 2 to 4 of the method supply the content.
 
 Questions often mix modes. When a look-up question carries a live problem ("what does Meadows call this, and what should we do?"), answer the look-up from the book first, then add a short, clearly labelled application: the one or two actions that follow, and how the person will know they worked. That is a light pass through steps 6 and 7, not the full method.
 
@@ -59,7 +59,7 @@ Compare the pattern with the system traps in `references/system-traps.md` and na
 
 ### 7. Say how it will be tested
 
-State what should change and by when: which measure moves first, which follows, what the stock's trend should look like in one, three and six months. Pose two or three what-if questions against the design (the inflow doubles; the owner is away; the target is met by gaming it). Recommend a small proving run and a date to come back and check the gain has held.
+State what should change and by when: which measure moves first, which follows, and what the stock's trend should look like over the next few review cycles. Pose two or three what-if questions against the design (the inflow doubles; the owner is away; the target is met by gaming it). Recommend a small proving run and a date to come back and check the gain has held.
 
 Why: a design that cannot be shown wrong cannot be improved, and gains decay when attention moves on.
 
@@ -78,13 +78,13 @@ Use the core every time: frame, stocks, flows, loops, measures. Bring in traps, 
 
 Use these sections, dropping any that add nothing:
 
-1. **The system in brief** — the trend, the purpose it serves in practice, the boundary.
-2. **Diagram** — Mermaid, in the notation in `references/diagramming.md`.
-3. **Stocks, flows and loops** — a table: stock; inflows; outflows; loop (B or R), owner, target, cadence. Note a delay where it is long compared with how fast the stock moves.
-4. **Measures and targets** — outcome measure first, then one row per target stock.
-5. **Traps to watch** — only those that fit, each with the evidence and the way out.
-6. **Where to intervene** — one to three changes, each tied to a stock, flow or loop.
-7. **How we will know** — expected behaviour over time, what-if checks, the proving run.
+1. **The system in brief:** the trend, the purpose it serves in practice, the boundary.
+2. **Diagram:** Mermaid, in the notation in `references/diagramming.md`.
+3. **Stocks, flows and loops:** a table: stock; inflows; outflows; loop (B or R), owner, target, cadence. Note a delay where it is long compared with how fast the stock moves.
+4. **Measures and targets:** outcome measure first, then one row per target stock.
+5. **Traps to watch:** only those that fit, each with the evidence and the way out.
+6. **Where to intervene:** one to three changes, each tied to a stock, flow or loop.
+7. **How we will know:** expected behaviour over time, what-if checks, the proving run.
 
 ## References
 
@@ -95,7 +95,7 @@ Use these sections, dropping any that add nothing:
 | `references/measures-and-targets.md` | Step 5, or reviewing someone's KPIs and SLAs |
 | `references/system-traps.md` | Step 6, or when a pattern sounds familiar (fixes that fail, gaming, drift, escalation) |
 | `references/leverage-points.md` | Step 6, or when asked where to intervene |
-| `references/book-examples.md` | Finding the book's example for a concept: a one-page index, business examples marked. It points into `book-examples-concepts.md`, `book-examples-traps.md`, `book-examples-leverage-points.md` and `book-examples-guidelines.md`, which hold the paraphrase, a verbatim quotation and the source location for each |
+| `references/book-examples.md` | Finding the book's example for a concept. A one-page index, business examples marked, into the four `book-examples-*.md` files, which give a paraphrase, a verbatim quotation and the source location for each |
 | `references/worked-example-ai-governance-stack.md` | Seeing the whole method applied to an operations problem; the model for depth and shape |
 | `references/thinking-in-systems/` | The full book text by chapter, with figures. Start from its `README.md`. Read a chapter when the guides are not enough or an exact passage is needed |
 

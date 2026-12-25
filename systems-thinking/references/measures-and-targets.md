@@ -21,11 +21,11 @@ Net flow tells you direction before the stock does. If inflow exceeds outflow th
 
 A target is the goal of a balancing loop. For it to work, state all five:
 
-1. **Stock** — exactly what is counted, including the threshold (older than 7 days, above priority 2).
-2. **Target level** — a number.
-3. **Owner** — the person or agent who acts on the gap.
-4. **Cadence** — how often the stock is read. This is the loop's delay; make it short compared with how fast the stock changes.
-5. **Action and flow** — what the owner does and which flow it changes.
+1. **Stock:** exactly what is counted, including the threshold (older than 7 days, above priority 2).
+2. **Target level:** a number.
+3. **Owner:** the person or agent who acts on the gap.
+4. **Cadence:** how often the stock is read. This is the loop's delay; make it short compared with how fast the stock changes.
+5. **Action and flow:** what the owner does and which flow it changes.
 
 Check the target against the drain it is fighting. In the book's thermostat example the room settles below the setting while heat leaks out, because the corrective flow only matches the leak once a gap has opened: “A stock-maintaining balancing feedback loop must have its goal set appropriately to compensate for draining or inflowing processes that affect that stock.” A team that can clear 20 items a week will not hold a backlog at zero against 30 arriving, whatever the target says.
 

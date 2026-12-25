@@ -8,10 +8,10 @@ Four marks, the same ones used in the AI Governance Stack design-system diagram 
 
 | Mark | Meaning | How to name it |
 |---|---|---|
-| Rectangle | **Stock** — something you could count if time stopped | A noun and a quantity: "Open actions", "Unassigned alerts" |
-| Ellipse | **Flow** — a rate that fills or drains a stock | A verb or event: "New alerts", "Resolve actions" |
-| Solid arrow | **Causal link** — material moving between a flow and a stock, or one step feeding the next | Usually unlabelled |
-| Dashed arrow | **Feedback** — information about a stock that changes a flow | The actor and the action: "CSE assigns", "Agent follows up" |
+| Rectangle | **Stock:** something you could count if time stopped | A noun and a quantity: "Open actions", "Unassigned alerts" |
+| Ellipse | **Flow:** a rate that fills or drains a stock | A verb or event: "New alerts", "Resolve actions" |
+| Solid arrow | **Causal link:** material moving between a flow and a stock, or one step feeding the next | Usually unlabelled |
+| Dashed arrow | **Feedback:** information about a stock that changes a flow | The actor and the action: "CSE assigns", "Agent follows up" |
 
 Two additions carry most of the practical value:
 

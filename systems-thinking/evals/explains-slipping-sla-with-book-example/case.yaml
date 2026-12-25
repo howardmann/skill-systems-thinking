@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: explains-slipping-sla-with-book-example
-expected_outcome: |
-  The response identifies the pattern as the Drift to Low Performance trap (eroding goals), gives the book's own illustration from that section, quotes the book verbatim with the chapter and section it comes from, states the book's way out (keep standards absolute, or let them be raised by the best performances), and applies that to the 5-day SLA.

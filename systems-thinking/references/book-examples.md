@@ -48,11 +48,11 @@ Where to find the book's own example for a concept. Each row lists the examples 
 
 These carry the core of the method and are the ones to use when illustrating an analysis:
 
-- **Car dealership inventory** (delays and oscillation; reacting faster makes it worse, reacting more gently damps it) — `book-examples-concepts.md` › Delays and oscillation; Chapter 2, Figures 29 to 36.
-- **Capital and investment** (a reinforcing loop of output reinvested, limited by depreciation) — `book-examples-concepts.md` › Reinforcing loops; Chapter 1, Figure 14 and Chapter 2, Figure 27.
-- **Thermostat and furnace** (a balancing loop whose goal must allow for the leak) — `book-examples-concepts.md` › Balancing loops; Chapter 2, Figure 15.
-- **Oil economy and fishing economy** (growth meeting a stock-limited and a flow-limited resource) — `book-examples-concepts.md` › Limits to growth; Chapter 2, Figures 37 and 42.
-- **Dutch electric meters** (information placed where the decision is made) — `book-examples-leverage-points.md` › 6. Information Flows.
-- **Falling market share and slipping standards** — `book-examples-traps.md` › Drift to Low Performance.
-- **Budgets spent out at year end** — `book-examples-traps.md` › Rule Beating.
-- **GNP and test scores as goals** — `book-examples-traps.md` › Seeking the Wrong Goal.
+- **Car dealership inventory** (delays and oscillation; reacting faster makes it worse, reacting more gently damps it): `book-examples-concepts.md` › Delays and oscillation; Chapter 2, Figures 29 to 36.
+- **Capital and investment** (a reinforcing loop of output reinvested, limited by depreciation): `book-examples-concepts.md` › Reinforcing loops; Chapter 1, Figure 14 and Chapter 2, Figure 27.
+- **Thermostat and furnace** (a balancing loop whose goal must allow for the leak): `book-examples-concepts.md` › Balancing loops; Chapter 2, Figure 15.
+- **Oil economy and fishing economy** (growth meeting a stock-limited and a flow-limited resource): `book-examples-concepts.md` › Limits to growth; Chapter 2, Figures 37 and 42.
+- **Dutch electric meters** (information placed where the decision is made): `book-examples-leverage-points.md` › 6. Information Flows.
+- **Falling market share and slipping standards**: `book-examples-traps.md` › Drift to Low Performance.
+- **Budgets spent out at year end**: `book-examples-traps.md` › Rule Beating.
+- **GNP and test scores as goals**: `book-examples-traps.md` › Seeking the Wrong Goal.
