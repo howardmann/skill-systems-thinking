@@ -1,6 +1,6 @@
 # Core concepts
 
-The working vocabulary from *Thinking in Systems*, with the principle behind each term and the question it prompts. Text in curly quotes is verbatim from the glossary or "Summary of Systems Principles" in `thinking-in-systems/08-appendix.md`; cite the appendix for these quotations, because the chapter call-outs word some of them differently. *Source* lines name the chapter section in `thinking-in-systems/` where the idea is discussed; open that section before quoting from it.
+The working vocabulary from *Thinking in Systems*. Each term has the book's definition, what it means in practice, an example from the book, and a diagram where the structure is easier to see than to describe. Text in curly quotes is verbatim from the glossary or "Summary of Systems Principles" in `thinking-in-systems/08-appendix.md`; cite the appendix for these quotations, because the chapter call-outs word some of them differently. *Source* lines name the chapter section in `thinking-in-systems/` where the idea is discussed; open that section before quoting from it. Examples are paraphrased from the book. The stock-and-flow diagrams use the notation in `diagramming.md`: rectangle for a stock, pill for a flow, solid arrow for work moving, dashed arrow for feedback, B for balancing, R for reinforcing. The diagrams under Hierarchy, Events, Limiting factor and Bounded rationality are plain sketches of an idea, not stock-and-flow diagrams.
 
 ## Contents
 
@@ -16,9 +16,19 @@ The working vocabulary from *Thinking in Systems*, with the principle behind eac
 
 “A set of elements or parts that is coherently organized and interconnected in a pattern or structure that produces a characteristic set of behaviors, often classified as its “function” or “purpose.””
 
-Three things to find: elements, interconnections, purpose. Elements are the easiest to see and usually matter least; changing the players rarely changes the game. Interconnections (rules, information, physical flows) and purpose matter most.
+Three things to find: elements, interconnections, purpose. Elements are the easiest to see and usually matter least. Interconnections (rules, information, physical flows) and purpose matter most.
 
-- Purpose is read from behaviour: “The least obvious part of the system, its function or purpose, is often the most crucial determinant of the system’s behavior.”
+**Example: a football team.** The book changes one thing at a time to show what carries the system:
+
+| Change | What happens |
+|---|---|
+| Every player (the elements) | Still recognisably a football team |
+| The rules (the interconnections) | A different game |
+| The purpose, from winning to losing | The system changes profoundly with every player and rule the same |
+
+The same holds for organisations: the book notes that General Motors and the U.S. Congress stay themselves as their members change.
+
+- Purpose is read from behaviour: “The least obvious part of the system, its function or purpose, is often the most crucial determinant of the system’s behavior.” A government that proclaims environmental protection and funds little of it does not have that purpose.
 - *Ask:* What does this system reliably produce, whatever anyone says it is for?
 - *Source:* `01-the-basics.md` › More Than the Sum of Its Parts; Look Beyond the Players to the Rules of the Game
 
@@ -27,6 +37,15 @@ Three things to find: elements, interconnections, purpose. Elements are the easi
 “An accumulation of material or information that has built up in a system over time.”
 
 A stock is what you could count if time stopped: inventory, backlog, cash, headcount, open tickets, trust. It changes only through its flows, so it changes slowly, and it carries the past forward: “A stock is the memory of the history of changing flows within the system.”
+
+**Example: inventories in a supply chain.** Stock held by distributors, wholesalers and retailers lets factories run steadily while demand jumps about, and lets customers be served while production varies. Each inventory absorbs the mismatch between what arrives and what leaves.
+
+```mermaid
+flowchart LR
+  make([Production]) --> dist[Distributor inventory]
+  dist --> ship([Shipments]) --> shop[Retail inventory]
+  shop --> sales([Sales])
+```
 
 - “Stocks act as delays or buffers or shock absorbers in systems.”
 - “Stocks allow inflows and outflows to be de-coupled and independent.”
@@ -39,6 +58,14 @@ A stock is what you could count if time stopped: inventory, backlog, cash, headc
 
 Flows are rates: arrivals, completions, hires, departures, spend. People watch inflows and forget outflows, which hides half the options: “A stock can be increased by decreasing its outflow rate as well as by increasing its inflow rate.”
 
+**Example: building a workforce.** A company can grow its headcount by hiring more, or by losing fewer people to quitting and firing. Both raise the stock, and the book points out that the two strategies can have very different costs.
+
+```mermaid
+flowchart LR
+  hire([Hiring]) --> staff[Workforce]
+  staff --> leave([Quitting and firing])
+```
+
 - *Ask:* What fills this stock and what drains it? Which of those can we actually influence?
 - *Source:* `01-the-basics.md` › Bathtubs 101
 
@@ -48,7 +75,16 @@ Flows are rates: arrivals, completions, hires, departures, spend. People watch i
 
 A steady backlog is not an idle one. Work may be pouring through it. A level that holds only because inflow happens to match outflow will move as soon as either changes.
 
-- *Source:* `08-appendix.md` › System Definitions: A Glossary
+**Example: the bathtub.** A tub holds 50 gallons and drains at 5 gallons a minute. After 5 minutes the tap is opened at 5 gallons a minute.
+
+| Minutes | Inflow | Outflow | Water in the tub |
+|---|---|---|---|
+| 0 to 5 | 0 | 5 a minute | Falls from 50 to 25 |
+| 5 onward | 5 a minute | 5 a minute | Holds at 25 |
+
+The level stops at whatever it had reached when the two flows became equal. Nothing about the tub is at rest.
+
+- *Source:* `01-the-basics.md` › Bathtubs 101, Figures 5 to 7; `08-appendix.md` › System Definitions: A Glossary
 
 ## Feedback
 
@@ -64,6 +100,15 @@ This definition works as a test for any control, review or governance step. A cl
 
 If any of the three is missing, the loop is open and the stock is unmanaged.
 
+**Example: a checking account.** As the cash in the account falls, you decide to work more hours, which raises the money coming in. When the balance is comfortable you ease off. You could act on spending instead. Either way the level of the stock, read by you, changes one of its own flows.
+
+```mermaid
+flowchart LR
+  earn([Earnings]) --> cash[Cash in account]
+  cash --> spend([Spending])
+  cash -. "B: balance low, work more hours" .-> earn
+```
+
 - Feedback cannot fix the past: “The information delivered by a feedback loop—even nonphysical feedback—can affect only future behavior; it can’t deliver a signal fast enough to correct behavior that drove the current feedback.”
 - *Ask:* When this number moves, who sees it, how soon, and what do they then do differently?
 - *Source:* `01-the-basics.md` › How the System Runs Itself—Feedback; `02-a-brief-visit-to-the-systems-zoo.md` › A Stock with Two Competing Balancing Loops—a Thermostat (feedback affects only future behaviour)
@@ -74,14 +119,34 @@ If any of the three is missing, the loop is open and the stock is unmanaged.
 
 A balancing loop pulls a stock toward a goal: a thermostat, a reorder point, an SLA, a budget. It works on the gap between the goal and the actual level.
 
-- The goal has to allow for everything else acting on the stock: “A stock-maintaining balancing feedback loop must have its goal set appropriately to compensate for draining or inflowing processes that affect that stock. Otherwise, the feedback process will fall short of or exceed the target for the stock.” In the thermostat example the room settles below the setting because heat keeps leaking while the furnace catches up.
+**Example: the thermostat.** The furnace loop pulls the room toward the setting. A second balancing loop, heat leaking outside, pulls it toward the outdoor temperature. With the thermostat set at 18°C the room levels off slightly below 18°C, because the leak keeps draining heat while the furnace is still responding.
+
+```mermaid
+flowchart LR
+  heat([Heat from furnace]) --> room[Room temperature]
+  room --> leak([Heat leaking outside])
+  room -. "B: below the setting, furnace on" .-> heat
+  room -. "B: warmer than outdoors, more leaks" .-> leak
+```
+
+- The goal has to allow for everything else acting on the stock: “A stock-maintaining balancing feedback loop must have its goal set appropriately to compensate for draining or inflowing processes that affect that stock. Otherwise, the feedback process will fall short of or exceed the target for the stock.”
 - A balancing loop also resists change you want. If a stock will not move, look for the loop holding it in place.
 - *Ask:* What is the target, who set it, and is the corrective flow strong enough for the drain it is fighting?
-- *Source:* `01-the-basics.md` › Stabilizing Loops—Balancing Feedback; `02-a-brief-visit-to-the-systems-zoo.md` › A Stock with Two Competing Balancing Loops—a Thermostat
+- *Source:* `01-the-basics.md` › Stabilizing Loops—Balancing Feedback; `02-a-brief-visit-to-the-systems-zoo.md` › A Stock with Two Competing Balancing Loops—a Thermostat, Figure 15
 
 ### Goal, target and discrepancy
 
-Every balancing loop holds a desired level. The difference between desired and actual is the discrepancy, and the size of the discrepancy drives the response. Three things follow: an unstated goal cannot be managed, a goal that drifts drags the system with it (see Drift to Low Performance in `system-traps.md`), and a goal that measures the wrong thing will be met faithfully (see Seeking the Wrong Goal).
+Every balancing loop holds a desired level. The difference between desired and actual is the discrepancy, and the size of the discrepancy drives the response. An unstated goal cannot be managed, a goal that drifts drags the system with it (see Drift to Low Performance in `system-traps.md`), and a goal that measures the wrong thing will be met faithfully (see Seeking the Wrong Goal).
+
+**Examples: the thermostat lesson in business.** The book draws the same lesson three times: a goal that ignores what drains the stock in the meantime will be missed.
+
+| Goal | What drains the stock while you act | Result if the goal ignores it |
+|---|---|---|
+| Restock a store to its target inventory | Goods keep selling while the order is on its way | Inventory is never quite high enough |
+| Grow the workforce to a new headcount | People keep leaving during the hiring | Headcount falls short |
+| Pay off a credit card | New charges and interest accrue while you pay | The debt does not come down as planned |
+
+- *Source:* `02-a-brief-visit-to-the-systems-zoo.md` › A Stock with Two Competing Balancing Loops—a Thermostat
 
 ### Reinforcing loop (R)
 
@@ -89,9 +154,19 @@ Every balancing loop holds a desired level. The difference between desired and a
 
 More leads to more: interest on savings, capital that produces output that is reinvested, reputation that brings customers who build reputation. The same structure runs downhill: lost customers reduce revenue, which reduces service, which loses customers.
 
+**Example: reinvestment in capital.** The more machines and factories there are, the more output they produce, and the more output there is, the more can be invested in new machines and factories. The book calls this the central engine of growth in an economy.
+
+```mermaid
+flowchart LR
+  inv([Investment]) --> cap[Capital]
+  cap -. "R: more capital, more output to reinvest" .-> inv
+```
+
+A reinforcing loop grows by a percentage, so it doubles on a schedule. The book's shortcut: doubling time is about 70 divided by the growth rate in percent. $100 at 7% doubles in 10 years; at 5% it takes 14.
+
 - Nothing physical grows forever: “In physical, exponentially growing systems, there must be at least one reinforcing loop driving the growth *and* at least one balancing loop constraining the growth, because no system can grow forever in a finite environment.”
 - *Ask:* What feeds on its own success here, and what will eventually limit it?
-- *Source:* `01-the-basics.md` › Runaway Loops—Reinforcing Feedback; `02-a-brief-visit-to-the-systems-zoo.md` › A Renewable Stock Constrained by a Nonrenewable Stock—an Oil Economy (limits to growth)
+- *Source:* `01-the-basics.md` › Runaway Loops—Reinforcing Feedback, Figures 12 to 14; `02-a-brief-visit-to-the-systems-zoo.md` › A Renewable Stock Constrained by a Nonrenewable Stock—an Oil Economy (limits to growth)
 
 ### Shifting dominance
 
@@ -99,18 +174,50 @@ More leads to more: interest on savings, capital that produces output that is re
 
 Growth that levels off, or a stable system that suddenly runs away, is usually one loop losing strength to another. Ask which loop is in charge now and what would hand control to a different one.
 
-- *Source:* `02-a-brief-visit-to-the-systems-zoo.md` › A Stock with One Reinforcing Loop and One Balancing Loop—Population and Industrial Economy
+**Example: capital stock.** Investment of output is a reinforcing loop; depreciation is a balancing loop on the same stock. Capital grows while investment outruns depreciation, holds steady when they match, and declines when wear-out wins. Which loop dominates depends on the share of output reinvested and how long the capital lasts.
+
+```mermaid
+flowchart LR
+  inv([Investment]) --> cap[Capital stock]
+  cap --> dep([Depreciation])
+  cap -. "R: more capital, more output to reinvest" .-> inv
+  cap -. "B: more capital, more wears out" .-> dep
+```
+
+The thermostat shows the same shift over a day: on a very cold night the leak overwhelms the furnace and the room cools with the heating full on; as the outside warms the furnace loop takes over again.
+
+- *Source:* `02-a-brief-visit-to-the-systems-zoo.md` › A Stock with One Reinforcing Loop and One Balancing Loop—Population and Industrial Economy, Figure 27
 
 ### Delay
 
 “A delay in a balancing feedback loop makes a system likely to oscillate.”
 
-Delays sit in perceiving a change, deciding to respond, and the response taking effect. The car dealership in Chapter 2 has all three, and its inventory swings as a result. Reacting faster made the swings worse; reacting more gently damped them.
+Delays sit in perceiving a change, deciding to respond, and the response taking effect.
+
+**Example: the car dealership.** A dealer keeps enough cars on the lot to cover ten days of sales and orders from the factory to close any gap. Her loop has three delays: she averages recent sales before trusting a change, she corrects only part of a shortfall with each order, and the factory takes days to deliver.
+
+```mermaid
+flowchart LR
+  del([Deliveries]) --> lot[Cars on the lot]
+  lot --> sales([Sales])
+  lot -. "B: perceive sales (delay), order to close the gap (delay), factory delivers (delay)" .-> del
+```
+
+When sales rise by 10 percent and stay there:
+
+| What she does | What the inventory does |
+|---|---|
+| Orders on the delayed information she has | Drops, overshoots when the larger orders land, then swings back and forth |
+| Reacts faster by trusting sales changes sooner | Much the same, if anything slightly worse |
+| Reacts faster by correcting shortfalls more quickly | Swings get much worse |
+| Reacts more gently, spreading the correction out | Swings damp and the lot settles at its new level |
+
+The oscillation comes from the structure, not from her judgement, and the delay she cannot change (the factory's) matters most. The book's comment on the third row is that she found a strong lever and pulled it the wrong way.
 
 - “Changing the length of a delay may make a large change in the behavior of a system.”
 - “When there are long delays in feedback loops, some sort of foresight is essential.”
 - *Ask:* How old is the information by the time someone acts on it, and how long before the action shows up in the stock?
-- *Source:* `02-a-brief-visit-to-the-systems-zoo.md` › A System with Delays—Business Inventory; `04-why-systems-surprise-us.md` › Ubiquitous Delays
+- *Source:* `02-a-brief-visit-to-the-systems-zoo.md` › A System with Delays—Business Inventory, Figures 29 to 36; `04-why-systems-surprise-us.md` › Ubiquitous Delays
 
 ## Why systems hold together
 
@@ -120,20 +227,41 @@ Delays sit in perceiving a change, deciding to respond, and the response taking 
 
 Resilience comes from many loops that can restore the system in different ways, and it is usually invisible until it is gone. Tuning for efficiency or stability often spends it. “Systems need to be managed not only for productivity or stability, they also need to be managed for resilience.”
 
+**Example: just-in-time deliveries.** Delivering products to retailers and parts to manufacturers just in time has reduced inventory instability and cut costs in many industries. It has also left production more exposed to disruptions in fuel supply, traffic, computer systems and labour, because the buffer stock that used to absorb them is gone. The book's other business example is the large organisation whose feedback has to travel through so many layers that it arrives late and distorted.
+
+- *Ask:* What has been removed in the name of efficiency that used to absorb shocks?
 - *Source:* `03-why-systems-work-so-well.md` › Resilience
 
 ### Self-organization
 
 “The ability of a system to structure itself, to create new structure, to learn, or diversify.”
 
-The capacity of people and teams to invent new ways of working. Rules that demand uniformity suppress it.
+The capacity of people and teams to invent new ways of working. It needs freedom, experiment and some disorder, which is why it is often traded away for short-term productivity and control.
 
+**Example: from coal and steam to the assembly plant.** The book's picture of a society self-organizing is a handful of ideas elaborated over time into assembly plants, cities and a worldwide communications network. Its picture of the opposite is the organisation that treats workers as mechanical parts of a production process, and economic policy that favours established enterprises over upstarts.
+
+- *Ask:* Where can people here change how the work is done, and what stops them?
 - *Source:* `03-why-systems-work-so-well.md` › Self-Organization
 
 ### Hierarchy and suboptimization
 
 Subsystems nested in larger systems reduce the information any one part must handle. The failure mode is suboptimization: “The behavior resulting from a subsystem’s goals dominating at the expense of the total system’s goals.” The reverse failure is too much central control. “Hierarchical systems evolve from the bottom up. The purpose of the upper layers of the hierarchy is to serve the purposes of the lower layers.”
 
+**Example: the two watchmakers.** Hora and Tempus both made watches of about a thousand parts. Tempus assembled each watch in one piece, and it fell apart whenever he was interrupted. Hora built stable subassemblies of about ten elements, combined ten of those into larger assemblies and ten of those into a watch, so an interruption cost him only the piece in hand. Hora prospered. Stable intermediate forms are what let complex systems be built and survive.
+
+```mermaid
+flowchart TB
+  whole[Whole system: the company] --> a[Subsystem: division]
+  whole --> b[Subsystem: division]
+  a --> a1[Team]
+  a --> a2[Team]
+  b --> b1[Team]
+  b --> b2[Team]
+```
+
+Suboptimization in the book is the team member who cares more for personal glory than for the team winning, and the corporation that bribes a government for its own advantage. Overcontrol is the coach who interferes with a good player's on-the-spot judgement.
+
+- *Ask:* Is a part doing well at the expense of the whole, or is the centre stopping the parts from doing their job?
 - *Source:* `03-why-systems-work-so-well.md` › Hierarchy; Interlude: Why the Universe Is Organized into Hierarchies—a Fable
 
 ## Why systems surprise us
@@ -142,9 +270,18 @@ Subsystems nested in larger systems reduce the information any one part must han
 
 “System structure is the source of system behavior. System behavior reveals itself as a series of events over time.”
 
-Three levels of explanation. Events are what happened this week. Behaviour is the trend over months. Structure is the stocks, flows and loops that produce the trend. Explanations at the event level invite blame and one-off fixes; explanations at the structure level show what to change.
+Three levels of explanation. Explanations at the event level invite blame and one-off fixes; explanations at the structure level show what to change.
 
-- *Source:* `04-why-systems-surprise-us.md` › Beguiling Events
+```mermaid
+flowchart TB
+  e["Events: what happened today"] --> b["Behaviour: the pattern over months or years"]
+  b --> s["Structure: the stocks, flows and loops that produce the pattern"]
+```
+
+**Example: a company losing market share.** The event-level explanation is whatever a competitor just did. The book's reading is that competitors are there to pick up the advantage but rarely cause the loss; the company produces it, at least in part, through its own policies. Its other example is the nightly news explaining each day's stock-market move by another event (the dollar, an election), which gives no ability to change anything.
+
+- *Ask:* Is this explanation about an event, a trend, or the structure behind the trend?
+- *Source:* `00-introduction.md`; `04-why-systems-surprise-us.md` › Beguiling Events
 
 ### Nonlinearity
 
@@ -152,6 +289,17 @@ Three levels of explanation. Events are what happened this week. Behaviour is th
 
 Twice the push does not give twice the result, and a little more load can tip a system from fine to failing. Be wary of extrapolating from the range you have seen.
 
+**Example: traffic on a highway.** Over a wide range, adding cars barely changes speed. Past that range, a few more cars make speed fall quickly, and at some density traffic stops.
+
+| Cars on the road | Speed |
+|---|---|
+| Light to moderate | Barely changes |
+| Heavy | Falls quickly with each addition |
+| Beyond a threshold | Zero: a jam |
+
+The book's business example is advertising: a little awakens interest in a product, a lot causes disgust.
+
+- *Ask:* Where is the threshold, and how close to it is the system running?
 - *Source:* `04-why-systems-surprise-us.md` › Linear Minds in a Nonlinear World; Interlude: Spruce Budworms, Firs, and Pesticides
 
 ### Boundaries
@@ -160,13 +308,41 @@ Twice the push does not give twice the result, and a little more load can tip a 
 
 The clouds in a diagram mark where you chose to stop looking. Draw the boundary around what the question needs, say what is outside it, and redraw it when the problem keeps coming from outside.
 
-- *Source:* `04-why-systems-surprise-us.md` › Nonexistent Boundaries
+**Example: behind the car dealer's clouds.** In the dealership diagram cars arrive from a cloud and leave into one. Behind the first cloud are raw materials, processing and production; behind the second are the stocks consumers hold and eventually discard.
+
+```mermaid
+flowchart LR
+  c1((☁)) --> del([Deliveries]) --> lot[Dealer inventory] --> sales([Sales]) --> c2((☁))
+```
+
+```mermaid
+flowchart LR
+  raw[Raw materials] --> prod([Production]) --> lot[Inventory]
+  lot --> sales([Sales]) --> home[Consumers' stocks] --> out([Depreciation or discard])
+```
+
+Whether the wider chain matters depends on the question. The book warns against both errors: a boundary too narrow (highways built to relieve traffic that attract housing along their length) and one too wide (diagrams that connect everything to everything).
+
+- *Ask:* What have I left behind a cloud, and does the answer change if I look there?
+- *Source:* `04-why-systems-surprise-us.md` › Nonexistent Boundaries, Figures 47 to 49
 
 ### Limiting factor
 
 “At any given time, the input that is most important to a system is the one that is most limiting.”
 
 Adding more of what is already plentiful does nothing. Growth itself changes which input is scarce, so the limit moves: “Any physical entity with multiple inputs and outputs is surrounded by layers of limits.”
+
+**Example: a fast-growing company.** In Jay Forrester's corporate-growth model the limit moves each time the company removes one:
+
+```mermaid
+flowchart TB
+  l1["Sales win orders faster than the factory can fill them: delivery delays lose customers"] --> f1([Expand production capacity])
+  f1 --> l2["Hiring in a hurry, training too little: poor quality loses customers"]
+  l2 --> f2([Invest in worker training])
+  f2 --> l3["Quality improves, orders pour in: order fulfilment and record keeping clog"]
+```
+
+"And so forth," the book says. Its conclusion is that there will always be limits, and that managers who do not choose and enforce their own will have them imposed.
 
 - *Ask:* What is the one input that, if increased, would raise output now? What will be the next limit after that?
 - *Source:* `04-why-systems-surprise-us.md` › Layers of Limits
@@ -177,8 +353,19 @@ Adding more of what is already plentiful does nothing. Growth itself changes whi
 
 People act sensibly on the information, incentives and pressures in front of them. Replacing the person leaves the behaviour unchanged if the position is unchanged. Change what the position can see and is rewarded for.
 
+**Example: the critic in the manager's seat.** Move someone into a position they used to criticise and they meet its information flows, incentives and pressures, and will most likely behave as their predecessors did. Business people over- and under-invest for the same reason: none of them knows what the others plan or what customers will buy.
+
+```mermaid
+flowchart LR
+  pos["What the position can see, is rewarded for and is pressed by"] --> dec([Decisions that are sensible from there]) --> res[Result for the whole system]
+  res -. "often invisible from the position" .-> pos
+```
+
+The book's remedy is to change the position's information. In a Dutch suburb of near-identical houses, families whose electricity meter was in the front hall used less than those whose meter was in the basement.
+
 - “The bounded rationality of each actor in a system may not lead to decisions that further the welfare of the system as a whole.”
-- *Source:* `04-why-systems-surprise-us.md` › Bounded Rationality
+- *Ask:* What can this person see and what are they rewarded for? Would I act differently in their seat?
+- *Source:* `04-why-systems-surprise-us.md` › Bounded Rationality; Interlude: Electric Meters in Dutch Houses
 
 ## Principles to keep in view
 

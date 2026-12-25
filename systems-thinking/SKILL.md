@@ -56,7 +56,7 @@ The references exist to inform judgement. None is required reading and none is a
 
 | File | What it holds | Useful when |
 |---|---|---|
-| `references/core-concepts.md` | Each term with the book's definition, what it means in practice and a question it prompts | A concept needs defining or explaining, or an idea in an answer wants checking against what the book says |
+| `references/core-concepts.md` | Each term with the book's definition, what it means in practice, an example from the book, a diagram where it helps, and a question it prompts | A concept needs defining or explaining, or an idea in an answer wants checking against what the book says |
 | `references/system-traps.md` | The eight traps: how each sounds in conversation, its structure, the book's way out | A situation sounds like a recurring pattern, such as a fix that fails, slipping standards or a gamed measure |
 | `references/leverage-points.md` | The twelve places to intervene, in the book's order, with its example for each | Weighing where to intervene, or judging whether a proposed change touches structure or only a setting |
 | `references/measures-and-targets.md` | How stocks, flows and loops translate into measures, targets and owners, and how measures go wrong | Someone is designing or reviewing KPIs, SLAs or a governance loop |
