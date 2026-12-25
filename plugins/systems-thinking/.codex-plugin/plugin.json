@@ -1,0 +1,6 @@
+{
+  "name": "systems-thinking",
+  "version": "1.0.0",
+  "description": "Apply systems thinking from Donella Meadows' Thinking in Systems to real problems: stocks, flows, feedback loops, targets and gaps, system traps and leverage points, with the book as source.",
+  "skills": "./skills/"
+}

@@ -1,0 +1,20 @@
+{
+  "name": "systems-thinking-skills",
+  "interface": {
+    "displayName": "Systems Thinking"
+  },
+  "plugins": [
+    {
+      "name": "systems-thinking",
+      "source": {
+        "source": "local",
+        "path": "./plugins/systems-thinking"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
