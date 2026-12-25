@@ -48,7 +48,7 @@ In the book's car dealership the circuit is: cars on the lot → the gap between
 Four cases cover most loops:
 
 - **A loop that holds a stock to a target** has a Δ gap signal and a decision point. This is nearly every loop in an operating system, and it is what the book calls a balancing loop.
-- **A loop that feeds itself** has no target and nobody deciding, so it has no decision point. Draw one signal from the stock back to its own flow and mark it ↻ with a few words. This is the book's reinforcing loop.
+- **A loop that feeds itself** has no target and nobody deciding, so it has no decision point. Draw one signal from the stock back to its own flow and mark it ↻ with a few words. This is the book's reinforcing loop. When the chain is the point, as in a flywheel, write its steps as plain labels along that signal; the Costco example in `core-concepts.md` does.
 - **A physical effect** such as heat leaking from a warm room is a signal from the stock to the flow, with a few words on it. No one decides, so there is no diamond. When the effect depends on a difference, the signal still carries a gap and says so.
 - **Several inputs** are several signals arriving at one decision point.
 

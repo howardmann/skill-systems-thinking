@@ -1,6 +1,6 @@
 # Core concepts
 
-The working vocabulary from *Thinking in Systems*. Each term has the book's definition, what it means in practice, an example from the book, and a diagram where the structure is easier to see than to describe. Text in curly quotes is verbatim from the glossary or "Summary of Systems Principles" in `thinking-in-systems/08-appendix.md`; cite the appendix for these quotations, because the chapter call-outs word some of them differently. *Source* lines name the chapter section in `thinking-in-systems/` where the idea is discussed; open that section before quoting from it. Examples are paraphrased from the book. Where the book draws the concept, its own figure is shown, followed by the same system drawn with this skill's six elements, which are set out under "Reading the diagrams" below. The diagrams under Hierarchy, Events, Limiting factor and Bounded rationality are plain sketches of an idea, not stock-and-flow diagrams.
+The working vocabulary from *Thinking in Systems*. Each term has the book's definition, what it means in practice, an example from the book, and a diagram where the structure is easier to see than to describe. Text in curly quotes is verbatim from the glossary or "Summary of Systems Principles" in `thinking-in-systems/08-appendix.md`; cite the appendix for these quotations, because the chapter call-outs word some of them differently. *Source* lines name the chapter section in `thinking-in-systems/` where the idea is discussed; open that section before quoting from it. Examples are paraphrased from the book, except one under Reinforcing loop that is marked as coming from outside it. Where the book draws the concept, its own figure is shown, followed by the same system drawn with this skill's six elements, which are set out under "Reading the diagrams" below. The diagrams under Hierarchy, Events, Limiting factor and Bounded rationality are plain sketches of an idea, not stock-and-flow diagrams.
 
 ## Contents
 
@@ -31,7 +31,7 @@ Dotted is information. Solid is work. A decision point takes information in and 
 Four more marks appear:
 
 - A small dashed circle is a source or sink outside the boundary of the diagram.
-- A plain label with no shape is something outside the system that influences a flow, such as customer demand. It is also used for a gap against an outside level, where the two signals being compared meet.
+- A plain label with no shape is something outside the system that influences a flow, such as customer demand. It is also used for a step along a signal: a gap against an outside level, where the two signals being compared meet, or a link in a chain that feeds itself.
 - Δ gap marks a discrepancy: usually between a stock and its target, which is what a decision point acts on, and sometimes between a stock and an outside level, as with a room and the weather.
 - ↻ on a signal marks a loop that feeds itself, and ⏱ marks a delay.
 
@@ -292,6 +292,42 @@ flowchart LR
 ```
 
 A reinforcing loop grows by a percentage, so it doubles on a schedule. The book's shortcut: doubling time is about 70 divided by the growth rate in percent. $100 at 7% doubles in 10 years; at 5% it takes 14.
+
+**Example from outside the book: Costco.** A reinforcing loop working in a company's favour, taken from two articles on Costco's annual report (linked below). The stock that feeds itself is paying members:
+
+1. Members buy in volume from a deliberately small range of around 4,000 products.
+2. That volume gives Costco pricing power with its suppliers, so its costs fall.
+3. Markups are capped at never more than 14%, so a lower cost becomes a lower price and does not stay as margin.
+4. Lower prices bring in more members and keep the ones it has. Renewal runs at around 90%.
+5. More members buy more volume, and the loop goes round again.
+
+In the diagram the steps are written along the signal, so the loop can be traced from the stock back to its own inflow.
+
+Cash from sales and from the annual fee of roughly $65 pays for new warehouses, more than 900 so far. Each one adds members and volume, which is the same loop one turn further out.
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#ffffff", "primaryBorderColor": "#1b1f2a", "primaryTextColor": "#1b1f2a", "lineColor": "#1b1f2a", "edgeLabelBackground": "#ffffff", "clusterBkg": "#ffffff", "clusterBorder": "#9aa0a6"}, "flowchart": {"curve": "linear"}}}%%
+flowchart LR
+  subgraph canvas[" "]
+    direction LR
+    s((☁)):::outside ==> join([members join]) ==> members[paying members] ==> lapse([members lapse]) ==> k((☁)):::outside
+    members -.-> vol(more volume):::plain -.-> power(more buying power, lower costs):::plain -.-> price(lower prices):::plain -. "↻ feeds itself" .-> join
+    cap(markup cap: never more than 14%):::plain -.-> price
+  end
+  style canvas fill:#ffffff,stroke:none
+  classDef outside stroke-dasharray:3 3;
+  classDef plain fill:none,stroke:none;
+```
+
+What makes it worth studying is how deliberately the loop is kept closed:
+
+- **A rule closes it.** The markup cap is what sends each supplier saving back to members. Without the cap the saving would stop at the margin and the chain would end at step 3. It plays the part that the fraction of output invested plays in the book's capital loop: it sets how strongly the stock feeds its own inflow.
+- **The fee pays for the rule.** Membership fees are over 50% of total profits, which is what lets the margin on goods stay thin.
+- **The drains are kept small.** The fee selects for members who spend more and steal less: stock lost to theft and damage is around 0.1% of sales against an industry average of 1.6%. Staff are paid 37% more than Walmart's and about 90% stay. Costco pays more for sites so that a rival cannot open next door.
+
+Neither article says what will limit this loop. The book's rule is that something will, so the question to keep asking is which balancing loop arrives first.
+
+*Source, outside the book:* "How Costco makes money" (https://mannhowie.com/how-costo-makes-money) and "How Costco avoids failure? Focus on what sucks" (https://mannhowie.com/how-to-avoid-failure). Figures are as the first article gives them where the two differ; the second gives the markup cap as 15% and the fee as US$60.
 
 - Nothing physical grows forever: “In physical, exponentially growing systems, there must be at least one reinforcing loop driving the growth *and* at least one balancing loop constraining the growth, because no system can grow forever in a finite environment.”
 - *Ask:* What feeds on its own success here, and what will eventually limit it?
