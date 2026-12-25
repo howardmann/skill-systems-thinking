@@ -1,6 +1,6 @@
 # Book examples: index
 
-Where to find the book's own example for a concept. Each row lists the examples by label; open the file named to read the paraphrase, the verbatim quotation and the source location. Labels marked ● are business, economic or organisational.
+Where to find the book's own example for a concept. Each row lists the examples by label; open the file named, search it for the example's label, and read that entry for the paraphrase, the verbatim quotation and the source location. The detail files are long, so there is no need to read one through. Labels marked ● are business, economic or organisational.
 
 | Concept | Examples | File |
 |---|---|---|

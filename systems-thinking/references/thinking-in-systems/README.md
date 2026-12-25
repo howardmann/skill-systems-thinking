@@ -2,6 +2,8 @@
 
 Full text of Donella H. Meadows, *Thinking in Systems: A Primer*, edited by Diana Wright (Sustainability Institute, 2008; Earthscan edition, 2009), kept as the source material behind this skill. The core guide at the skill root (`../../core-concepts.md`) and the distilled guides one level up (`../system-traps.md`, `../leverage-points.md`, `../book-examples.md`) point back into these files.
 
+The chapters are long, 4,000 to 17,000 tokens each and about 106,000 in all. Do not read one through. Find the section in the table below, search the chapter for its heading, and read that section.
+
 ## What is here
 
 | File | Contents | Sections |

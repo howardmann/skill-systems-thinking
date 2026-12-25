@@ -53,7 +53,7 @@ Two habits are worth keeping whatever the form. Say where the person's influence
 
 ## Read these two first
 
-Two files sit beside this one and are part of the skill itself. Read both in full before applying the skill to a problem. The summary above is enough to recognise the ideas, but applying them needs the definitions, the test for a real feedback loop and the principles, and without those an answer drifts into loose analogy. Every other file assumes them.
+Two files sit beside this one and are part of the skill itself. Read both in full before applying the skill to a problem. The summary above is enough to recognise the ideas, but applying them needs the definitions, the test for a real feedback loop and the principles, and without those an answer drifts into loose analogy. Every other file assumes them. Together they are about 15,000 tokens. Read them once in a conversation; later turns can rely on that reading.
 
 | File | What it holds |
 |---|---|
@@ -62,23 +62,24 @@ Two files sit beside this one and are part of the skill itself. Read both in ful
 
 ## The supporting references
 
-The files in `references/` support those two. None is required reading and none is a template. Open what the situation calls for.
+The files in `references/` support those two. None is required reading and none is a template. Together they run to about 145,000 tokens, most of it the book, so reading them through would crowd out the person's problem. Open one when the situation calls for it, and read the part that answers the question.
 
-| File | What it holds | Useful when |
-|---|---|---|
-| `references/system-traps.md` | The eight traps: how each sounds in conversation, its structure, the book's way out | A situation sounds like a recurring pattern, such as a fix that fails, slipping standards or a gamed measure |
-| `references/leverage-points.md` | The twelve places to intervene, in the book's order, with its example for each | Weighing where to intervene, or judging whether a proposed change touches structure or only a setting |
-| `references/measures-and-targets.md` | How stocks, flows and loops translate into measures, targets and owners, and how measures go wrong | Someone is designing or reviewing KPIs, SLAs or a governance loop |
-| `references/book-examples.md` | An index of the book's examples by concept, business ones marked | An illustration from the book would help |
-| `references/worked-example-ai-governance-stack.md` | One real application to an operations problem, from framing through to measures | Seeing how the ideas combine in practice and how far a full treatment can go |
-| `references/thinking-in-systems/` | The book itself, by chapter, with its figures | The guides are not enough, or the exact passage and its context are needed |
+| File | What it holds | Useful when | Size in tokens |
+|---|---|---|---|
+| `references/system-traps.md` | The eight traps: how each sounds in conversation, its structure, the book's way out | A situation sounds like a recurring pattern, such as a fix that fails, slipping standards or a gamed measure | 3k |
+| `references/leverage-points.md` | The twelve places to intervene, in the book's order, with its example for each | Weighing where to intervene, or judging whether a proposed change touches structure or only a setting | 2k |
+| `references/measures-and-targets.md` | How stocks, flows and loops translate into measures, targets and owners, and how measures go wrong | Someone is designing or reviewing KPIs, SLAs or a governance loop | 2k |
+| `references/book-examples.md` | An index of the book's examples by concept, business ones marked | An illustration from the book would help | 3k for the index; 2k to 11k for each detail file |
+| `references/worked-example-ai-governance-stack.md` | One real application to an operations problem, from framing through to measures | Seeing how the ideas combine in practice and how far a full treatment can go | 3k |
+| `references/thinking-in-systems/` | The book itself, by chapter, with its figures | The guides are not enough, or the exact passage and its context are needed | 106k in all; 4k to 17k a chapter |
 
 How they fit together:
 
 - The guides are distillations. Text in curly quotation marks is the book's wording; everything else is paraphrase. Lines labelled "In operations" are interpretation, offered as a starting point.
-- `book-examples.md` is a one-page index. It points into four `book-examples-*.md` files, where each example has a paraphrase, one verbatim quotation and the section it comes from.
+- `book-examples.md` is a one-page index. It points into four `book-examples-*.md` files, where each example has a paraphrase, one verbatim quotation and the section it comes from. Pick the example in the index, then search the file it names for that example and read that entry alone.
 - The worked example shows depth, and its numbers and thresholds belong to that case. A different problem will have a different shape.
-- The book is the authority. Its `README.md` lists every chapter's sections and figures. Chapters are long, so go to the section needed. Reading the author's own argument is often the quickest way to understand why a principle holds, which matters more than the summary of it.
+- The book is the authority, and it is never read whole. Its `README.md` lists every chapter's sections and figures. Find the section there, search the chapter for its heading, and read that section alone. Reading the author's own argument is often the quickest way to understand why a principle holds, which matters more than the summary of it.
+- The images and figures are there to show the person. The text beside each one says what it shows, so there is rarely a reason to open one.
 
 ## Drawing on the book
 
