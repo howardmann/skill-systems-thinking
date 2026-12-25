@@ -6,10 +6,10 @@ An agent skill for applying systems thinking to real problems, built on Donella 
 
 ```
 systems-thinking/                  the skill; install or package this folder
-├── SKILL.md                       the framework, and how to use the references
-└── references/
-    ├── core-concepts.md           terms and principles, with the book's definitions
-    ├── diagram-elements.md        the six elements every diagram uses, and the Mermaid for each
+├── SKILL.md                       the framework, and how to use the files below
+├── core-concepts.md               read first: terms, the feedback loop test, the principles
+├── diagram-elements.md            read first: the six elements, the gap as a signal, the Mermaid for each
+└── references/                    supporting material, opened as needed
     ├── measures-and-targets.md    turning stocks, flows and loops into measures and SLAs
     ├── system-traps.md            the eight traps, how to spot them, the way out
     ├── leverage-points.md         the twelve places to intervene
@@ -22,7 +22,7 @@ systems-thinking/                  the skill; install or package this folder
 
 ## Install
 
-The skill is a folder holding a `SKILL.md` and the reference files it loads on demand. Copy or symlink `systems-thinking/` into the skills directory your agent reads, for example `.agents/skills/` inside a project. An agent without skill support can be pointed at `systems-thinking/SKILL.md` directly; every other file is reached from there by relative path.
+The skill is a folder holding a `SKILL.md`, two core guides the agent reads first, and reference files it loads on demand. Copy or symlink `systems-thinking/` into the skills directory your agent reads, for example `.agents/skills/` inside a project. An agent without skill support can be pointed at `systems-thinking/SKILL.md` directly; every other file is reached from there by relative path.
 
 ## Use
 

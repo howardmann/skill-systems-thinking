@@ -39,7 +39,7 @@ Site operators and contractors own resolution. CIM owns the operating system aro
 
 ![AI Governance Stack](images/ai-governance-stack.png)
 
-The elements are explained in `diagram-elements.md`. What to notice:
+The elements are explained in `../diagram-elements.md`. What to notice:
 
 - The top row is the work. Alerts become actions and actions get resolved, along the pipes.
 - Each stock with a target is a slice of a stock that has waited too long, or that has been handed to the CS team. Splitting it out is what lets it carry a target.

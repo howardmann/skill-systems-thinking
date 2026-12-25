@@ -1,6 +1,6 @@
 # Thinking in Systems — source text
 
-Full text of Donella H. Meadows, *Thinking in Systems: A Primer*, edited by Diana Wright (Sustainability Institute, 2008; Earthscan edition, 2009), kept as the source material behind this skill. The distilled guides one level up (`../core-concepts.md`, `../system-traps.md`, `../leverage-points.md`, `../book-examples.md`) point back into these files.
+Full text of Donella H. Meadows, *Thinking in Systems: A Primer*, edited by Diana Wright (Sustainability Institute, 2008; Earthscan edition, 2009), kept as the source material behind this skill. The core guide at the skill root (`../../core-concepts.md`) and the distilled guides one level up (`../system-traps.md`, `../leverage-points.md`, `../book-examples.md`) point back into these files.
 
 ## What is here
 

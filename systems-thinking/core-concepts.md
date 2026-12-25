@@ -1,6 +1,6 @@
 # Core concepts
 
-The working vocabulary from *Thinking in Systems*. Each term has the book's definition, what it means in practice, an example from the book, and a diagram where the structure is easier to see than to describe. Text in curly quotes is verbatim from the glossary or "Summary of Systems Principles" in `thinking-in-systems/08-appendix.md`; cite the appendix for these quotations, because the chapter call-outs word some of them differently. *Source* lines name the chapter section in `thinking-in-systems/` where the idea is discussed; open that section before quoting from it. Examples are paraphrased from the book, except one under Reinforcing loop that is marked as coming from outside it. Where the book draws the concept, its own figure is shown, followed by the same system drawn with this skill's six elements, which are set out under "Reading the diagrams" below. The diagrams under Hierarchy, Events, Limiting factor and Bounded rationality are plain sketches of an idea, not stock-and-flow diagrams.
+The working vocabulary from *Thinking in Systems*. Each term has the book's definition, what it means in practice, an example from the book, and a diagram where the structure is easier to see than to describe. Text in curly quotes is verbatim from the glossary or "Summary of Systems Principles" in `references/thinking-in-systems/08-appendix.md`; cite the appendix for these quotations, because the chapter call-outs word some of them differently. *Source* lines name the chapter section in `references/thinking-in-systems/` where the idea is discussed; open that section before quoting from it. Examples are paraphrased from the book, except one under Reinforcing loop that is marked as coming from outside it. Where the book draws the concept, its own figure is shown, followed by the same system drawn with this skill's six elements, which are set out under "Reading the diagrams" below. The diagrams under Hierarchy, Events, Limiting factor and Bounded rationality are plain sketches of an idea, not stock-and-flow diagrams.
 
 ## Contents
 
@@ -15,7 +15,7 @@ The working vocabulary from *Thinking in Systems*. Each term has the book's defi
 
 Every diagram in this guide is drawn with the same six elements.
 
-![The six elements](images/diagram-elements.png)
+![The six elements](references/images/diagram-elements.png)
 
 | Element | Drawn as | What it means | How to label it |
 |---|---|---|---|
@@ -69,7 +69,7 @@ A stock is what you could count if time stopped: inventory, backlog, cash, headc
 
 **Example: inventories in a supply chain.** Stock held by distributors, wholesalers and retailers lets factories run steadily while demand jumps about, and lets customers be served while production varies. Each inventory absorbs the mismatch between what arrives and what leaves.
 
-![Book, Figure 1](thinking-in-systems/figures/fig-01.png)
+![Book, Figure 1](references/thinking-in-systems/figures/fig-01.png)
 
 *Book, Figure 1: how to read a stock-and-flow diagram. Boxes are stocks, pipes with faucets are flows, clouds are sources and sinks left out of the picture.*
 
@@ -112,7 +112,7 @@ flowchart LR
 
 A stock can have several of each. The book's reservoir:
 
-![Book, Figure 3](thinking-in-systems/figures/fig-03.png)
+![Book, Figure 3](references/thinking-in-systems/figures/fig-03.png)
 
 *Book, Figure 3: a reservoir with two inflows and two outflows.*
 
@@ -134,7 +134,7 @@ A steady backlog is not an idle one. Work may be pouring through it. A level tha
 
 The level stops at whatever it had reached when the two flows became equal. Nothing about the tub is at rest.
 
-![Book, Figure 7](thinking-in-systems/figures/fig-07.png)
+![Book, Figure 7](references/thinking-in-systems/figures/fig-07.png)
 
 *Book, Figure 7: the flows (top) and the water in the tub (bottom).*
 
@@ -157,7 +157,7 @@ If any of the four is missing, the loop is open and the stock is unmanaged. The 
 
 **Example: a checking account.** As the cash in the account falls, you decide to work more hours, which raises the money coming in. When the balance is comfortable you ease off. You could act on spending instead. Either way the gap between the balance and what feels comfortable, read by you, changes one of the stock's own flows.
 
-![Book, Figure 8](thinking-in-systems/figures/fig-08.png)
+![Book, Figure 8](references/thinking-in-systems/figures/fig-08.png)
 
 *Book, Figure 8: how the book draws feedback. The thin curved arrow is an information link: it leaves the stock from a small circle and points at the flow it adjusts.*
 
@@ -189,7 +189,7 @@ A balancing loop pulls a stock toward a goal: a thermostat, a reorder point, an 
 
 **Example: the thermostat.** The furnace loop pulls the room toward the setting. A second balancing loop, heat leaking outside, pulls it toward the outdoor temperature. With the thermostat set at 18°C the room levels off slightly below 18°C, because the leak keeps draining heat while the furnace is still responding.
 
-![Book, Figure 15](thinking-in-systems/figures/fig-15.png)
+![Book, Figure 15](references/thinking-in-systems/figures/fig-15.png)
 
 *Book, Figure 15: room temperature regulated by a thermostat and furnace. Each B marks a balancing loop.*
 
@@ -228,7 +228,7 @@ The gap is the information a balancing loop runs on. In the diagrams it is the s
 - **A target nobody compares with the level changes nothing.** Someone or something has to see the gap, at a decision point, often enough to act on it.
 - **The response follows the size of the gap.** A large gap brings a strong correction, and the correction eases as the gap closes: “The change is faster at first, and then slower, as the discrepancy between the stock and the goal decreases.”
 
-The goal itself deserves the same scrutiny. An unstated goal cannot be managed, a goal that drifts drags the system with it (see Drift to Low Performance in `system-traps.md`), and a goal that measures the wrong thing will be met faithfully (see Seeking the Wrong Goal).
+The goal itself deserves the same scrutiny. An unstated goal cannot be managed, a goal that drifts drags the system with it (see Drift to Low Performance in `references/system-traps.md`), and a goal that measures the wrong thing will be met faithfully (see Seeking the Wrong Goal).
 
 **Examples: the thermostat lesson in business.** The book draws the same lesson three times: a goal that ignores what drains the stock in the meantime will be missed.
 
@@ -240,7 +240,7 @@ The goal itself deserves the same scrutiny. An unstated goal cannot be managed, 
 
 The book's first balancing loop shows the goal and the gap as named parts of the loop:
 
-![Book, Figure 9](thinking-in-systems/figures/fig-09.png)
+![Book, Figure 9](references/thinking-in-systems/figures/fig-09.png)
 
 *Book, Figure 9: the energy level of a coffee drinker. The desired level and the actual level meet in the discrepancy, which drives the correction.*
 
@@ -271,7 +271,7 @@ More leads to more: interest on savings, capital that produces output that is re
 
 **Example: reinvestment in capital.** The more machines and factories there are, the more output they produce, and the more output there is, the more can be invested in new machines and factories. The book calls this the central engine of growth in an economy.
 
-![Book, Figure 14](thinking-in-systems/figures/fig-14.png)
+![Book, Figure 14](references/thinking-in-systems/figures/fig-14.png)
 
 *Book, Figure 14: reinvestment in capital. R marks the reinforcing loop.*
 
@@ -341,7 +341,7 @@ Growth that levels off, or a stable system that suddenly runs away, is usually o
 
 **Example: capital stock.** Investment of output is a reinforcing loop; depreciation is a balancing loop on the same stock. Capital grows while investment outruns depreciation, holds steady when they match, and declines when wear-out wins. Which loop dominates depends on the share of output reinvested and how long the capital lasts.
 
-![Book, Figure 27](thinking-in-systems/figures/fig-27.png)
+![Book, Figure 27](references/thinking-in-systems/figures/fig-27.png)
 
 *Book, Figure 27: a reinforcing loop of investment and a balancing loop of depreciation on one stock.*
 
@@ -375,7 +375,7 @@ Delays sit in perceiving a change, deciding to respond, and the response taking 
 
 **Example: the car dealership.** A dealer keeps enough cars on the lot to cover ten days of sales and orders from the factory to close any gap. Her loop has three delays: she averages recent sales before trusting a change, she corrects only part of a shortfall with each order, and the factory takes days to deliver.
 
-![Book, Figure 31](thinking-in-systems/figures/fig-31.png)
+![Book, Figure 31](references/thinking-in-systems/figures/fig-31.png)
 
 *Book, Figure 31: the dealership with its perception, response and delivery delays.*
 
@@ -407,7 +407,7 @@ When sales rise by 10 percent and stay there:
 | Reacts faster by correcting shortfalls more quickly | Swings get much worse |
 | Reacts more gently, spreading the correction out | Swings damp and the lot settles at its new level |
 
-![Book, Figure 32](thinking-in-systems/figures/fig-32.png)
+![Book, Figure 32](references/thinking-in-systems/figures/fig-32.png)
 
 *Book, Figure 32: inventory after a 10 percent rise in sales, with the delays in place.*
 
@@ -441,7 +441,7 @@ The capacity of people and teams to invent new ways of working. It needs freedom
 
 The book's image for complex structure growing from a simple rule is the Koch snowflake: add a smaller triangle to the middle of every side, and repeat.
 
-![Book, Figure 46](thinking-in-systems/figures/fig-46.png)
+![Book, Figure 46](references/thinking-in-systems/figures/fig-46.png)
 
 *Book, Figure 46: a Koch snowflake.*
 
@@ -536,7 +536,7 @@ flowchart LR
   classDef outside stroke-dasharray:3 3;
 ```
 
-![Book, Figure 47](thinking-in-systems/figures/fig-47.png)
+![Book, Figure 47](references/thinking-in-systems/figures/fig-47.png)
 
 *Book, Figure 47: some of the stocks behind the clouds.*
 

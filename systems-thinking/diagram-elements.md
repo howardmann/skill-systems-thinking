@@ -4,7 +4,7 @@ Six elements are enough to draw the systems this skill deals with. Each differs 
 
 A diagram is never required. Use one when it helps someone see where a problem accumulates, what moves it and who is meant to act, or when one is asked for.
 
-![The six elements](images/diagram-elements.png)
+![The six elements](references/images/diagram-elements.png)
 
 ## The elements
 
@@ -21,11 +21,11 @@ Dotted is information. Solid is work. A decision point takes information in and 
 
 A source or sink outside the boundary is a small dashed circle. A plain label with no shape is something that feeds a signal from outside, such as customer demand, or a gap against an outside level.
 
-The words are the book's. It describes flows of information as “signals that go to decision points or action points within a system”, and says of its own diagrams: “It emphasizes that action or change always proceeds through adjusting flows.” (`thinking-in-systems/01-the-basics.md` › Look Beyond the Players to the Rules of the Game; Figure 8.)
+The words are the book's. It describes flows of information as “signals that go to decision points or action points within a system”, and says of its own diagrams: “It emphasizes that action or change always proceeds through adjusting flows.” (`references/thinking-in-systems/01-the-basics.md` › Look Beyond the Players to the Rules of the Game; Figure 8.)
 
 ## The gap is the signal
 
-A decision point does not act on a stock's level alone. It acts on the gap between the level and the target, which the book calls the discrepancy: “It is the gap, the discrepancy, between your actual and desired levels of energy for work that drives your decisions to adjust your daily caffeine intake.” (`thinking-in-systems/01-the-basics.md` › Stabilizing Loops—Balancing Feedback.)
+A decision point does not act on a stock's level alone. It acts on the gap between the level and the target, which the book calls the discrepancy: “It is the gap, the discrepancy, between your actual and desired levels of energy for work that drives your decisions to adjust your daily caffeine intake.” (`references/thinking-in-systems/01-the-basics.md` › Stabilizing Loops—Balancing Feedback.)
 
 So the signal leaving a stock with a target is labelled **Δ gap**. It carries one number: how far the stock is from where it is meant to be.
 
@@ -35,13 +35,13 @@ So the signal leaving a stock with a target is labelled **Δ gap**. It carries o
 - A signal out of a stock with no target carries a reading, and is labelled with what is read.
 - A stock can have a second gap, against a level nobody chose. A heated room is held to the thermostat setting and is also drawn toward the outdoor temperature. Write that gap as a plain label where the two signals meet, the stock's and the outside level's, and run one signal on from it to the flow it drives: "Δ gap: room against outside". The thermostat diagram in `core-concepts.md` shows both gaps on one stock.
 
-The size of the gap sets the size of the response: “Usually the greater the discrepancy between the goal and the actual situation, the more emphatic the action will be.” (`thinking-in-systems/05-system-traps-and-opportunities.md` › Policy Resistance—Fixes that Fail.) A decision point that is shown the level without the target, or the target without the level, has nothing to act on. That is a common way for a loop to exist on paper and do nothing.
+The size of the gap sets the size of the response: “Usually the greater the discrepancy between the goal and the actual situation, the more emphatic the action will be.” (`references/thinking-in-systems/05-system-traps-and-opportunities.md` › Policy Resistance—Fixes that Fail.) A decision point that is shown the level without the target, or the target without the level, has nothing to act on. That is a common way for a loop to exist on paper and do nothing.
 
 ## Reading a feedback loop
 
 A feedback loop has no symbol of its own. It is a circuit you can trace with a finger: out of a stock along a signal that carries the gap to its target, into a decision point, out along a pipe as the action taken, into a flow, and back into the stock.
 
-![Car dealership inventory](images/car-dealership-inventory.png)
+![Car dealership inventory](references/images/car-dealership-inventory.png)
 
 In the book's car dealership the circuit is: cars on the lot → the gap between the lot and ten days of sales → the dealer → orders to the factory → deliveries → cars on the lot. A second signal brings recent sales into the same decision point, because sales set the target. The ⏱ marks where a delay sits.
 
@@ -56,9 +56,9 @@ The letters B and R are not used. A reader can see the difference: a diamond mea
 
 ## A full example
 
-![AI Governance Stack](images/ai-governance-stack.png)
+![AI Governance Stack](references/images/ai-governance-stack.png)
 
-Three stocks carry targets. Each sends its gap to a decision point that names who acts. A fourth decision point, the AI Agent's review, reads two stocks and acts on one flow. The CSE decision point at the bottom has two pipes out, because the CSE either resolves an action or reassigns it. The worked example in `worked-example-ai-governance-stack.md` explains it.
+Three stocks carry targets. Each sends its gap to a decision point that names who acts. A fourth decision point, the AI Agent's review, reads two stocks and acts on one flow. The CSE decision point at the bottom has two pipes out, because the CSE either resolves an action or reassigns it. The worked example in `references/worked-example-ai-governance-stack.md` explains it.
 
 ## In Mermaid
 
@@ -108,7 +108,7 @@ flowchart LR
   style canvas fill:#ffffff,stroke:none
 ```
 
-Mermaid chooses its own layout. A chain of more than about four stocks gets too wide to read left to right, so use `flowchart TB` (and `direction TB`) or split it into two diagrams. For a slide, draw the same elements by hand; the images in this guide were laid out that way, and their SVG sources are in `images/`.
+Mermaid chooses its own layout. A chain of more than about four stocks gets too wide to read left to right, so use `flowchart TB` (and `direction TB`) or split it into two diagrams. For a slide, draw the same elements by hand; the images in this guide were laid out that way, and their SVG sources are in `references/images/`.
 
 Where Mermaid will not render, give the same structure as a short list: the stocks and their targets, the flows, then each decision point on a line as `stock and its target → who reads the gap → what they do → flow it changes`.
 
@@ -161,4 +161,4 @@ The book draws both halves of a loop as information links. Here the half that le
 | Reinforcing and balancing loop on one stock | Chapter 2, Figures 21 and 27 | Growth with a limit |
 | Loops with perception, response and delivery delays | Chapter 2, Figures 29 and 31 | Ordering, staffing, any decision made on old data |
 
-Each is in `thinking-in-systems/` as the original image with a Mermaid redraw beneath it. The redraws keep the book's own structure, with loose labels for the variables it names (goals, discrepancies, rates). When reusing one, put the target on the stock and replace the loose labels with a decision point.
+Each is in `references/thinking-in-systems/` as the original image with a Mermaid redraw beneath it. The redraws keep the book's own structure, with loose labels for the variables it names (goals, discrepancies, rates). When reusing one, put the target on the stock and replace the loose labels with a decision point.

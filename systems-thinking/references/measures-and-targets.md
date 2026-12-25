@@ -19,7 +19,7 @@ Net flow tells you direction before the stock does. If inflow exceeds outflow th
 
 ## Setting a target that a loop can hold
 
-A target is the goal of a balancing loop. In a diagram it sits on the stock, the owner sits at the decision point, and the signal between them carries the gap between the two (see `diagram-elements.md`). It can do its job when six things are clear:
+A target is the goal of a balancing loop. In a diagram it sits on the stock, the owner sits at the decision point, and the signal between them carries the gap between the two (see `../diagram-elements.md`). It can do its job when six things are clear:
 
 1. **Stock:** exactly what is counted, including the threshold (older than 7 days, above priority 2).
 2. **Target level:** a number.

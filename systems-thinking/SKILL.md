@@ -19,7 +19,7 @@ The result to aim for is a person who understands their situation better and kno
 
 The book's central claim is that a system largely causes its own behaviour. Events are the visible surface. Beneath them are trends over time, and beneath those the structure of stocks, flows and feedback that generates the trends. An explanation at the level of events leads to blame and one-off fixes. An explanation at the level of structure shows what could be changed.
 
-A handful of ideas do most of the work:
+A handful of ideas do most of the work. `core-concepts.md` has each in full:
 
 - **Stocks.** Whatever accumulates: a backlog, inventory, cash, capacity, trust. Stocks are where persistent problems sit, and they are why change takes time. A problem that keeps returning is usually a stock whose inflow is outrunning its outflow.
 - **Flows.** What fills a stock and what drains it. People attend to inflows and overlook outflows, which hides half the options.
@@ -51,17 +51,24 @@ Form follows need. A conversational question deserves a conversational answer. A
 
 Two habits are worth keeping whatever the form. Say where the person's influence ends, because a recommendation aimed at something outside it wastes their effort. And when recommending a change, say what should happen as a result, because systems absorb fixes and the person needs a way to notice.
 
-## The reference files
+## Read these two first
 
-The references exist to inform judgement. None is required reading and none is a template. Open what the situation calls for.
+Two files sit beside this one and are part of the skill itself. Read both in full before applying the skill to a problem. The summary above is enough to recognise the ideas, but applying them needs the definitions, the test for a real feedback loop and the principles, and without those an answer drifts into loose analogy. Every other file assumes them.
+
+| File | What it holds |
+|---|---|
+| `core-concepts.md` | The vocabulary and the principles. Each term has the book's definition, what it means in practice, an example, a diagram and a question it prompts. It also sets out how a feedback loop is read here: a stock with a target, the gap between them, the signal that carries the gap, the decision point that acts on it, and the flow that changes. It ends with fifteen principles to check an analysis against. |
+| `diagram-elements.md` | The six elements those ideas are drawn and described with (stock, stock with a target, flow, decision point, pipe, signal), how the gap travels as a signal, and the Mermaid for each. Read it even when no diagram is wanted, because it is where the difference between information and work is made precise. |
+
+## The supporting references
+
+The files in `references/` support those two. None is required reading and none is a template. Open what the situation calls for.
 
 | File | What it holds | Useful when |
 |---|---|---|
-| `references/core-concepts.md` | Each term with the book's definition, what it means in practice, an example from the book, a diagram where it helps, and a question it prompts | A concept needs defining or explaining, or an idea in an answer wants checking against what the book says |
 | `references/system-traps.md` | The eight traps: how each sounds in conversation, its structure, the book's way out | A situation sounds like a recurring pattern, such as a fix that fails, slipping standards or a gamed measure |
 | `references/leverage-points.md` | The twelve places to intervene, in the book's order, with its example for each | Weighing where to intervene, or judging whether a proposed change touches structure or only a setting |
 | `references/measures-and-targets.md` | How stocks, flows and loops translate into measures, targets and owners, and how measures go wrong | Someone is designing or reviewing KPIs, SLAs or a governance loop |
-| `references/diagram-elements.md` | The six elements every diagram is drawn with (stock, stock with a target, flow, decision point, pipe, signal), how the gap between a stock and its target travels as a signal, how a feedback loop reads, and the Mermaid for each | A diagram is wanted, or a feedback loop needs explaining to someone |
 | `references/book-examples.md` | An index of the book's examples by concept, business ones marked | An illustration from the book would help |
 | `references/worked-example-ai-governance-stack.md` | One real application to an operations problem, from framing through to measures | Seeing how the ideas combine in practice and how far a full treatment can go |
 | `references/thinking-in-systems/` | The book itself, by chapter, with its figures | The guides are not enough, or the exact passage and its context are needed |
