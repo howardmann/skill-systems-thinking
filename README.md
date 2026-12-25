@@ -9,14 +9,14 @@ systems-thinking/                  the skill; install or package this folder
 ├── SKILL.md                       the framework, and how to use the references
 └── references/
     ├── core-concepts.md           terms and principles, with the book's definitions
-    ├── diagramming.md             stock-and-flow notation and a Mermaid template
+    ├── diagram-elements.md        the six elements every diagram uses, and the Mermaid for each
     ├── measures-and-targets.md    turning stocks, flows and loops into measures and SLAs
     ├── system-traps.md            the eight traps, how to spot them, the way out
     ├── leverage-points.md         the twelve places to intervene
     ├── book-examples.md           index of the book's examples by concept, business examples marked
     ├── book-examples-*.md         the examples: concepts, traps, leverage points, guidelines
     ├── worked-example-ai-governance-stack.md   the method applied to P1-2 fault resolution
-    ├── images/                    slides used by the worked example
+    ├── images/                    the element legend and two example diagrams, with SVG sources
     └── thinking-in-systems/       the book by chapter, original figures, Mermaid redraws
 ```
 

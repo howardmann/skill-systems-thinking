@@ -1,8 +1,8 @@
 # Worked example: the AI Governance Stack
 
-CIM's AI Governance Stack is the house example of these ideas applied to an operations problem: priority building faults (P1-2) were being detected faster than they were being resolved. The facts and figures below come from the "AI Governance Stack" deck (Google Slides); the section "Why this is systems thinking" is this skill's reading of it against the book.
+CIM's AI Governance Stack is the house example of these ideas applied to an operations problem: priority building faults (P1-2) were being detected faster than they were being resolved. The facts and figures below come from CIM's "AI Governance Stack" material; the section "Why this is systems thinking" is this skill's reading of it against the book.
 
-It shows one way the ideas combine and how far a full treatment can go. It is not a template: its sections follow the deck, and its nodes and thresholds belong to this portfolio.
+It shows one way the ideas combine and how far a full treatment can go. It is not a template: its stocks, thresholds and owners belong to this portfolio.
 
 ## 1. The problem, stated as behaviour over time
 
@@ -27,8 +27,6 @@ Site operators and contractors own resolution. CIM owns the operating system aro
 
 ## 3. The stock and its flows
 
-![Stock and flow framing from the deck](images/ai-governance-stack-stock-and-flow.png)
-
 | | |
 |---|---|
 | **Stock** | Unresolved operational risk: unassigned P1-2 alerts in fault, the overdue P1-2 action follow-up queue, reopened P1-2 overdue actions |
@@ -39,80 +37,67 @@ Site operators and contractors own resolution. CIM owns the operating system aro
 
 ## 4. The system diagram
 
-Original (Excalidraw, deck appendix "AI Governance Centre: Design System"):
+![AI Governance Stack](images/ai-governance-stack.png)
 
-![Design system diagram from the deck](images/ai-governance-stack-design-system.png)
+The elements are explained in `diagram-elements.md`. What to notice:
 
-The same structure in Mermaid, using the notation in `diagramming.md`:
+- The top row is the work. Alerts become actions and actions get resolved, along the pipes.
+- Each stock with a target is a slice of a stock that has waited too long, or that has been handed to the CS team. Splitting it out is what lets it carry a target.
+- Each diamond is a decision point: it names who checks the stock against its target, and the signal leaving it says what they do and which flow that changes.
+- Hannah's review reads open actions and resolved actions. It reopens actions that were closed while the fault was still present, and it reassigns actions to the CS team when the comments show an unhappy customer or a question about rules or tuning. It does not read unassigned alerts.
+
+The same structure in Mermaid:
 
 ```mermaid
 flowchart LR
-  na([New alerts]) ==> ua[Unassigned alerts]
-  ua ==> nact([New actions]) ==> oa[Open actions]
-  oa ==> ra([Resolve actions]) ==> res[Resolved actions]
-
-  ua ==> a7(["Aging P1-2 alerts > 7d"]) ==> s7["Unassigned P1-2 alerts > 7d"]:::target
-  s7 -. "B1: CSE assigns" .-> nact
-
-  oa ==> a30(["Aging stale P1-2 actions > 30d"]) ==> s30["Open P1-2 actions > 30d,<br/>no update > 30d"]:::target
-  s30 -. "B2: Hannah follows up" .-> oa
-  oa -. "Hannah resolves" .-> res
-
-  ua -. "Hannah QA" .-> fq([Flag QA])
-  oa -. "Hannah QA" .-> fq
-  res -. "Hannah QA" .-> fq
-  fq ==> qa[QA actions]:::target
-  qa -. "B3: CSE resolves" .-> res
-
-  t7["Weekly target 0<br/>CSE owns"]:::annotation --- s7
-  t30["Monthly target 0<br/>CSE + Hannah own"]:::annotation --- s30
-  tqa["Monthly target 0 assigned to CIM<br/>CSE + Hannah own"]:::annotation --- qa
-
-  classDef target fill:#f8c9c9,stroke:#c0392b,color:#111;
-  classDef annotation fill:none,stroke:none,color:#c0392b;
+  na([New alerts]) ==> ua[Unassigned alerts] ==> nact([New actions]) ==> oa[Open actions] ==> ra([Resolve actions]) ==> res[Resolved actions]
+  ua ==> a7([Ages past 7 days]) ==> s7["Unassigned P1-2 alerts > 7d<br/>◎ target 0 · weekly"]:::target
+  oa ==> a30([No update for 30 days]) ==> s30["Stale P1-2 actions > 30d<br/>◎ target 0 · monthly"]:::target
+  rcs([Reassign to CS team]) ==> scs["Actions assigned to CS team > 2d<br/>◎ target 0 · weekly"]:::target
+  s7 -.-> d1{"CSE<br/>triage"}
+  d1 -. "assigns an owner" .-> nact
+  s30 -.-> d2{"Hannah<br/>+ CSE"}
+  d2 -. "follows up" .-> ra
+  oa -.-> d3{"Hannah<br/>review"}
+  res -.-> d3
+  d3 -. "reopens, reassigns" .-> rcs
+  scs -.-> d4{"CSE"}
+  d4 -. "resolves" .-> ra
+  classDef target fill:#f6d5d5,stroke-width:4px,color:#111;
 ```
 
-What to notice in the drawing:
+## 5. The decision points
 
-- The main chain along the top is ordinary work: alerts become actions, actions get resolved.
-- Each pink box is a slice of a stock that has aged past a limit. Splitting it out is what lets it carry a target and an owner.
-- Every dashed arrow names who acts. The deck draws B2 to the stock Open actions; drawing it to the flow it changes (Resolve actions) would show the loop more exactly.
-
-## 5. The feedback loops
-
-![Two balancing loops from the deck](images/ai-governance-stack-two-loops.png)
-
-| Loop | Stock it watches | Target | Owner and cadence | What the owner does |
+| Decision point | Reads | Target | Cadence | What it does |
 |---|---|---|---|---|
-| **B1 Assignment** | Unassigned P1-2 alerts in continuous fault for more than 7 days | Zero | CSE, weekly triage | Assigns an owner or escalates the ownership gap |
-| **B2 Action updates** | Open P1-2 actions more than 30 days old with no update in 30 days, plus actions reopened by Hannah | Zero awaiting follow-up | AI Agent Hannah follows up, monthly; CSE reviews every Hannah P1-2 comment | Comments on overdue actions, reopens premature closures |
-| **B3 QA** | QA flags: false positives and reopened actions assigned to CIM | Zero, monthly | CSE and Hannah | Resolves the flag |
+| **CSE triage** | Unassigned P1-2 alerts in continuous fault for more than 7 days | 0 | Weekly | Assigns an owner or escalates the ownership gap, so alerts become actions |
+| **Hannah + CSE** | Open P1-2 actions more than 30 days old with no update in 30 days | 0 | Monthly | Hannah follows up; the CSE reviews every Hannah P1-2 comment |
+| **Hannah review** | Open actions and resolved actions | None: a review, not a target | Scheduled | Reopens actions closed while still in fault, and reassigns to the CS team when comments show an unhappy customer or a rules or tuning question |
+| **CSE** | Actions assigned to the CS team for more than 2 days | 0 | Weekly | Resolves them |
 
 Assigning alerts and following up actions are leading indicators. The outcome measure sits above the loops: **80% monthly P1-2 completion**.
 
 ## 6. Who runs which loop: the four levels
-
-![Lifecycle from the deck](images/ai-governance-stack-lifecycle.png)
 
 | Level | Owner | Cadence | Job | AI or human |
 |---|---|---|---|---|
 | 1 Detect | PEAK platform (fault detection rules engine) | 24/7 real time | Detect faults, prioritise, notify site teams of P1-2 issues | AI |
 | Site-owned: Approve | Site FM | As work arrives | Review, assign owner, approve work | Human |
 | Site-owned: Action | Contractor and Site FM | As work arrives | Update, fix or close | Human |
-| 2 Assure | PEAK AI Agent Hannah (P1-5) | Scheduled review | Review alerts and actions, flag false alerts, reopen actions not fixed, follow up overdue actions | AI |
-| 3 Escalate | CIM CS Engineer | Daily / weekly | Review Hannah's escalations, triage P1-2 unassigned for 7 days, support site-team escalations | Human |
+| 2 Assure | PEAK AI Agent Hannah | Scheduled review | Review open and resolved actions, reopen actions closed while still in fault, reassign to the CS team, follow up overdue actions | AI |
+| 3 Escalate | CIM CS Engineer | Daily / weekly | Review Hannah's escalations, triage P1-2 alerts unassigned for 7 days, clear actions assigned to the CS team | Human |
 | 4 Govern | CIM CS Manager | Monthly | Report portfolio performance, escalate backlogs, recognise top performers, drive action | Human |
 
-The deck's summary: "AI handles volume. Humans handle judgement. Governance keeps priority issues moving." It gives the agent's range as P1-P3 on one slide and P1-5 on another, and tags levels 3 and 4 "Human" on the lifecycle slide and "Human + AI" on the four-levels slide.
+CIM's summary: "AI handles volume. Humans handle judgement. Governance keeps priority issues moving."
 
 ## 7. Measures
 
 | Kind | Measure | Target |
 |---|---|---|
 | Outcome | P1-2 monthly completion rate | 80% |
-| Target stock | P1-2 alerts unassigned in fault for more than 7 days | 0, weekly |
-| Target stock | P1-2 actions older than 30 days with no update in 30 days, plus reopened | 0, monthly |
-| Target stock | QA actions assigned to CIM | 0, monthly |
+| Stock with a target | P1-2 alerts unassigned in fault for more than 7 days | 0, weekly |
+| Stock with a target | P1-2 actions older than 30 days with no update in 30 days | 0, monthly |
+| Stock with a target | Actions assigned to the CS team for more than 2 days | 0, weekly |
 | Context (flows) | Alerts faulted per month, actions updated per month, reviewers available | Tracked, not targeted |
 
 ## 8. How it was tested, and how it is kept from decaying
@@ -127,12 +112,12 @@ The deck's summary: "AI handles volume. Humans handle judgement. Governance keep
 |---|---|---|
 | "We designed a new system, not another workflow": name the stock of unresolved risk and count it | A stock is the memory of the history of changing flows | Ch. 1, Bathtubs 101 |
 | Shrink the stock by speeding the outflow, since inflow (faults occurring) is not CIM's to turn down | A stock can be changed through its outflow as well as its inflow | Ch. 1, Bathtubs 101 |
-| Each loop watches one stock, compares it with a target, and acts on a flow | A feedback loop runs from a stock, through decisions that depend on its level, back through a flow | Ch. 1, How the System Runs Itself |
+| Each decision point reads a stock, compares it with a target, and acts on a flow | A feedback loop runs from a stock, through decisions that depend on its level, back through a flow | Ch. 1, How the System Runs Itself |
 | Explicit targets of zero aged items and 80% completion | A balancing loop needs a goal, set to compensate for the other drains on the stock | Ch. 2, thermostat |
 | Weekly and monthly cadences instead of ad hoc escalation; AI review so information arrives while it is still useful | Delays in balancing loops cause overshoot and late correction; information can only affect future behaviour | Ch. 2, thermostat and car dealership; Ch. 4, Ubiquitous Delays |
 | Making unresolved P1-2 risk visible at every level | Leverage point 6: information flows, who does and does not have access to information | Ch. 6 |
 | SLAs and named owners per layer | Leverage point 5: rules; leverage point 8: strength of balancing loops | Ch. 6 |
 | 80% completion as the outcome, with assignment and follow-up treated only as leading indicators | Seeking the wrong goal: do not confuse effort with result | Ch. 5 |
-| Hannah reopens premature closures | Rule beating: closing an action is not the same as fixing the fault | Ch. 5 |
+| Hannah reopens actions closed while still in fault | Rule beating: closing an action is not the same as fixing the fault | Ch. 5 |
 | The Stabilise step | Drift to low performance: standards slide when nobody holds them absolute | Ch. 5 |
 | Inside vs outside control table | Boundaries are drawn for the purpose of the discussion; the limiting factor may sit outside them | Ch. 4, Nonexistent Boundaries, Layers of Limits |

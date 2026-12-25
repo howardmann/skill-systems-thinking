@@ -19,7 +19,7 @@ Net flow tells you direction before the stock does. If inflow exceeds outflow th
 
 ## Setting a target that a loop can hold
 
-A target is the goal of a balancing loop. It can do its job when five things are clear:
+A target is the goal of a balancing loop. In a diagram it sits on the stock, and the owner sits at the decision point (see `diagram-elements.md`). It can do its job when five things are clear:
 
 1. **Stock:** exactly what is counted, including the threshold (older than 7 days, above priority 2).
 2. **Target level:** a number.
@@ -82,7 +82,7 @@ When a table of measures is useful, this layout works: the outcome first, then a
 | Measure | Kind | Target | Owner | Cadence | If off target |
 |---|---|---|---|---|---|
 | Priority actions completed in the month | Outcome | 80% | Manager | Monthly | Report, escalate backlog, adjust the loops |
-| Unassigned priority alerts older than 7 days | Target stock | 0 | Engineer on triage | Weekly | Assign or escalate the ownership gap |
-| Priority actions older than 30 days without update | Target stock | 0 | Agent follows up, engineer reviews | Monthly | Follow up, reopen premature closures |
+| Unassigned priority alerts older than 7 days | Stock with a target | 0 | Engineer on triage | Weekly | Assign or escalate the ownership gap |
+| Priority actions older than 30 days without update | Stock with a target | 0 | Agent follows up, engineer reviews | Monthly | Follow up, reopen premature closures |
 
 Section 7 of `worked-example-ai-governance-stack.md` shows a shorter form of this table.

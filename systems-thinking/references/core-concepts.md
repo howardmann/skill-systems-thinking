@@ -1,6 +1,6 @@
 # Core concepts
 
-The working vocabulary from *Thinking in Systems*. Each term has the book's definition, what it means in practice, an example from the book, and a diagram where the structure is easier to see than to describe. Text in curly quotes is verbatim from the glossary or "Summary of Systems Principles" in `thinking-in-systems/08-appendix.md`; cite the appendix for these quotations, because the chapter call-outs word some of them differently. *Source* lines name the chapter section in `thinking-in-systems/` where the idea is discussed; open that section before quoting from it. Examples are paraphrased from the book. Where the book draws the concept, its own figure is shown, followed by the same structure in Mermaid: a rectangle for a stock, a rounded shape for a flow, thick arrows for the pipe that carries material, a cloud for a source or sink, plain labels for variables, dotted arrows for information links, and B or R on the link that closes a balancing or reinforcing loop. The book draws an information link as a thin arrow that leaves its source from a small circle. Mermaid cannot draw that, so the dotted arrow stands for it. The diagrams under Hierarchy, Events, Limiting factor and Bounded rationality are plain sketches of an idea, not stock-and-flow diagrams.
+The working vocabulary from *Thinking in Systems*. Each term has the book's definition, what it means in practice, an example from the book, and a diagram where the structure is easier to see than to describe. Text in curly quotes is verbatim from the glossary or "Summary of Systems Principles" in `thinking-in-systems/08-appendix.md`; cite the appendix for these quotations, because the chapter call-outs word some of them differently. *Source* lines name the chapter section in `thinking-in-systems/` where the idea is discussed; open that section before quoting from it. Examples are paraphrased from the book. Where the book draws the concept, its own figure is shown, followed by the same system drawn with this skill's six elements: stock, stock with a target, flow, decision point, pipe and signal (see `diagram-elements.md`). The book writes goals and discrepancies as loose labels and marks loops B or R; here the target sits on the stock, a diamond shows who or what acts on it, and ↻ marks a loop that feeds itself. The diagrams under Hierarchy, Events, Limiting factor and Bounded rationality are plain sketches of an idea, not stock-and-flow diagrams.
 
 ## Contents
 
@@ -123,13 +123,14 @@ If any of the three is missing, the loop is open and the stock is unmanaged.
 
 *Book, Figure 8: how the book draws feedback. The thin curved arrow is an information link: it leaves the stock from a small circle and points at the flow it adjusts.*
 
-The checking account in the same notation:
+The checking account, drawn with this skill's elements:
 
 ```mermaid
 flowchart LR
-  src((☁)) ==> earn([earnings]) ==> cash[cash in account]:::stock ==> spend([spending]) ==> sink((☁))
-  cash -. "B: balance low, work more hours" .-> earn
-  classDef stock stroke-width:2px;
+  src((☁)) ==> earn([earnings]) ==> cash["cash in account<br/>◎ target: a comfortable balance"]:::target ==> spend([spending]) ==> sink((☁))
+  cash -. "balance" .-> you{"You<br/>each statement"}
+  you -. "work more or fewer hours" .-> earn
+  classDef target fill:#f6d5d5,stroke-width:4px,color:#111;
   classDef aux fill:none,stroke:none;
 ```
 
@@ -149,16 +150,16 @@ A balancing loop pulls a stock toward a goal: a thermostat, a reorder point, an 
 
 *Book, Figure 15: room temperature regulated by a thermostat and furnace. Each B marks a balancing loop.*
 
+With this skill's elements:
+
 ```mermaid
 flowchart LR
-  s((☁)) ==> furnace([heat from furnace]) ==> room[room temperature]:::stock ==> leak([heat to outside]) ==> k((☁))
-  setting(thermostat setting):::aux -.-> gap1(discrepancy between desired and actual room temperatures):::aux
-  room -.-> gap1
-  gap1 -. B .-> furnace
-  room -.-> gap2(discrepancy between inside and outside temperatures):::aux
-  outside(outside temperature):::aux -.-> gap2
-  gap2 -. B .-> leak
-  classDef stock stroke-width:2px;
+  s((☁)) ==> furnace([heat from furnace]) ==> room["room temperature<br/>◎ target: thermostat setting"]:::target ==> leak([heat to outside]) ==> k((☁))
+  room -. "reading" .-> t{"Thermostat"}
+  t -. "furnace on or off" .-> furnace
+  room -. "the warmer than outside, the faster it leaks" .-> leak
+  outside(outside temperature):::aux -.-> leak
+  classDef target fill:#f6d5d5,stroke-width:4px,color:#111;
   classDef aux fill:none,stroke:none;
 ```
 
@@ -185,14 +186,14 @@ The book's first balancing loop shows the goal and the discrepancy as named part
 
 *Book, Figure 9: the energy level of a coffee drinker. The desired level and the actual level meet in the discrepancy, which drives the correction.*
 
+With this skill's elements:
+
 ```mermaid
 flowchart LR
-  stored[stored energy in body]:::stock ==> mob([metabolic mobilization of energy]) ==> avail[energy available for work]:::stock ==> spend([energy expenditure]) ==> k((☁))
-  avail -.-> disc(discrepancy):::aux
-  desired(desired energy level):::aux -.-> disc
-  disc -.-> coffee(coffee intake):::aux
-  coffee -. B .-> mob
-  classDef stock stroke-width:2px;
+  stored[stored energy in body] ==> mob([metabolic mobilization of energy]) ==> avail["energy available for work<br/>◎ target: desired energy level"]:::target ==> spend([energy expenditure]) ==> k((☁))
+  avail -. "how tired" .-> you{"The coffee drinker"}
+  you -. "drinks coffee" .-> mob
+  classDef target fill:#f6d5d5,stroke-width:4px,color:#111;
   classDef aux fill:none,stroke:none;
 ```
 
@@ -210,13 +211,14 @@ More leads to more: interest on savings, capital that produces output that is re
 
 *Book, Figure 14: reinvestment in capital. R marks the reinforcing loop.*
 
+With this skill's elements:
+
 ```mermaid
 flowchart LR
-  s((☁)) ==> inv([investment]) ==> capital[capital]:::stock
-  capital -.-> output(output):::aux
-  output -. R .-> inv
+  s((☁)) ==> inv([investment]) ==> capital[capital]
+  capital -. "↻ feeds itself: more capital, more output to reinvest" .-> inv
   frac(fraction of output invested):::aux -.-> inv
-  classDef stock stroke-width:2px;
+  classDef target fill:#f6d5d5,stroke-width:4px,color:#111;
   classDef aux fill:none,stroke:none;
 ```
 
@@ -238,16 +240,16 @@ Growth that levels off, or a stable system that suddenly runs away, is usually o
 
 *Book, Figure 27: a reinforcing loop of investment and a balancing loop of depreciation on one stock.*
 
+With this skill's elements:
+
 ```mermaid
 flowchart LR
-  s((☁)) ==> inv([investment]) ==> capital[capital stock]:::stock ==> dep([depreciation]) ==> k((☁))
-  capital -.-> output(annual output):::aux
-  opc(output per unit capital):::aux -.-> output
-  output -. R .-> inv
+  s((☁)) ==> inv([investment]) ==> capital[capital stock] ==> dep([depreciation]) ==> k((☁))
+  capital -. "↻ feeds itself: more capital, more output to reinvest" .-> inv
   frac(investment fraction):::aux -.-> inv
-  capital -. B .-> dep
+  capital -. "the more capital, the more wears out" .-> dep
   life(capital lifetime):::aux -.-> dep
-  classDef stock stroke-width:2px;
+  classDef target fill:#f6d5d5,stroke-width:4px,color:#111;
   classDef aux fill:none,stroke:none;
 ```
 
@@ -267,22 +269,16 @@ Delays sit in perceiving a change, deciding to respond, and the response taking 
 
 *Book, Figure 31: the dealership with its perception, response and delivery delays.*
 
+With this skill's elements:
+
 ```mermaid
 flowchart LR
-  s((☁)) ==> deliveries([deliveries]) ==> inv[inventory of cars on the lot]:::stock ==> sales([sales]) ==> k((☁))
-  inv -. B .-> sales
+  s((☁)) ==> deliveries([deliveries]) ==> lot["inventory of cars on the lot<br/>◎ target: ten days of sales"]:::target ==> sales([sales]) ==> k((☁))
   demand(customer demand):::aux -.-> sales
-  sales -.-> perceived(perceived sales):::aux
-  pdelay(perception delay):::aux -.-> perceived
-  perceived -.-> desired(desired inventory):::aux
-  desired -.-> disc(discrepancy):::aux
-  inv -.-> disc
-  disc -.-> orders(orders to factory):::aux
-  perceived -.-> orders
-  rdelay(response delay):::aux -.-> orders
-  orders -. B .-> deliveries
-  ddelay(delivery delay):::aux -.-> deliveries
-  classDef stock stroke-width:2px;
+  lot -. "cars on the lot" .-> dealer{"The dealer"}
+  sales -. "recent sales ⏱ averaged" .-> dealer
+  dealer -. "orders to factory ⏱ delivery" .-> deliveries
+  classDef target fill:#f6d5d5,stroke-width:4px,color:#111;
   classDef aux fill:none,stroke:none;
 ```
 
