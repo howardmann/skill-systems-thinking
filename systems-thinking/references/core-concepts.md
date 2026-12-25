@@ -609,15 +609,28 @@ The book's remedy is to change the position's information. In a Dutch suburb of 
 
 ## Principles to keep in view
 
-Short enough to check an analysis against:
+Short enough to check an analysis against. Principles 4 to 9 are how this skill reads a feedback loop: the book's goal, discrepancy and information flow, under the names used in the diagrams.
+
+**Structure**
 
 1. Behaviour comes from structure. Look for the stocks, flows and loops before looking for someone to blame.
 2. Find the stock first. Problems that persist are almost always accumulations.
-3. A stock can be moved through either its inflow or its outflow. Check both.
-4. A control is only real if it reads a stock, compares it with a goal and changes a flow.
-5. Feedback informs the next decision, never the one already made. Shorten a delay that is long compared with how fast the stock moves, or build in foresight; where the stock already oscillates, respond more gently, not faster.
-6. Every balancing loop needs an explicit goal that accounts for the other drains on the stock.
-7. Every growth loop meets a limit. Ask which one, and when.
-8. The purpose a system serves shows in what it does. Measure that.
-9. Boundaries are a choice. State yours and what lies outside it.
-10. People respond to the information and incentives of their position. Redesign the position.
+3. A stock changes only through its flows. It can be moved through its inflow or its outflow, so check both.
+
+**Feedback**
+
+4. A stock that matters carries a target. The desired level belongs on the stock, with how often it is checked.
+5. The gap is the signal. A loop runs on the difference between a stock's level and its target. A level with no target says nothing about what to do, and a target nobody compares with the level changes nothing.
+6. A loop is an information flow. The gap has to reach someone who can act, soon enough to matter. Ask who sees it, how old it is when they do, and whether it arrives as a gap or as a bare number.
+7. Every loop has a decision point: a named person, an agent or a rule that reads the gap and acts. Information goes in and work comes out. A target with nobody at its decision point is unowned.
+8. Action lands on a flow, and the rate of that flow follows the gap. A large gap calls for a strong correction, and the correction eases as the gap closes, so the last stretch is the slowest. If the response is the same whatever the size of the gap, the gap is not steering it.
+9. A control is real only when four things are present: a stock, a gap against its target, a decision point that sees the gap, and a flow that changes. Find the one that is missing.
+10. Set the target with the drains in mind. A balancing loop falls short of a goal that ignores what drains the stock while the correction is on its way.
+11. Feedback informs the next decision, never the one already made. Shorten a delay that is long compared with how fast the stock moves, or build in foresight; where the stock already oscillates, respond more gently, not faster.
+12. Every growth loop meets a limit. Find what sets its strength, such as the share of each gain that is fed back in, then ask which limit arrives first, and when.
+
+**The whole system**
+
+13. The purpose a system serves shows in what it does. Measure that.
+14. Boundaries are a choice. State yours and what lies outside it.
+15. People respond to the information and incentives of their position. Redesign the position.
