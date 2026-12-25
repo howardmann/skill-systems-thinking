@@ -22,7 +22,7 @@ The book draws the same structures with boxes, pipes with faucets, clouds and th
 
 ## Mermaid template
 
-Mermaid renders in GitHub, most Markdown viewers and Claude. Copy this and rename the nodes.
+Mermaid renders in GitHub, most Markdown viewers and many chat interfaces. Copy this and rename the nodes.
 
 ```mermaid
 flowchart LR

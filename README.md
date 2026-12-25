@@ -1,6 +1,6 @@
 # skill-systems-thinking
 
-A Claude skill for applying systems thinking to real problems, built on Donella Meadows' *Thinking in Systems* (2008). It works from the core of the book: stocks, flows, feedback loops, targets, delays, system traps and leverage points. It does not attempt simulation modelling.
+An agent skill for applying systems thinking to real problems, built on Donella Meadows' *Thinking in Systems* (2008). It works from the core of the book: stocks, flows, feedback loops, targets, delays, system traps and leverage points. It does not attempt simulation modelling.
 
 ## Layout
 
@@ -22,7 +22,7 @@ systems-thinking/                  the skill; install or package this folder
 
 ## Install
 
-Copy or symlink `systems-thinking/` into a skills directory: `~/.claude/skills/` for personal use, or `.claude/skills/` inside a project. To use it in the Claude apps, package the folder as a `.skill` file and upload it where skills are managed.
+The skill is a folder holding a `SKILL.md` and the reference files it loads on demand. Copy or symlink `systems-thinking/` into the skills directory your agent reads, for example `.agents/skills/` inside a project. An agent without skill support can be pointed at `systems-thinking/SKILL.md` directly; every other file is reached from there by relative path.
 
 ## Use
 
