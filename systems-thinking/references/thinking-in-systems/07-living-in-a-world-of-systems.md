@@ -20,95 +20,18 @@ Social systems are the external manifestations of cultural thinking patterns and
 
 We ran into another problem. Our systems insights helped us understand many things we hadn’t understood before, but they didn’t help us understand *everything*. In fact, they raised at least as many questions as they answered. Like all the other lenses humanity has developed with which to peer into macrocosms and microcosms, this one too revealed wondrous new things, many of which were wondrous new mysteries. The mysteries our new tool revealed lay especially within the human mind and heart and soul. Here are just few of the questions that were prompted by our insights into how systems work.
 
-A systems insight . . . can raise more questions!
+| A systems insight . . . | . . . can raise more questions! |
+|---|---|
+| A new information feedback loop at *this* point in this system will make it behave much better. But the decision makers are resistant to the information they need! They don’t pay attention to it, they don’t believe it, they don’t know how to interpret it. | *Why do people actively sort and screen information the way they do? How do they determine what to let in and what to let bounce off, what to reckon with and what to ignore or disparage? How is it that, exposed to the same information, different people absorb different messages, and draw different conclusions?* |
+| If *this* feedback loop could just be oriented around *that* value, the system would produce a result that everyone wants. (Not more energy, but more energy services. Not GNP, but material sufficiency and security. Not growth, but progress.) We don’t have to change anyone’s values, we just have to get the system to operate around real values. | *What are values? Where do they come from? Are they universal, or culturally determined? What causes a person or a society to give up on attaining “real values” and to settle for cheap substitutes? How can you key a feedback loop to qualities you can’t measure, rather than to quantities you can?* |
+| Here is a system that seems perverse on all counts. It produces inefficiency, ugliness, environmental degradation, and human misery. But if we sweep it away, we will have no system. Nothing is more frightening than that. (As I write, I have the former communist system of the Soviet Union in mind, but that is not the only possible example.) | *Why is it that periods of minimum structure and maximum freedom to create are so frightening? How is it that one way of seeing the world becomes so widely shared that institutions, technologies, production systems, buildings, cities, become shaped around that way of seeing? How do systems create cultures? How do cultures create systems? Once a culture and system have been found lacking, do they have to change through breakdown and chaos?* |
+| The people in this system are putting up with deleterious behavior because they are afraid of change. They don’t trust that a better system is possible. They feel they have no power to demand or bring about improvement. | *Why are people so easily convinced of their powerlessness? How do they become so cynical about their ability to achieve their visions? Why are they more likely to listen to people who tell them they can’t make changes than they are to people who tell them they can?* |
 
 Systems thinkers are by no means the first or only people to ask questions like these. When we started asking them, we found whole disciplines, libraries, histories, asking the same questions, and to some extent offering answers. What was unique about our search was not our answers, or even our questions, but the fact that the tool of systems thinking, born out of engineering and mathematics, implemented in computers, drawn from a mechanistic mind-set and a quest for prediction and control, leads its practitioners, inexorably I believe, to confront the most deeply human mysteries. Systems thinking makes clear even to the most committed technocrat that getting along in this world of complex systems requires more than technocracy.
 
-Self-organizing, nonlinear, feedback systems are inherently unpredictable. They are not controllable. They are understandable only in the most general way. The goal of foreseeing the future exactly and preparing for it
+Self-organizing, nonlinear, feedback systems are inherently unpredictable. They are not controllable. They are understandable only in the most general way. The goal of foreseeing the future exactly and preparing for it perfectly is unrealizable. The idea of making a complex system do just what you want it to do can be achieved only temporarily, at best. We can never fully understand our world, not in the way our reductionist science has led us to expect. Our science itself, from quantum theory to the mathematics of chaos, leads us into irreducible uncertainty. For any objective other than the most trivial, we can’t optimize; we don’t even know what to optimize. We can’t keep track of everything. We can’t find a proper, sustainable relationship to nature, each other, or the institutions we create, if we try to do it from the role of omniscient conqueror.
 
-
-
-A new information feedback loop at *this* point in this system will make it
-
-behave much better. But the decision makers are resistant to the informa-
-
-tion they need! They don’t pay attention to it, they don’t believe it, they
-
-don’t know how to interpret it.
-
-If *this* feedback loop could just be oriented around *that* value, the system
-
-would produce a result that everyone wants. (Not more energy, but more
-
-energy services. Not GNP, but material sufficiency and security. Not
-
-growth, but progress.) We don’t have to change anyone’s values, we just
-
-have to get the system to operate around real values.
-
-Here is a system that seems perverse on all counts. It produces ineffi-
-
-ciency, ugliness, environmental degradation, and human misery. But if
-
-we sweep it away, we will have no system. Nothing is more frightening
-
-than that. (As I write, I have the former communist system of the Soviet
-
-Union in mind, but that is not the only possible example.)
-
-The people in this system are putting up with deleterious behavior because
-
-they are afraid of change. They don’t trust that a better system is possible.
-
-They feel they have no power to demand or bring about improvement. perfectly is unrealizable. The idea of making a complex system do just what you want it to do can be achieved only temporarily, at best. We can never fully understand our world, not in the way our reductionist science has led us to expect. Our science itself, from quantum theory to the mathematics of chaos, leads us into irreducible uncertainty. For any objective other than the most trivial, we can’t optimize; we don’t even know what to optimize. We can’t keep track of everything. We can’t find a proper, sustainable relationship to nature, each other, or the institutions we create, if we try to do it from the role of omniscient conqueror.
-
-For those who stake their identity on the role of omniscient conqueror,
-
-
-
-*Why do people actively sort and screen information the way they do?*
-
-*How do they determine what to let in and what to let bounce off, what*
-
-*to reckon with and what to ignore or disparage? How is it that, exposed*
-
-*to the same information, different people absorb different messages, and*
-
-*draw different conclusions?*
-
-*What are values? Where do they come from? Are they universal, or cultur-*
-
-*ally determined? What causes a person or a society to give up on attain-*
-
-*ing “real values” and to settle for cheap substitutes? How can you key a*
-
-*feedback loop to qualities you can’t measure, rather than to quantities*
-
-*you can?*
-
-*Why is it that periods of minimum structure and maximum freedom*
-
-*to create are so frightening? How is it that one way of seeing the world*
-
-*becomes so widely shared that institutions, technologies, production*
-
-*systems, buildings, cities, become shaped around that way of seeing?*
-
-*How do systems create cultures? How do cultures create systems? Once*
-
-*a culture and system have been found lacking, do they have to change*
-
-*through breakdown and chaos?*
-
-*Why are people so easily convinced of their powerlessness? How do they*
-
-*become so cynical about their ability to achieve their visions? Why are*
-
-*they more likely to listen to people who tell them they can’t make changes*
-
-*than they are to people who tell them they can?*
-
-the uncertainty exposed by systems thinking is hard to take. If you can’t understand, predict, and control, what is there to do?
+For those who stake their identity on the role of omniscient conqueror, the uncertainty exposed by systems thinking is hard to take. If you can’t understand, predict, and control, what is there to do?
 
 Systems thinking leads to another conclusion, however, waiting, shining, obvious, as soon as we stop being blinded by the illusion of control. It says that there is plenty to do, of a different sort of “doing.” The future can’t be predicted, but it can be envisioned and brought lovingly into being. Systems can’t be controlled, but they can be designed and redesigned. We can’t surge forward with certainty into a world of no surprises, but we can expect surprises and learn from them and even profit from them. We can’t impose our will on a system. We can listen to what the system tells us, and discover how its properties and our values can work together to bring forth something much better than could ever be produced by our will alone.
 

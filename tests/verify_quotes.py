@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Check that every passage in curly quotes in the skill's guides is verbatim from the book source.
+"""Check that every quotation in the skill's guides is verbatim from the book source.
+
+Covers passages in curly quotes, and the `*Quote:* "..."` entries in the book-examples files.
 
 Usage: python3 tests/verify_quotes.py        (run from the repository root)
 Exit status is non-zero if any quoted passage of 25+ characters is not found.
@@ -12,6 +14,7 @@ import sys
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'systems-thinking')
 SOURCE = os.path.join(ROOT, 'references', 'thinking-in-systems')
 MIN_LEN = 25
+EXAMPLE_QUOTE = re.compile(r'\*Quote:\* "(.*?)" \*Source:\*')
 
 
 def normalise(text):
@@ -41,7 +44,12 @@ def main():
     for path in guides:
         if not os.path.exists(path):
             continue
-        for span in quoted_spans(open(path, encoding='utf-8').read()):
+        text = open(path, encoding='utf-8').read()
+        if os.path.basename(path).startswith('book-examples-'):
+            spans = EXAMPLE_QUOTE.findall(text)   # these files mark each quotation explicitly
+        else:
+            spans = quoted_spans(text)
+        for span in spans:
             quote = normalise(span)
             if len(quote) < MIN_LEN:
                 continue

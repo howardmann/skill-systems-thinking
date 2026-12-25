@@ -89,12 +89,12 @@ Use these sections, dropping any that add nothing:
 | `references/measures-and-targets.md` | Step 5, or reviewing someone's KPIs and SLAs |
 | `references/system-traps.md` | Step 6, or when a pattern sounds familiar (fixes that fail, gaming, drift, escalation) |
 | `references/leverage-points.md` | Step 6, or when asked where to intervene |
-| `references/book-examples.md` | Finding the book's example for a concept, business examples first |
+| `references/book-examples.md` | Finding the book's example for a concept: a one-page index, business examples marked. It points into `book-examples-concepts.md`, `book-examples-traps.md`, `book-examples-leverage-points.md` and `book-examples-guidelines.md`, which hold the paraphrase, a verbatim quotation and the source location for each |
 | `references/worked-example-ai-governance-stack.md` | Seeing the whole method applied to an operations problem; the model for depth and shape |
 | `references/thinking-in-systems/` | The full book text by chapter, with figures. Start from its `README.md`. Read a chapter when the guides are not enough or an exact passage is needed |
 
 ## Using the book
 
-- Illustrate with the book's own examples, taken from `references/book-examples.md` or the chapter files, and prefer its business and organisational ones (the car dealership's inventory, capital and investment, the oil and fishing economies, budgets, performance standards) where they fit.
+- Illustrate with the book's own examples, found through `references/book-examples.md` or in the chapter files, and prefer its business and organisational ones (the car dealership's inventory, capital and investment, the oil and fishing economies, budgets, performance standards) where they fit.
 - Quote exactly. Copy wording from the source files and name the chapter and section. Put only verbatim text in quotation marks; paraphrase everything else.
 - Keep the book's claims and your application of them distinct, so the person can tell what Meadows said from what is being inferred for their case.
