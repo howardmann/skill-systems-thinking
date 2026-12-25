@@ -1,6 +1,6 @@
 # Core concepts
 
-The working vocabulary from *Thinking in Systems*. Each term has the book's definition, what it means in practice, an example from the book, and a diagram where the structure is easier to see than to describe. Text in curly quotes is verbatim from the glossary or "Summary of Systems Principles" in `thinking-in-systems/08-appendix.md`; cite the appendix for these quotations, because the chapter call-outs word some of them differently. *Source* lines name the chapter section in `thinking-in-systems/` where the idea is discussed; open that section before quoting from it. Examples are paraphrased from the book. Where the book draws the concept, its own figure is shown, followed by the same system drawn with this skill's six elements: stock, stock with a target, flow, decision point, pipe and signal (see `diagram-elements.md`). The book writes goals and discrepancies as loose labels and marks loops B or R; here the target sits on the stock, a diamond shows who or what acts on it, and ↻ marks a loop that feeds itself. The diagrams under Hierarchy, Events, Limiting factor and Bounded rationality are plain sketches of an idea, not stock-and-flow diagrams.
+The working vocabulary from *Thinking in Systems*. Each term has the book's definition, what it means in practice, an example from the book, and a diagram where the structure is easier to see than to describe. Text in curly quotes is verbatim from the glossary or "Summary of Systems Principles" in `thinking-in-systems/08-appendix.md`; cite the appendix for these quotations, because the chapter call-outs word some of them differently. *Source* lines name the chapter section in `thinking-in-systems/` where the idea is discussed; open that section before quoting from it. Examples are paraphrased from the book. Where the book draws the concept, its own figure is shown, followed by the same system drawn with this skill's six elements: stock, stock with a target, flow, decision point, pipe and signal (see `diagram-elements.md`). The book writes goals and discrepancies as loose labels and marks loops B or R; here the target sits on the stock, a diamond shows who or what acts on it, dotted arrows carry what is read and solid arrows carry what is done, and ↻ marks a loop that feeds itself. The diagrams under Hierarchy, Events, Limiting factor and Bounded rationality are plain sketches of an idea, not stock-and-flow diagrams.
 
 ## Contents
 
@@ -129,7 +129,7 @@ The checking account, drawn with this skill's elements:
 flowchart LR
   src((☁)) ==> earn([earnings]) ==> cash["cash in account<br/>◎ target: a comfortable balance"]:::target ==> spend([spending]) ==> sink((☁))
   cash -. "balance" .-> you{"You<br/>each statement"}
-  you -. "work more or fewer hours" .-> earn
+  you == "work more or fewer hours" ==> earn
   classDef target fill:#f6d5d5,stroke-width:4px,color:#111;
   classDef aux fill:none,stroke:none;
 ```
@@ -156,7 +156,7 @@ With this skill's elements:
 flowchart LR
   s((☁)) ==> furnace([heat from furnace]) ==> room["room temperature<br/>◎ target: thermostat setting"]:::target ==> leak([heat to outside]) ==> k((☁))
   room -. "reading" .-> t{"Thermostat"}
-  t -. "furnace on or off" .-> furnace
+  t == "furnace on or off" ==> furnace
   room -. "the warmer than outside, the faster it leaks" .-> leak
   outside(outside temperature):::aux -.-> leak
   classDef target fill:#f6d5d5,stroke-width:4px,color:#111;
@@ -192,7 +192,7 @@ With this skill's elements:
 flowchart LR
   stored[stored energy in body] ==> mob([metabolic mobilization of energy]) ==> avail["energy available for work<br/>◎ target: desired energy level"]:::target ==> spend([energy expenditure]) ==> k((☁))
   avail -. "how tired" .-> you{"The coffee drinker"}
-  you -. "drinks coffee" .-> mob
+  you == "drinks coffee" ==> mob
   classDef target fill:#f6d5d5,stroke-width:4px,color:#111;
   classDef aux fill:none,stroke:none;
 ```
@@ -277,7 +277,7 @@ flowchart LR
   demand(customer demand):::aux -.-> sales
   lot -. "cars on the lot" .-> dealer{"The dealer"}
   sales -. "recent sales ⏱ averaged" .-> dealer
-  dealer -. "orders to factory ⏱ delivery" .-> deliveries
+  dealer == "orders to factory ⏱ delivery" ==> deliveries
   classDef target fill:#f6d5d5,stroke-width:4px,color:#111;
   classDef aux fill:none,stroke:none;
 ```

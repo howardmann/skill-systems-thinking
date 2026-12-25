@@ -30,7 +30,7 @@ Site operators and contractors own resolution. CIM owns the operating system aro
 | | |
 |---|---|
 | **Stock** | Unresolved operational risk: unassigned P1-2 alerts in fault, the overdue P1-2 action follow-up queue, reopened P1-2 overdue actions |
-| **Inflow** | New and ageing P1-2 fault alerts; overdue open P1-2 actions; P1-2 actions reopened after AI Agent Hannah's review |
+| **Inflow** | New and ageing P1-2 fault alerts; overdue open P1-2 actions; P1-2 actions reopened after the AI Agent's review |
 | **Outflow** | Resolved P1-2 actions, driven by site teams and contractors and accelerated by the stack |
 
 > The job of the system is to shrink the stock by speeding the outflow, while making stock visible at every level.
@@ -43,8 +43,9 @@ The elements are explained in `diagram-elements.md`. What to notice:
 
 - The top row is the work. Alerts become actions and actions get resolved, along the pipes.
 - Each stock with a target is a slice of a stock that has waited too long, or that has been handed to the CS team. Splitting it out is what lets it carry a target.
-- Each diamond is a decision point: it names who checks the stock against its target, and the signal leaving it says what they do and which flow that changes.
-- Hannah's review reads open actions and resolved actions. It reopens actions that were closed while the fault was still present, and it reassigns actions to the CS team when the comments show an unhappy customer or a question about rules or tuning. It does not read unassigned alerts.
+- Each diamond is a decision point: it names who checks the stock against its target. The dotted signal into it is what they read. The solid pipe out of it is the work they do and where that work goes.
+- The AI Agent's review reads two things: resolved actions whose linked alerts are still in fault, and open or resolved actions that need support (the comments show an unhappy customer, or a question about rules or tuning). It reopens and reassigns those to the CS team. It does not read unassigned alerts.
+- The CSE has two pipes out, because an action assigned to the CS team is either resolved or reassigned.
 
 The same structure in Mermaid:
 
@@ -55,14 +56,15 @@ flowchart LR
   oa ==> a30([No update for 30 days]) ==> s30["Stale P1-2 actions > 30d<br/>◎ target 0 · monthly"]:::target
   rcs([Reassign to CS team]) ==> scs["Actions assigned to CS team > 2d<br/>◎ target 0 · weekly"]:::target
   s7 -.-> d1{"CSE<br/>triage"}
-  d1 -. "assigns an owner" .-> nact
-  s30 -.-> d2{"Hannah<br/>+ CSE"}
-  d2 -. "follows up" .-> ra
-  oa -.-> d3{"Hannah<br/>review"}
-  res -.-> d3
-  d3 -. "reopens, reassigns" .-> rcs
+  d1 == "assigns an owner" ==> nact
+  s30 -.-> d2{"AI Agent<br/>+ CSE"}
+  d2 == "follows up" ==> ra
+  oa -. "requiring support" .-> d3{"AI Agent<br/>review"}
+  res -. "linked alerts still in fault, or requiring support" .-> d3
+  d3 == "reopens, reassigns" ==> rcs
   scs -.-> d4{"CSE"}
-  d4 -. "resolves" .-> ra
+  d4 == "resolves" ==> ra
+  d4 == "reassigns" ==> oa
   classDef target fill:#f6d5d5,stroke-width:4px,color:#111;
 ```
 
@@ -71,9 +73,9 @@ flowchart LR
 | Decision point | Reads | Target | Cadence | What it does |
 |---|---|---|---|---|
 | **CSE triage** | Unassigned P1-2 alerts in continuous fault for more than 7 days | 0 | Weekly | Assigns an owner or escalates the ownership gap, so alerts become actions |
-| **Hannah + CSE** | Open P1-2 actions more than 30 days old with no update in 30 days | 0 | Monthly | Hannah follows up; the CSE reviews every Hannah P1-2 comment |
-| **Hannah review** | Open actions and resolved actions | None: a review, not a target | Scheduled | Reopens actions closed while still in fault, and reassigns to the CS team when comments show an unhappy customer or a rules or tuning question |
-| **CSE** | Actions assigned to the CS team for more than 2 days | 0 | Weekly | Resolves them |
+| **AI Agent + CSE** | Open P1-2 actions more than 30 days old with no update in 30 days | 0 | Monthly | The AI Agent follows up; the CSE reviews every AI Agent comment on a P1-2 action |
+| **AI Agent review** | Resolved actions whose linked alerts are still in fault; open and resolved actions that need support | None: a review, not a target | Scheduled | Reopens and reassigns to the CS team |
+| **CSE** | Actions assigned to the CS team for more than 2 days | 0 | Weekly | Resolves the action, or reassigns it so it returns to open actions |
 
 Assigning alerts and following up actions are leading indicators. The outcome measure sits above the loops: **80% monthly P1-2 completion**.
 
@@ -84,8 +86,8 @@ Assigning alerts and following up actions are leading indicators. The outcome me
 | 1 Detect | PEAK platform (fault detection rules engine) | 24/7 real time | Detect faults, prioritise, notify site teams of P1-2 issues | AI |
 | Site-owned: Approve | Site FM | As work arrives | Review, assign owner, approve work | Human |
 | Site-owned: Action | Contractor and Site FM | As work arrives | Update, fix or close | Human |
-| 2 Assure | PEAK AI Agent Hannah | Scheduled review | Review open and resolved actions, reopen actions closed while still in fault, reassign to the CS team, follow up overdue actions | AI |
-| 3 Escalate | CIM CS Engineer | Daily / weekly | Review Hannah's escalations, triage P1-2 alerts unassigned for 7 days, clear actions assigned to the CS team | Human |
+| 2 Assure | PEAK AI Agent | Scheduled review | Review open and resolved actions, reopen actions closed while still in fault, reassign to the CS team, follow up overdue actions | AI |
+| 3 Escalate | CIM CS Engineer | Daily / weekly | Review the AI Agent's escalations, triage P1-2 alerts unassigned for 7 days, clear actions assigned to the CS team | Human |
 | 4 Govern | CIM CS Manager | Monthly | Report portfolio performance, escalate backlogs, recognise top performers, drive action | Human |
 
 CIM's summary: "AI handles volume. Humans handle judgement. Governance keeps priority issues moving."
@@ -118,6 +120,6 @@ CIM's summary: "AI handles volume. Humans handle judgement. Governance keeps pri
 | Making unresolved P1-2 risk visible at every level | Leverage point 6: information flows, who does and does not have access to information | Ch. 6 |
 | SLAs and named owners per layer | Leverage point 5: rules; leverage point 8: strength of balancing loops | Ch. 6 |
 | 80% completion as the outcome, with assignment and follow-up treated only as leading indicators | Seeking the wrong goal: do not confuse effort with result | Ch. 5 |
-| Hannah reopens actions closed while still in fault | Rule beating: closing an action is not the same as fixing the fault | Ch. 5 |
+| The AI Agent reopens actions whose linked alerts are still in fault | Rule beating: closing an action is not the same as fixing the fault | Ch. 5 |
 | The Stabilise step | Drift to low performance: standards slide when nobody holds them absolute | Ch. 5 |
 | Inside vs outside control table | Boundaries are drawn for the purpose of the discussion; the limiting factor may sit outside them | Ch. 4, Nonexistent Boundaries, Layers of Limits |
