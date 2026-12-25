@@ -1,6 +1,6 @@
 # Core concepts
 
-The working vocabulary from *Thinking in Systems*. Each term has the book's definition, what it means in practice, an example from the book, and a diagram where the structure is easier to see than to describe. Text in curly quotes is verbatim from the glossary or "Summary of Systems Principles" in `references/thinking-in-systems/08-appendix.md`; cite the appendix for these quotations, because the chapter call-outs word some of them differently. *Source* lines name the chapter section in `references/thinking-in-systems/` where the idea is discussed; open that section before quoting from it. Examples are paraphrased from the book, except one under Reinforcing loop that is marked as coming from outside it. Where the book draws the concept, its own figure is shown, followed by the same system drawn with this skill's six elements, which are set out under "Reading the diagrams" below. The diagrams under Hierarchy, Events, Limiting factor and Bounded rationality are plain sketches of an idea, not stock-and-flow diagrams.
+The working vocabulary from *Thinking in Systems*. Each term has the book's definition, what it means in practice, an example from the book, and a diagram where the structure is easier to see than to describe. Text in curly quotes is verbatim from the glossary or "Summary of Systems Principles" in `references/thinking-in-systems/08-appendix.md`; cite the appendix for these quotations, because the chapter call-outs word some of them differently. The exceptions are the two under Goal, target and the gap, which come from `01-the-basics.md` › Stabilizing Loops—Balancing Feedback. *Source* lines name the chapter section in `references/thinking-in-systems/` where the idea is discussed; open that section before quoting from it. Examples are paraphrased from the book, except one under Reinforcing loop that is marked as coming from outside it. Where the book draws the concept, its own figure is shown, followed by the same system drawn with this skill's six elements, which are set out under "Reading the diagrams" below. The diagrams under Hierarchy, Events, Limiting factor and Bounded rationality are plain sketches of an idea, not stock-and-flow diagrams.
 
 ## Contents
 
@@ -13,29 +13,29 @@ The working vocabulary from *Thinking in Systems*. Each term has the book's defi
 
 ## Reading the diagrams
 
-Every diagram in this guide is drawn with the same six elements.
+Every stock-and-flow diagram in this guide is drawn with the same six elements.
 
 ![The six elements](references/images/diagram-elements.png)
 
 | Element | Drawn as | What it means | How to label it |
 |---|---|---|---|
 | **Stock** | Rectangle | Something that builds up and can be counted | A noun and a quantity: "Open actions" |
-| **Stock with a target** | Rectangle with a heavy border and a band at the bottom | A stock someone has committed to hold at a level. Level and target together give the gap | The stock's name, then "◎ target 0 · weekly" in the band |
+| **Stock with a target** | Rectangle with a heavy border and a band at the bottom | A stock someone has committed to hold at a level. Level and target together give the gap | The stock's name, then the target and how often it is read in the band: "◎ target 0 · weekly" |
 | **Flow** | Ellipse | A rate that fills or drains a stock | A verb or event: "New alerts", "Resolve actions" |
-| **Decision point** | Diamond | Who or what reads the gap between a stock and its target, and acts on it. Information goes in, work comes out | Who, and how often: "CSE triage" |
+| **Decision point** | Diamond | Who or what reads the gap between a stock and its target, and acts on it. Information goes in, work comes out | Who acts: "Team lead". Add how often when the target band does not say |
 | **Pipe** | Solid arrow | Work moves along it, or is done: between stocks and flows, and out of a decision point as the action it takes | Unlabelled between stocks and flows; out of a decision point, the action: "assigns an owner" |
-| **Signal** | Dotted arrow | Information that is read. Out of a stock with a target it is the gap (Δ): how far the level is from the target. Otherwise it is a reading, or an outside influence on a flow | "Δ gap" out of a stock with a target. Otherwise what is read: "linked alerts still in fault" |
+| **Signal** | Dotted arrow | Information that is read. Out of a stock with a target it is the gap (Δ): how far the level is from the target. Otherwise it is a reading, or an outside influence on a flow | "Δ gap" out of a stock with a target. Otherwise what is read: "tickets reopened this week" |
 
 Dotted is information. Solid is work. A decision point takes information in and puts work out, and the information it acts on is the gap between a stock and its target.
 
-Four more marks appear:
+Other marks:
 
 - A small dashed circle is a source or sink outside the boundary of the diagram.
 - A plain label with no shape is something outside the system that influences a flow, such as customer demand. It is also used for a step along a signal: a gap against an outside level, where the two signals being compared meet, or a link in a chain that feeds itself.
 - Δ gap marks a discrepancy: usually between a stock and its target, which is what a decision point acts on, and sometimes between a stock and an outside level, as with a room and the weather.
 - ↻ on a signal marks a loop that feeds itself, and ⏱ marks a delay.
 
-A feedback loop has no symbol of its own. It is the circuit you can trace: out of a stock along a signal that carries the gap to its target, into a decision point, out along a pipe as the action taken, into a flow, and back into the stock. The book marks its loops B for balancing and R for reinforcing. Here a balancing loop is a Δ gap signal into a decision point that holds a stock to a target, and a reinforcing loop is a signal marked ↻.
+A feedback loop has no symbol of its own. It is the circuit you can trace: out of a stock along a signal that carries the gap to its target, into a decision point, out along a pipe as the action taken, into a flow, and back into the stock. The book marks its loops B for balancing and R for reinforcing. Here a balancing loop is a Δ gap signal that runs into a decision point, where someone holds a stock to a target, or straight into a flow, where a physical effect does the pulling. A reinforcing loop is a signal marked ↻.
 
 `diagram-elements.md` has the Mermaid for each element and a full example.
 
@@ -220,7 +220,7 @@ flowchart LR
 
 ### Goal, target and the gap
 
-Every balancing loop holds a desired level. The difference between desired and actual is the gap, which the book calls the discrepancy: “It is the gap, the discrepancy, between your actual and desired levels of energy for work that drives your decisions to adjust your daily caffeine intake.”
+Every balancing loop holds a desired level. The book calls it the goal; this skill calls it the target and draws it on the stock. The difference between desired and actual is the gap, which the book calls the discrepancy: “It is the gap, the discrepancy, between your actual and desired levels of energy for work that drives your decisions to adjust your daily caffeine intake.”
 
 The gap is the information a balancing loop runs on. In the diagrams it is the signal labelled Δ gap, running from the stock with a target to the decision point. Three things follow:
 
@@ -577,7 +577,7 @@ flowchart TB
   style canvas fill:#ffffff,stroke:none
 ```
 
-"And so forth," the book says. Its conclusion is that there will always be limits, and that managers who do not choose and enforce their own will have them imposed.
+“And so forth,” the book says. Its conclusion is that there will always be limits, and that managers who do not choose and enforce their own will have them imposed.
 
 - *Ask:* What is the one input that, if increased, would raise output now? What will be the next limit after that?
 - *Source:* `04-why-systems-surprise-us.md` › Layers of Limits
@@ -609,7 +609,7 @@ The book's remedy is to change the position's information. In a Dutch suburb of 
 
 ## Principles to keep in view
 
-Short enough to check an analysis against. Principles 4 to 9 are how this skill reads a feedback loop: the book's goal, discrepancy and information flow, under the names used in the diagrams.
+Short enough to check an analysis against. Principles 4 to 9 are how this skill reads a loop that holds a stock to a target: the book's goal, discrepancy and information flow, under the names used in the diagrams.
 
 **Structure**
 
@@ -620,9 +620,9 @@ Short enough to check an analysis against. Principles 4 to 9 are how this skill 
 **Feedback**
 
 4. A stock that matters carries a target. The desired level belongs on the stock, with how often it is checked.
-5. The gap is the signal. A loop runs on the difference between a stock's level and its target. A level with no target says nothing about what to do, and a target nobody compares with the level changes nothing.
+5. The gap is the signal. A balancing loop runs on the difference between a stock's level and its target. A level with no target says nothing about what to do, and a target nobody compares with the level changes nothing.
 6. A loop is an information flow. The gap has to reach someone who can act, soon enough to matter. Ask who sees it, how old it is when they do, and whether it arrives as a gap or as a bare number.
-7. Every loop has a decision point: a named person, an agent or a rule that reads the gap and acts. Information goes in and work comes out. A target with nobody at its decision point is unowned.
+7. Every loop that holds a stock to a target has a decision point: a named person, an agent or a rule that reads the gap and acts. Information goes in and work comes out. A target with nobody at its decision point is unowned. A loop that feeds itself, or a physical effect, has none.
 8. Action lands on a flow, and the rate of that flow follows the gap. A large gap calls for a strong correction, and the correction eases as the gap closes, so the last stretch is the slowest. If the response is the same whatever the size of the gap, the gap is not steering it.
 9. A control is real only when four things are present: a stock, a gap against its target, a decision point that sees the gap, and a flow that changes. Find the one that is missing.
 10. Set the target with the drains in mind. A balancing loop falls short of a goal that ignores what drains the stock while the correction is on its way.

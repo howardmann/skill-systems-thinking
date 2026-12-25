@@ -57,7 +57,7 @@ Automation removes the capacity limit on reading a stock. Adjust the measures fo
 - **Give its escalations a human owner.** The agent handles volume; a named person handles judgement and reviews what it escalates. That review is itself a loop, with a stock (escalations awaiting review), a target and a cadence.
 - **Verify the fix against the source data where possible.** A closed ticket is a claim. If the system can see whether the fault has actually stopped, use that as the outflow.
 
-In the worked example these appear as the human review of every P1-2 comment the agent makes, the QA loop on false positives and reopened actions, and the agent reopening premature closures.
+In the worked example these appear as the engineer's review of every comment the AI agent makes on a P1-2 action, and the agent reopening actions whose linked alerts are still in fault.
 
 ## Leading indicators and the outcome
 
@@ -84,6 +84,6 @@ When a table of measures is useful, this layout works: the outcome first, then a
 |---|---|---|---|---|---|
 | Priority actions completed in the month | Outcome | 80% | Manager | Monthly | Report, escalate backlog, adjust the loops |
 | Unassigned priority alerts older than 7 days | Stock with a target | 0 | Engineer on triage | Weekly | Assign or escalate the ownership gap |
-| Priority actions older than 30 days without update | Stock with a target | 0 | Agent follows up, engineer reviews | Monthly | Follow up, reopen premature closures |
+| Priority actions older than 30 days without update | Stock with a target | 0 | Agent follows up, engineer reviews | Monthly | Follow up on each one |
 
 Section 7 of `worked-example-ai-governance-stack.md` shows a shorter form of this table.

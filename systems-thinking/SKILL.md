@@ -1,6 +1,6 @@
 ---
 name: systems-thinking
-description: Apply systems thinking (stocks, flows, feedback loops, targets, delays, system traps, leverage points) from Donella Meadows' Thinking in Systems to a real problem, and look up the book's terms, principles and examples. Use this whenever someone asks to apply systems thinking or a systems lens, wants a problem mapped as stocks and flows or a feedback-loop diagram, is designing an operating model, governance loop, SLA or escalation process, or describes a problem that keeps coming back, a backlog that keeps growing, a fix that made things worse, a metric being gamed, standards slipping, or teams working against each other, even if they never say "systems thinking". Also use it for questions about Thinking in Systems itself, such as leverage points, system traps or archetypes, balancing and reinforcing loops, or "what does Meadows say about X".
+description: Apply systems thinking (stocks, flows, feedback loops, targets, delays, system traps, leverage points) from Donella Meadows' Thinking in Systems to a real problem, and look up the book's terms, principles and examples. Use this whenever someone asks to apply systems thinking or a systems lens, wants a problem mapped as stocks and flows or a feedback-loop diagram, is designing an operating model, governance loop, KPIs, an SLA, an escalation process or a growth loop, or describes an organisational or operational problem that keeps coming back, a backlog that keeps growing, a fix that made things worse, a metric being gamed, standards slipping, or teams working against each other, even if they never say "systems thinking". Also use it for questions about Thinking in Systems itself, such as leverage points, system traps or archetypes, balancing and reinforcing loops, or "what does Meadows say about X". Not for debugging code or analysing a single incident.
 ---
 
 # Systems thinking
@@ -23,13 +23,11 @@ A handful of ideas do most of the work. `core-concepts.md` has each in full:
 
 - **Stocks.** Whatever accumulates: a backlog, inventory, cash, capacity, trust. Stocks are where persistent problems sit, and they are why change takes time. A problem that keeps returning is usually a stock whose inflow is outrunning its outflow.
 - **Flows.** What fills a stock and what drains it. People attend to inflows and overlook outflows, which hides half the options.
-- **Feedback loops.** In the book's definition a loop runs from a stock, through a decision or rule that depends on the stock's level, to a flow that changes the stock. That definition is a test for any control, meeting or report: which stock does it read, and which flow does it change? A loop is information, and the point where it is acted on is a decision point. Balancing loops pull a stock toward a goal. Reinforcing loops amplify growth or decline. A stock that nobody reads has no loop, and that absence is often the finding.
-- **Goals and the gap.** A balancing loop runs on the gap between a stock and its target. That gap is the information: a level with no target says nothing about what to do, and a target nobody compares with the level changes nothing. So a loop is only as good as its goal. An unstated goal cannot be held, a goal that drifts takes the system with it, and a goal that measures the wrong thing gets delivered faithfully.
+- **Feedback loops.** In the book's definition a loop runs from a stock, through a decision or rule that depends on the stock's level, to a flow that changes the stock. That is a test for any control, meeting or report: which stock does it read, and which flow does it change? Balancing loops pull a stock toward a target. Reinforcing loops amplify growth or decline. A stock that nobody reads has no loop, and that absence is often the finding.
+- **Targets and the gap.** A balancing loop runs on the gap between a stock and its target. The gap is information, and it has to reach a decision point: someone or something that reads it and changes a flow. A level with no target says nothing about what to do, so a loop is only as good as its target. An unstated target cannot be held, one that drifts takes the system with it, and one that measures the wrong thing gets delivered faithfully.
 - **Delays.** Feedback can only shape what happens next. When information arrives late or action lands slowly, systems overshoot and oscillate, and reacting faster can make the swings worse.
 - **Purpose and boundary.** A system's purpose shows in what it reliably produces, whatever it is said to be for. Where its boundary is drawn is a choice, and what lies outside often explains why a sensible fix stalls.
 - **Traps and leverage.** Some structures fail in recognisable ways: standards erode, measures get gamed, a fix creates dependence. Some places to intervene are far stronger than others. Changing who can see what, or what a loop is aiming at, usually does more than adjusting a number.
-
-Treat these as prompts for thinking. Which of them matter depends on the problem.
 
 ## Working with a problem
 
@@ -47,7 +45,7 @@ Questions that tend to open a problem up:
 
 Follow the ones that lead somewhere and leave the rest. Ask the person when something essential is unclear; otherwise say what is being assumed and carry on.
 
-Form follows need. A conversational question deserves a conversational answer. A design that a team will run may warrant measures with owners and review cadences. A diagram helps when the relationships are hard to hold in words or the person wants something to show others; it is never required. Equations and simulation are rarely what is wanted, though the book's models are in the source for anyone who asks.
+A conversational question deserves a conversational answer. A design that a team will run may warrant measures with owners and review cadences. A diagram helps when the relationships are hard to hold in words or the person wants something to show others; it is never required. Equations and simulation are rarely what is wanted, though the book's models are in the source for anyone who asks.
 
 Two habits are worth keeping whatever the form. Say where the person's influence ends, because a recommendation aimed at something outside it wastes their effort. And when recommending a change, say what should happen as a result, because systems absorb fixes and the person needs a way to notice.
 
@@ -77,8 +75,8 @@ How they fit together:
 
 - The guides are distillations. Text in curly quotation marks is the book's wording; everything else is paraphrase. Lines labelled "In operations" are interpretation, offered as a starting point.
 - `book-examples.md` is a one-page index. It points into four `book-examples-*.md` files, where each example has a paraphrase, one verbatim quotation and the section it comes from. Pick the example in the index, then search the file it names for that example and read that entry alone.
-- The worked example shows depth, and its numbers and thresholds belong to that case. A different problem will have a different shape.
-- The book is the authority, and it is never read whole. Its `README.md` lists every chapter's sections and figures. Find the section there, search the chapter for its heading, and read that section alone. Reading the author's own argument is often the quickest way to understand why a principle holds, which matters more than the summary of it.
+- The worked example shows depth, and its numbers and thresholds belong to that case.
+- The book is the authority, and it is never read whole. Its `README.md` lists every chapter's sections and figures. Find the section there, search the chapter for its heading, and read that section alone. Reading the author's own argument is often the quickest way to understand why a principle holds.
 - The images and figures are there to show the person. The text beside each one says what it shows, so there is rarely a reason to open one.
 
 ## Drawing on the book
