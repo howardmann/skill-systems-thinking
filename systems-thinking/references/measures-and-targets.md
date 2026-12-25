@@ -29,6 +29,35 @@ A target is the goal of a balancing loop. For it to work, state all five:
 
 Check the target against the drain it is fighting. In the book's thermostat example the room settles below the setting while heat leaks out, because the corrective flow only matches the leak once a gap has opened: “A stock-maintaining balancing feedback loop must have its goal set appropriately to compensate for draining or inflowing processes that affect that stock.” A team that can clear 20 items a week will not hold a backlog at zero against 30 arriving, whatever the target says.
 
+## Choosing a threshold
+
+An age threshold (older than 7 days, no update in 30) defines the slice of a stock that gets a target. Derive it from the case in hand:
+
+- at least one review cycle long, so the owner has had a chance to act before an item counts as late;
+- shorter than the time at which waiting starts to cost something the system cares about;
+- different for different priorities if the cost of waiting differs.
+
+The thresholds in the worked example are that portfolio's. Do not carry them into another problem without checking them against its cadence and cost of delay.
+
+## Before there is a baseline
+
+A new process has no history to set a target from.
+
+- Aged slices can take a target of zero from the first day; zero needs no baseline.
+- Run the outcome measure untargeted for one or two cycles, then fix the target at or above the best cycle and hold it there. Setting it from the average invites the drift described below.
+- Say which numbers are provisional and when they will be fixed.
+
+## When software or an AI agent runs a loop
+
+Automation removes the capacity limit on reading a stock, which is why it is worth having. It also changes what the measures mean.
+
+- **Its activity measure carries no information.** An agent reviews everything it is given, so "items reviewed" sits near 100% from the first day and rises only when there is more noise. Measure what its reviews changed: items assigned, reopened, resolved.
+- **Anything it can close, it can shrink on paper.** If the agent can dismiss or close items, the stock can fall without the underlying problem being fixed. Have a person sample its dismissals and closures on a set cadence, and track the error rate found.
+- **Give its escalations a human owner.** The agent handles volume; a named person handles judgement and reviews what it escalates. That review is itself a loop, with a stock (escalations awaiting review), a target and a cadence.
+- **Verify the fix against the source data where possible.** A closed ticket is a claim. If the system can see whether the fault has actually stopped, use that as the outflow.
+
+In the worked example these appear as the human review of every P1-2 comment the agent makes, the QA loop on false positives and reopened actions, and the agent reopening premature closures.
+
 ## Leading indicators and the outcome
 
 Loop measures (items assigned, follow-ups sent, reviews completed) are leading indicators: they show the loops are running. The outcome measure shows whether the system is achieving its purpose. Keep one outcome measure above the loop measures and report them together, so activity cannot be mistaken for results.

@@ -14,7 +14,7 @@ import sys
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'systems-thinking')
 SOURCE = os.path.join(ROOT, 'references', 'thinking-in-systems')
 MIN_LEN = 25
-EXAMPLE_QUOTE = re.compile(r'\*Quote:\* "(.*?)" \*Source:\*')
+EXAMPLE_QUOTE = re.compile(r'\*Quote:\* "(.*)"\s*$', re.M)
 
 
 def normalise(text):
