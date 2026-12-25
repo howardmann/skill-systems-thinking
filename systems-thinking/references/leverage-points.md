@@ -6,11 +6,11 @@ Text in curly quotes is verbatim from the book. The "In operations" lines are th
 
 ## How to use the list
 
-- Most effort goes to the bottom of the list: “Numbers, the sizes of flows, are dead last on my list of powerful interventions. Diddling with the details, arranging the deck chairs on the Titanic. Probably 90—no 95, no 99 percent—of our attention goes to parameters, but there’s not a lot of leverage in them.”
+- Most effort goes to point 12, the weakest: “Numbers, the sizes of flows, are dead last on my list of powerful interventions. Diddling with the details, arranging the deck chairs on the Titanic. Probably 90—no 95, no 99 percent—of our attention goes to parameters, but there’s not a lot of leverage in them.”
 - Knowing where the leverage is does not settle which way to push. Meadows reports Jay Forrester's observation that “although people deeply involved in a system often know intuitively where to find leverage points, more often than not they push the change in the *wrong direction*.” State the direction and the reason.
-- For most operating problems the practical range is points 9 to 3: delays, loop strength, information, rules and goals. Points 2 and 1 are about how people see the world; note them when they explain resistance, but they are rarely an action item.
-- The higher the point, the more the system pushes back. Expect that and plan for it.
-- Pick one to three. Tie each to a named stock, flow or loop.
+- For most operating problems the practical range is points 9 to 3: delays, loop strength, information, rules, self-organization and goals. Points 2 and 1 are about how people see the world; note them when they explain resistance, but they are rarely an action item.
+- The closer to point 1, the more the system pushes back. Expect that and plan for it.
+- Tie each intervention to a named stock, flow or loop.
 
 ## The twelve, in the book's order
 
@@ -47,13 +47,13 @@ A delay that is long compared with how fast the stock changes causes overshoot a
 A balancing loop needs an accurate reading of the stock, a clear goal and a response strong enough for the disturbance it faces. Loops kept for emergencies are easy to strip out as "waste" and are missed only when needed.
 
 - **Book example.** A thermostat; markets, where price carries information between buyers and sellers; measures that strengthen such loops, including preventive medicine, the Freedom of Information Act and pollution taxes.
-- **In operations.** An escalation that actually changes who acts, a review with authority to reassign, monitoring that triggers a response. Add a loop where a stock has none; strengthen one that is outmatched.
+- **In operations.** An escalation that actually changes who acts, a review with authority to reassign, monitoring that triggers a response. Strengthen a loop that is outmatched by what it is correcting.
 
 ### 7. Reinforcing Feedback Loops—The strength of the gain of driving loops
 
 Slow a runaway loop before trying to counter it. “Reducing the gain around a reinforcing loop—slowing the growth—is usually a more powerful leverage point in systems than strengthening balancing loops”.
 
-- **Book example.** Population and economic growth rates; the "success to the successful" loops that antitrust law, progressive taxation and inheritance taxes are designed to weaken.
+- **Book example.** Population and economic growth rates; the "success to the successful" loops that progressive income tax, inheritance tax and universal public education are meant to weaken.
 - **In operations.** A backlog that generates more work as it ages, attrition that raises workload that raises attrition, growth that outruns onboarding capacity.
 
 ### 6. Information Flows—The structure of who does and does not have access to information
@@ -61,7 +61,7 @@ Slow a runaway loop before trying to counter it. “Reducing the gain around a r
 Putting information where it changes a decision. “Missing information flows is one of the most common causes of system malfunction. Adding or restoring information can be a powerful intervention, usually much easier and cheaper than rebuilding physical infrastructure.”
 
 - **Book example.** Dutch houses identical except for where the electric meter was installed: “electricity consumption was 30 percent lower in the houses where the meter was in the highly visible location in the front hall”.
-- **In operations.** Making a stock visible to the people who can drain it, at the moment they decide. Usually the cheapest strong intervention available, and the first place to look.
+- **In operations.** Making a stock visible to the people who can drain it, at the moment they decide. Adding a loop to a stock nobody watches belongs here: the book calls the Dutch meter “a new loop, delivering feedback to a place where it wasn’t going before.” Usually the cheapest strong intervention available, and the first place to look.
 
 ### 5. Rules—Incentives, punishments, constraints
 

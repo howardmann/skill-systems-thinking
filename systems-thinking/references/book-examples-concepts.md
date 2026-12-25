@@ -1,6 +1,6 @@
 # Book examples: core concepts
 
-Examples from *Thinking in Systems* for the building blocks, feedback, and the reasons systems work and surprise us. Each entry gives the example, a faithful paraphrase, one verbatim quotation, where it is in `thinking-in-systems/`, and its type. Business, economic and organisational examples come first in each list. Quotations are exact; paraphrases are not the book's words.
+Examples from *Thinking in Systems* for the building blocks, feedback, and the reasons systems work and surprise us. Each entry gives the example, a faithful paraphrase, one verbatim quotation, where it is in `thinking-in-systems/`, and its type. Business, economic and organisational examples are marked ● in `book-examples.md`. Quotations are exact; paraphrases are not the book's words.
 
 ## Contents
 
@@ -14,7 +14,7 @@ Examples from *Thinking in Systems* for the building blocks, feedback, and the r
 - [Limits to growth: stock-limited vs flow-limited resources (oil economy, fishing economy)](#limits-to-growth-stock-limited-vs-flow-limited-resources-oil-economy-fishing-economy)
 - [Resilience](#resilience)
 - [Self-organization](#self-organization)
-- [Hierarchy and sub-optimization](#hierarchy-and-sub-optimization)
+- [Hierarchy and suboptimization](#hierarchy-and-suboptimization)
 - [Events vs behaviour vs structure](#events-vs-behaviour-vs-structure)
 - [Nonlinearity](#nonlinearity)
 - [Boundaries (clouds)](#boundaries-clouds)
@@ -176,7 +176,7 @@ Examples from *Thinking in Systems* for the building blocks, feedback, and the r
 - **Koch snowflake: simple rules, complex structure:** Repeatedly adding a smaller triangle to each side of a triangle yields an intricate shape with an edge of tremendous length, showing that elaborate structures can come from simple organising rules. The book extends the point from geometry to technology, organisations and cultures.
   - *Quote:* "Out of simple rules of self-organization can grow enormous, diversifying crystals of technology, physical structures, organizations, and cultures."
   - *Source:* `03-why-systems-work-so-well.md` › Self-Organization, Figure 46. *Type:* physical
-## Hierarchy and sub-optimization
+## Hierarchy and suboptimization
 
 - **Hora and Tempus, the two watchmakers:** Both made watches of about a thousand parts, but Tempus's fell to pieces whenever he was interrupted, while Hora built stable subassemblies and combined them into larger assemblies. Hora prospered and Tempus grew poorer: complex systems can evolve from simple ones only if there are stable intermediate forms, which is why they are hierarchical.
   - *Quote:* "Whenever Hora had to put down a partly completed watch to answer the phone, he lost only a small part of his work."
@@ -184,10 +184,10 @@ Examples from *Thinking in Systems* for the building blocks, feedback, and the r
 - **Hierarchies grow from the bottom up: the self-employed person who hires helpers:** A self-employed person gets too much work and takes on helpers; a small informal nonprofit grows until its members decide they need someone to organise it. Hierarchy evolves from actual production to the management of production, and its original purpose is always to help the originating subsystems do their jobs better, which both higher and lower levels easily forget.
   - *Quote:* "A self-employed person gets too much work and hires some helpers."
   - *Source:* `03-why-systems-work-so-well.md` › Interlude: Why the Universe Is Organized into Hierarchies—a Fable. *Type:* business
-- **Sub-optimization: the corporation that bribes the government:** When a subsystem's goals dominate at the expense of the total system's goals, the result is sub-optimization. The book's examples include a team member more interested in personal glory than in the team winning, and a corporation that buys favourable treatment.
+- **Sub-optimization: the corporation that bribes the government:** When a subsystem's goals dominate at the expense of the total system's goals, the result is suboptimization. The book's examples include a team member more interested in personal glory than in the team winning, and a corporation that buys favourable treatment.
   - *Quote:* "If a single corporation bribes the government to favor that corporation, the advantages of the competitive market and the good of the whole society are eroded."
   - *Source:* `03-why-systems-work-so-well.md` › Interlude: Why the Universe Is Organized into Hierarchies—a Fable. *Type:* business
-- **Too much central control:** Just as damaging as sub-optimization is overcontrol from the top, such as central rules that prevent students or faculty from exploring fields of knowledge freely, or a coach who interferes with a good player's on-the-spot perceptions. A functional hierarchy needs enough central control to coordinate toward the large-system goal and enough autonomy to keep the subsystems flourishing and self-organizing.
+- **Too much central control:** Just as damaging as suboptimization is overcontrol from the top, such as central rules that prevent students or faculty from exploring fields of knowledge freely, or a coach who interferes with a good player's on-the-spot perceptions. A functional hierarchy needs enough central control to coordinate toward the large-system goal and enough autonomy to keep the subsystems flourishing and self-organizing.
   - *Quote:* "Economic examples of overcontrol from the top, from companies to nations, are the causes of some of the great catastrophes of history"
   - *Source:* `03-why-systems-work-so-well.md` › Interlude: Why the Universe Is Organized into Hierarchies—a Fable. *Type:* organisational
 ## Events vs behaviour vs structure

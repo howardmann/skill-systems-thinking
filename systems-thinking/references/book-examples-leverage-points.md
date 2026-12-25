@@ -1,10 +1,10 @@
 # Book examples: leverage points
 
-Examples from Chapter 6 of *Thinking in Systems* for each of the twelve places to intervene. The list itself is set out in `leverage-points.md`. Each entry gives the example, a faithful paraphrase, one verbatim quotation, where it is in `thinking-in-systems/`, and its type. Business, economic and organisational examples come first in each list. Quotations are exact; paraphrases are not the book's words.
+Examples from Chapter 6 of *Thinking in Systems* for each of the twelve places to intervene. The list itself is set out in `leverage-points.md`. Each entry gives the example, a faithful paraphrase, one verbatim quotation, where it is in `thinking-in-systems/`, and its type. Business, economic and organisational examples are marked ● in `book-examples.md`. Quotations are exact; paraphrases are not the book's words.
 
 ## Contents
 
-- [General](#general)
+- [Leverage points in general](#leverage-points-in-general)
 - [12. Numbers—Constants and parameters such as subsidies, taxes, standards](#12-numbersconstants-and-parameters-such-as-subsidies-taxes-standards)
 - [11. Buffers—The sizes of stabilizing stocks relative to their flows](#11-buffersthe-sizes-of-stabilizing-stocks-relative-to-their-flows)
 - [10. Stock-and-Flow Structures—Physical systems and their nodes of intersection](#10-stock-and-flow-structuresphysical-systems-and-their-nodes-of-intersection)
@@ -18,7 +18,7 @@ Examples from Chapter 6 of *Thinking in Systems* for each of the twelve places t
 - [2. Paradigms—The mind-set out of which the system—its goals, structure, rules, delays, parameters—arises](#2-paradigmsthe-mind-set-out-of-which-the-systemits-goals-structure-rules-delays-parametersarises)
 - [1. Transcending Paradigms](#1-transcending-paradigms)
 
-## General
+## Leverage points in general
 
 - **Managers find the leverage point, then push it the wrong way:** From years of working with corporations on their systems problems, Jay Forrester says the average manager can define the problem, identify the structure behind it and guess accurately where the leverage points are. More often than not, though, the change is then pushed in the wrong direction.
   - *Quote:* "although people deeply involved in a system often know intuitively where to find leverage points"

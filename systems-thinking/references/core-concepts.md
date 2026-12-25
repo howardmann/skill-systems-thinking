@@ -1,6 +1,6 @@
 # Core concepts
 
-The working vocabulary from *Thinking in Systems*, with the principle behind each term and the question it prompts. Text in curly quotes is verbatim from the book; pointers name the chapter file in `thinking-in-systems/`. For the book's own one-line definitions see the glossary and "Summary of Systems Principles" in `thinking-in-systems/08-appendix.md`.
+The working vocabulary from *Thinking in Systems*, with the principle behind each term and the question it prompts. Text in curly quotes is verbatim from the glossary or "Summary of Systems Principles" in `thinking-in-systems/08-appendix.md`; cite the appendix for these quotations, because the chapter call-outs word some of them differently. *Source* lines name the chapter section in `thinking-in-systems/` where the idea is discussed; open that section before quoting from it.
 
 ## Contents
 
@@ -48,6 +48,8 @@ Flows are rates: arrivals, completions, hires, departures, spend. People watch i
 
 A steady backlog is not an idle one. Work may be pouring through it. A level that holds only because inflow happens to match outflow will move as soon as either changes.
 
+- *Source:* `08-appendix.md` › System Definitions: A Glossary
+
 ## Feedback
 
 ### Feedback loop
@@ -64,7 +66,7 @@ If any of the three is missing, the loop is open and the stock is unmanaged.
 
 - Feedback cannot fix the past: “The information delivered by a feedback loop—even nonphysical feedback—can affect only future behavior; it can’t deliver a signal fast enough to correct behavior that drove the current feedback.”
 - *Ask:* When this number moves, who sees it, how soon, and what do they then do differently?
-- *Source:* `01-the-basics.md` › How the System Runs Itself—Feedback
+- *Source:* `01-the-basics.md` › How the System Runs Itself—Feedback; `02-a-brief-visit-to-the-systems-zoo.md` › A Stock with Two Competing Balancing Loops—a Thermostat (feedback affects only future behaviour)
 
 ### Balancing loop (B)
 
@@ -89,7 +91,7 @@ More leads to more: interest on savings, capital that produces output that is re
 
 - Nothing physical grows forever: “In physical, exponentially growing systems, there must be at least one reinforcing loop driving the growth *and* at least one balancing loop constraining the growth, because no system can grow forever in a finite environment.”
 - *Ask:* What feeds on its own success here, and what will eventually limit it?
-- *Source:* `01-the-basics.md` › Runaway Loops—Reinforcing Feedback
+- *Source:* `01-the-basics.md` › Runaway Loops—Reinforcing Feedback; `02-a-brief-visit-to-the-systems-zoo.md` › A Renewable Stock Constrained by a Nonrenewable Stock—an Oil Economy (limits to growth)
 
 ### Shifting dominance
 
@@ -132,7 +134,7 @@ The capacity of people and teams to invent new ways of working. Rules that deman
 
 Subsystems nested in larger systems reduce the information any one part must handle. The failure mode is suboptimization: “The behavior resulting from a subsystem’s goals dominating at the expense of the total system’s goals.” The reverse failure is too much central control. “Hierarchical systems evolve from the bottom up. The purpose of the upper layers of the hierarchy is to serve the purposes of the lower layers.”
 
-- *Source:* `03-why-systems-work-so-well.md` › Hierarchy
+- *Source:* `03-why-systems-work-so-well.md` › Hierarchy; Interlude: Why the Universe Is Organized into Hierarchies—a Fable
 
 ## Why systems surprise us
 
@@ -150,7 +152,7 @@ Three levels of explanation. Events are what happened this week. Behaviour is th
 
 Twice the push does not give twice the result, and a little more load can tip a system from fine to failing. Be wary of extrapolating from the range you have seen.
 
-- *Source:* `04-why-systems-surprise-us.md` › Linear Minds in a Nonlinear World
+- *Source:* `04-why-systems-surprise-us.md` › Linear Minds in a Nonlinear World; Interlude: Spruce Budworms, Firs, and Pesticides
 
 ### Boundaries
 
@@ -186,7 +188,7 @@ Short enough to check an analysis against:
 2. Find the stock first. Problems that persist are almost always accumulations.
 3. A stock can be moved through either its inflow or its outflow. Check both.
 4. A control is only real if it reads a stock, compares it with a goal and changes a flow.
-5. Feedback informs the next decision, never the one already made. Shorten the delay or build in foresight.
+5. Feedback informs the next decision, never the one already made. Shorten a delay that is long compared with how fast the stock moves, or build in foresight; where the stock already oscillates, respond more gently, not faster.
 6. Every balancing loop needs an explicit goal that accounts for the other drains on the stock.
 7. Every growth loop meets a limit. Ask which one, and when.
 8. The purpose a system serves shows in what it does. Measure that.

@@ -2,11 +2,11 @@
 
 Eight structures that reliably produce bad behaviour, from Chapter 5 of *Thinking in Systems* (`thinking-in-systems/05-system-traps-and-opportunities.md`). Meadows calls them traps and also opportunities, because each has a known way out.
 
-Name a trap only when the evidence fits, and usually no more than two or three in one analysis.
+Name a trap only when the evidence fits.
 
-Text in curly quotes is verbatim from the book's one-paragraph summaries in `thinking-in-systems/08-appendix.md` › Springing the System Traps. Each trap's section in Chapter 5 ends with a box that says the same thing in slightly different words, so cite the appendix for these quotations, or open the chapter section named under "Discussed in" and quote the box. The "In operations" lines are this skill's application, not the book's words. For the book's examples with quotations, see `book-examples-traps.md`.
+Text in curly quotes is verbatim from `thinking-in-systems/08-appendix.md` › Springing the System Traps (for Shifting the Burden, single sentences from a longer entry). The box that ends each trap's section in Chapter 5 is worded differently in three places (the Policy Resistance trap, the Drift to Low Performance way out, the Rule Beating trap), so cite the appendix for these quotations, or open the chapter section named under "Discussed in" and quote the box. The "In operations" lines are this skill's application, not the book's words. For the book's examples with quotations, see `book-examples-traps.md`.
 
-Several traps have no extended case in the book, only a list of instances and an image or two. Say so when asked for "the example".
+Drift to Low Performance, Rule Beating and Shifting the Burden have no extended case in the book, only short instances. Say so when asked for "the example".
 
 ## Quick finder
 
@@ -72,7 +72,7 @@ Several traps have no extended case in the book, only a list of instances and an
 - **Structure.** A symptom can be relieved by an outside intervention or by the system's own corrective capacity. The intervention is quicker, so it is used, and the system's own capacity weakens from disuse. Dependence grows through a reinforcing loop.
 - **Trap.** “Shifting the burden, dependence, and addiction arise when a solution to a systemic problem reduces (or disguises) the symptoms, but does nothing to solve the underlying problem.”
 - **Way out.** “Take the focus off short-term relief and put it on long-term restructuring.” And for the one intervening: “If you are the intervenor, work in such a way as to restore or enhance the system’s own ability to solve its problems, then remove yourself.”
-- **Book examples.** Dependence on subsidies; pesticides displacing natural pest control; care shifted from families to institutions; the calculator and mental arithmetic.
+- **Book examples.** No extended case. Dependence on subsidies; pesticides displacing natural pest control; care shifted from families to institutions; the calculator and mental arithmetic.
 - **In operations.** A contractor brought in each quarter to clear a queue, a specialist who fixes what the owning team should learn to fix, manual overrides covering for a faulty rule. Ask what the fix leaves the system less able to do for itself.
 - **Discussed in.** `thinking-in-systems/05-system-traps-and-opportunities.md` › Shifting the Burden to the Intervenor—Addiction
 
@@ -81,7 +81,7 @@ Several traps have no extended case in the book, only a list of instances and an
 - **Structure.** A rule constrains behaviour; actors find ways to satisfy its letter while defeating its purpose.
 - **Trap.** “Rules to govern a system can lead to rule-beating—perverse behavior that gives the appearance of obeying the rules or achieving the goals, but that actually distorts the system.”
 - **Way out.** “Design, or redesign, rules to release creativity not in the direction of beating the rules, but in the direction of achieving the purpose of the rules.”
-- **Book examples.** Departments spending out their budgets at the end of the fiscal year; evasion of endangered-species protections.
+- **Book examples.** No extended case. Departments spending out their budgets at the end of the fiscal year; evasion of endangered-species protections.
 - **In operations.** Tickets closed to stop the clock, work reclassified to a lower priority, items split to stay under a threshold. Treat rule beating as feedback that the rule is badly designed.
 - **Discussed in.** `thinking-in-systems/05-system-traps-and-opportunities.md` › Rule Beating
 
@@ -90,6 +90,6 @@ Several traps have no extended case in the book, only a list of instances and an
 - **Structure.** The balancing loops work, and they are aimed at an indicator that does not represent what is actually wanted.
 - **Trap.** “System behavior is particularly sensitive to the goals of feedback loops. If the goals—the indicators of satisfaction of the rules—are defined inaccurately or incompletely, the system may obediently work to produce a result that is not really intended or wanted.”
 - **Way out.** “Specify indicators and goals that reflect the real welfare of the system. Be especially careful not to confuse effort with result or you will end up with a system that is producing effort, not result.”
-- **Book examples.** GNP as the measure of national success; national security measured by military spending; education measured by standardized test results.
+- **Book examples.** GNP as the measure of national success; national security measured by military spending; education measured by standardised test results.
 - **In operations.** Counting alerts reviewed, calls made or hours logged when the purpose is faults fixed. Rule beating is people evading a rule; this trap is people faithfully delivering the wrong thing.
 - **Discussed in.** `thinking-in-systems/05-system-traps-and-opportunities.md` › Seeking the Wrong Goal

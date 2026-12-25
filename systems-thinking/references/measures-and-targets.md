@@ -1,6 +1,6 @@
 # Measures and targets
 
-Once the stocks, flows and loops are named, the measures follow from the structure. This is what turns a diagram into something a team can run. Text in curly quotes is verbatim from the book.
+Once the stocks, flows and loops are named, the measures follow from the structure. Text in curly quotes is verbatim from the book.
 
 ## What to measure
 
@@ -27,7 +27,7 @@ A target is the goal of a balancing loop. For it to work, state all five:
 4. **Cadence:** how often the stock is read. This is the loop's delay; make it short compared with how fast the stock changes.
 5. **Action and flow:** what the owner does and which flow it changes.
 
-Check the target against the drain it is fighting. In the book's thermostat example the room settles below the setting while heat leaks out, because the corrective flow only matches the leak once a gap has opened: “A stock-maintaining balancing feedback loop must have its goal set appropriately to compensate for draining or inflowing processes that affect that stock.” A team that can clear 20 items a week will not hold a backlog at zero against 30 arriving, whatever the target says.
+Check the target against the drain it is fighting. In the book's thermostat example the room settles slightly below the setting, because the leak drains heat while the furnace is still getting the signal to replace it: “A stock-maintaining balancing feedback loop must have its goal set appropriately to compensate for draining or inflowing processes that affect that stock.” A team that can clear 20 items a week will not hold a backlog at zero against 30 arriving, whatever the target says.
 
 ## Choosing a threshold
 
@@ -43,15 +43,15 @@ The thresholds in the worked example are that portfolio's. Do not carry them int
 
 A new process has no history to set a target from.
 
-- Aged slices can take a target of zero from the first day; zero needs no baseline.
+- An aged slice can take a target of zero from the first day, since zero needs no baseline. Check first that the owner can clear items as fast as they age past the threshold.
 - Run the outcome measure untargeted for one or two cycles, then fix the target at or above the best cycle and hold it there. Setting it from the average invites the drift described below.
 - Say which numbers are provisional and when they will be fixed.
 
 ## When software or an AI agent runs a loop
 
-Automation removes the capacity limit on reading a stock, which is why it is worth having. It also changes what the measures mean.
+Automation removes the capacity limit on reading a stock. Adjust the measures for it:
 
-- **Its activity measure carries no information.** An agent reviews everything it is given, so "items reviewed" sits near 100% from the first day and rises only when there is more noise. Measure what its reviews changed: items assigned, reopened, resolved.
+- **Its activity measure carries no information.** An agent reviews everything it is given, so the share of items reviewed sits near 100% from the first day, and the count reviewed rises only when more items arrive. Measure what its reviews changed: items assigned, reopened, resolved.
 - **Anything it can close, it can shrink on paper.** If the agent can dismiss or close items, the stock can fall without the underlying problem being fixed. Have a person sample its dismissals and closures on a set cadence, and track the error rate found.
 - **Give its escalations a human owner.** The agent handles volume; a named person handles judgement and reviews what it escalates. That review is itself a loop, with a stock (escalations awaiting review), a target and a cadence.
 - **Verify the fix against the source data where possible.** A closed ticket is a claim. If the system can see whether the fault has actually stopped, use that as the outflow.
@@ -62,11 +62,11 @@ In the worked example these appear as the human review of every P1-2 comment the
 
 Loop measures (items assigned, follow-ups sent, reviews completed) are leading indicators: they show the loops are running. The outcome measure shows whether the system is achieving its purpose. Keep one outcome measure above the loop measures and report them together, so activity cannot be mistaken for results.
 
-The book's warning is direct: “Be especially careful not to confuse effort with result or you will end up with a system that is producing effort, not result.”
+The book: “Be especially careful not to confuse effort with result or you will end up with a system that is producing effort, not result.”
 
 ## Four ways measures go wrong
 
-Each is a system trap from Chapter 5; see `system-traps.md`.
+The first three are system traps from Chapter 5 (see `system-traps.md`); the fourth is a Chapter 7 guideline.
 
 | Symptom | Trap | Guard |
 |---|---|---|
@@ -77,12 +77,12 @@ Each is a system trap from Chapter 5; see `system-traps.md`.
 
 ## A compact measures table
 
-Use this shape in a deliverable. One row per target stock, then the outcome.
+Use this shape in a deliverable: outcome first, then one row per target stock. The rows below are the worked example's; set your own thresholds.
 
 | Measure | Kind | Target | Owner | Cadence | If off target |
 |---|---|---|---|---|---|
+| Priority actions completed in the month | Outcome | 80% | Manager | Monthly | Report, escalate backlog, adjust the loops |
 | Unassigned priority alerts older than 7 days | Target stock | 0 | Engineer on triage | Weekly | Assign or escalate the ownership gap |
 | Priority actions older than 30 days without update | Target stock | 0 | Agent follows up, engineer reviews | Monthly | Follow up, reopen premature closures |
-| Priority actions completed in the month | Outcome | 80% | Manager | Monthly | Report, escalate backlog, adjust the loops |
 
-The worked example in `worked-example-ai-governance-stack.md` shows this table in use.
+Section 7 of `worked-example-ai-governance-stack.md` shows a shorter form of this table.

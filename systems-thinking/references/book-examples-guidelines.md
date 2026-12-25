@@ -1,12 +1,12 @@
 # Book examples: guidelines for living in a world of systems
 
-Examples from Chapter 7 of *Thinking in Systems* for each of its fifteen guidelines. Each entry gives the example, a faithful paraphrase, one verbatim quotation, where it is in `thinking-in-systems/`, and its type. Business, economic and organisational examples come first in each list. Quotations are exact; paraphrases are not the book's words.
+Examples from Chapter 7 of *Thinking in Systems* for each of its fifteen guidelines. Each entry gives the example, a faithful paraphrase, one verbatim quotation, where it is in `thinking-in-systems/`, and its type. Business, economic and organisational examples are marked ● in `book-examples.md`. Quotations are exact; paraphrases are not the book's words.
 
 ## Contents
 
-- [General](#general)
+- [The fifteen guidelines](#the-fifteen-guidelines)
 
-## General
+## The fifteen guidelines
 
 - **Get the Beat of the System: New Hampshire growth and taxes:** Before disturbing a system, watch how it behaves and find or make a time graph of actual data. Town officials were positive that growth lowers taxes, but the data showed no discernible relationship; starting from history also discourages defining a problem by the lack of a favourite solution, such as not having enough salesmen.
   - *Quote:* "if you plot growth rates against tax rates, you find a scatter as random as the stars in a New Hampshire winter sky"

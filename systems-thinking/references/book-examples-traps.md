@@ -1,10 +1,10 @@
 # Book examples: system traps
 
-Examples from Chapter 5 of *Thinking in Systems* for each of the eight traps. The traps themselves are set out in `system-traps.md`. Each entry gives the example, a faithful paraphrase, one verbatim quotation, where it is in `thinking-in-systems/`, and its type. Business, economic and organisational examples come first in each list. Quotations are exact; paraphrases are not the book's words.
+Examples from Chapter 5 of *Thinking in Systems* for each of the eight traps. The traps themselves are set out in `system-traps.md`. Each entry gives the example, a faithful paraphrase, one verbatim quotation, where it is in `thinking-in-systems/`, and its type. Business, economic and organisational examples are marked ● in `book-examples.md`. Quotations are exact; paraphrases are not the book's words.
 
 ## Contents
 
-- [General](#general)
+- [Traps in general](#traps-in-general)
 - [Policy Resistance](#policy-resistance)
 - [Tragedy of the Commons](#tragedy-of-the-commons)
 - [Drift to Low Performance](#drift-to-low-performance)
@@ -14,7 +14,7 @@ Examples from Chapter 5 of *Thinking in Systems* for each of the eight traps. Th
 - [Rule Beating](#rule-beating)
 - [Seeking the Wrong Goal](#seeking-the-wrong-goal)
 
-## General
+## Traps in general
 
 - **Why they are called traps: the standard responses do not work:** The destruction caused by archetypal structures is often blamed on particular actors or events although it is a consequence of system structure. Traps are escaped by recognising them in advance or by altering the structure: reformulating goals, or weakening, strengthening, altering or adding feedback loops.
   - *Quote:* "Blaming, disciplining, firing, twisting policy levers harder, hoping for a more favorable sequence of driving events, tinkering at the margins—these standard responses will not fix structural problems."
@@ -41,7 +41,7 @@ Examples from Chapter 5 of *Thinking in Systems* for each of the eight traps. Th
 - **Mutual-coercion arrangements: parking meters, broadcast permits, pay-as-you-go garbage:** Everyday regulation limits the freedom to abuse a commons while preserving the freedom to use it: traffic lights give turns at an intersection, meters charge for parking space, permits allocate broadcast frequencies, and households are charged for the garbage they generate.
   - *Quote:* "And garbage fees directly restore the missing feedback, letting each household feel the economic impact of its own use of the commons."
   - *Source:* `05-system-traps-and-opportunities.md` › The Tragedy of the Commons. *Type:* public-policy
-- **Hardin's common pasture:** Each herdsman receives the whole benefit of adding an animal and bears only a fraction of the cost of overgrazing, so each keeps adding until the pasture erodes and all are ruined. The tragedy arises from missing or long-delayed feedback from the resource to its users; the book's three ways out are to educate and exhort, to privatize, or to regulate.
+- **Hardin's common pasture:** Each herdsman receives the whole benefit of adding an animal and bears only a fraction of the cost of overgrazing, so each keeps adding until the pasture erodes and all are ruined. The tragedy arises from missing or long-delayed feedback from the resource to its users; the book's three ways out are to educate and exhort, to privatise, or to regulate.
   - *Quote:* "The individual herdsman has no reason, no incentive, no strong feedback, to let the possibility of overgrazing stop him from adding another cow to the common pasture."
   - *Source:* `05-system-traps-and-opportunities.md` › The Tragedy of the Commons. *Type:* ecological
 ## Drift to Low Performance
