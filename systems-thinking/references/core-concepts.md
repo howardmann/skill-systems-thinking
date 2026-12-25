@@ -1,14 +1,42 @@
 # Core concepts
 
-The working vocabulary from *Thinking in Systems*. Each term has the book's definition, what it means in practice, an example from the book, and a diagram where the structure is easier to see than to describe. Text in curly quotes is verbatim from the glossary or "Summary of Systems Principles" in `thinking-in-systems/08-appendix.md`; cite the appendix for these quotations, because the chapter call-outs word some of them differently. *Source* lines name the chapter section in `thinking-in-systems/` where the idea is discussed; open that section before quoting from it. Examples are paraphrased from the book. Where the book draws the concept, its own figure is shown, followed by the same system drawn with this skill's six elements: stock, stock with a target, flow, decision point, pipe and signal (see `diagram-elements.md`). The book writes goals and discrepancies as loose labels and marks loops B or R; here the target sits on the stock, a diamond shows who or what acts on it, dotted arrows carry what is read and solid arrows carry what is done, and ↻ marks a loop that feeds itself. The diagrams under Hierarchy, Events, Limiting factor and Bounded rationality are plain sketches of an idea, not stock-and-flow diagrams.
+The working vocabulary from *Thinking in Systems*. Each term has the book's definition, what it means in practice, an example from the book, and a diagram where the structure is easier to see than to describe. Text in curly quotes is verbatim from the glossary or "Summary of Systems Principles" in `thinking-in-systems/08-appendix.md`; cite the appendix for these quotations, because the chapter call-outs word some of them differently. *Source* lines name the chapter section in `thinking-in-systems/` where the idea is discussed; open that section before quoting from it. Examples are paraphrased from the book. Where the book draws the concept, its own figure is shown, followed by the same system drawn with this skill's six elements, which are set out under "Reading the diagrams" below. The diagrams under Hierarchy, Events, Limiting factor and Bounded rationality are plain sketches of an idea, not stock-and-flow diagrams.
 
 ## Contents
 
+- [Reading the diagrams](#reading-the-diagrams): the six elements and what each means
 - [The building blocks](#the-building-blocks): system, stock, flow, dynamic equilibrium
 - [Feedback](#feedback): feedback loop, balancing loop, goal and discrepancy, reinforcing loop, shifting dominance, delay
 - [Why systems hold together](#why-systems-hold-together): resilience, self-organization, hierarchy
 - [Why systems surprise us](#why-systems-surprise-us): events and structure, nonlinearity, boundaries, limiting factors, bounded rationality
 - [Principles to keep in view](#principles-to-keep-in-view)
+
+## Reading the diagrams
+
+Every diagram in this guide is drawn with the same six elements.
+
+![The six elements](images/diagram-elements.png)
+
+| Element | Drawn as | What it means | How to label it |
+|---|---|---|---|
+| **Stock** | Rectangle | Something that builds up and can be counted | A noun and a quantity: "Open actions" |
+| **Stock with a target** | Rectangle with a heavy border and a band at the bottom | A stock someone has committed to hold at a level | The stock's name, then "◎ target 0 · weekly" in the band |
+| **Flow** | Ellipse | A rate that fills or drains a stock | A verb or event: "New alerts", "Resolve actions" |
+| **Decision point** | Diamond | Who or what checks a stock against its target and acts. Information goes in, work comes out | Who, and how often: "CSE triage" |
+| **Pipe** | Solid arrow | Work moves along it, or is done: between stocks and flows, and out of a decision point as the action it takes | Unlabelled between stocks and flows; out of a decision point, the action: "assigns an owner" |
+| **Signal** | Dotted arrow | Information: what a decision point reads, or an outside influence on a flow | What is read, when it is not obvious: "linked alerts still in fault" |
+
+Dotted is information. Solid is work. A decision point takes information in and puts work out.
+
+Three more marks appear:
+
+- A small dashed circle is a source or sink outside the boundary of the diagram.
+- A plain label with no shape is something outside the system that influences a flow, such as customer demand.
+- ↻ on a signal marks a loop that feeds itself, and ⏱ marks a delay.
+
+A feedback loop has no symbol of its own. It is the circuit you can trace: out of a stock along a signal, into a decision point, out along a pipe as the action taken, into a flow, and back into the stock. The book marks its loops B for balancing and R for reinforcing. Here a balancing loop is one with a decision point holding a stock to a target, and a reinforcing loop is a signal marked ↻.
+
+`diagram-elements.md` has the Mermaid for each element and a full example.
 
 ## The building blocks
 
