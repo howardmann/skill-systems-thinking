@@ -1,10 +1,11 @@
 # Core concepts
 
-The working vocabulary from *Thinking in Systems*. Each term has the book's definition, what it means in practice, an example from the book, and a diagram where the structure is easier to see than to describe. Text in curly quotes is verbatim from the glossary or "Summary of Systems Principles" in `references/thinking-in-systems/08-appendix.md`; cite the appendix for these quotations, because the chapter call-outs word some of them differently. The exceptions are the two under Goal, target and the gap, which come from `01-the-basics.md` › Stabilizing Loops—Balancing Feedback. *Source* lines name the chapter section in `references/thinking-in-systems/` where the idea is discussed; open that section before quoting from it. Examples are paraphrased from the book, except one under Reinforcing loop that is marked as coming from outside it. Where the book draws the concept, its own figure is shown, followed by the same system drawn with this skill's six elements, which are set out under "Reading the diagrams" below. The diagrams under Hierarchy, Events, Limiting factor and Bounded rationality are plain sketches of an idea, not stock-and-flow diagrams.
+The working vocabulary from *Thinking in Systems*. Each term has the book's definition, what it means in practice, an example from the book, and a diagram where the structure is easier to see than to describe. Text in curly quotes is verbatim from the glossary or "Summary of Systems Principles" in `references/thinking-in-systems/08-appendix.md`; cite the appendix for these quotations, because the chapter call-outs word some of them differently. The exceptions are the two under Goal, target and the gap, which come from `01-the-basics.md` › Stabilizing Loops—Balancing Feedback. *Source* lines name the chapter section in `references/thinking-in-systems/` where the idea is discussed; open that section before quoting from it. Examples are paraphrased from the book, except the leading example, the AI Governance Stack, and one under Reinforcing loop that is marked as coming from outside it. Where the book draws the concept, its own figure is shown, followed by the same system drawn with this skill's six elements, which are set out under "Reading the diagrams" below. The diagrams under Hierarchy, Events, Limiting factor and Bounded rationality are plain sketches of an idea, not stock-and-flow diagrams.
 
 ## Contents
 
 - [Reading the diagrams](#reading-the-diagrams): the six elements and what each means
+- [The leading example: the AI Governance Stack](#the-leading-example-the-ai-governance-stack): one system introduced whole, which each section below returns to
 - [The building blocks](#the-building-blocks): system, stock, flow, dynamic equilibrium
 - [Feedback](#feedback): feedback loop, balancing loop, goal, target and the gap, reinforcing loop, shifting dominance, delay
 - [Why systems hold together](#why-systems-hold-together): resilience, self-organization, hierarchy
@@ -37,9 +38,33 @@ Other marks:
 
 A feedback loop has no symbol of its own. It is the circuit you can trace: out of a stock along a signal that carries the gap to its target, into a decision point, out along a pipe as the action taken, into a flow, and back into the stock. The book marks its loops B for balancing and R for reinforcing. Here a balancing loop is a Δ gap signal that runs into a decision point, where someone holds a stock to a target, or straight into a flow, where a physical effect does the pulling. A reinforcing loop is a signal marked ↻.
 
-`diagram-elements.md` has the Mermaid for each element and a full example.
+`diagram-elements.md` has the Mermaid for each element and how to draw each kind of loop.
+
+## The leading example: the AI Governance Stack
+
+One system runs through this guide: the AI Governance Stack, an operating model for getting priority building faults resolved. Faults were being detected faster than they were being resolved, so unresolved risk piled up, and the old model of monthly meetings and ad hoc escalation had no loop strong enough to pull it back. The stack was designed as a system: name the stocks, put a target on the part of each that has waited too long, and give every target someone who sees the gap and acts.
+
+![AI Governance Stack](references/images/ai-governance-stack.png)
+
+Read it in three passes:
+
+- **The work runs along the top.** New alerts arrive and wait as unassigned alerts. Giving one an owner turns it into an open action, and resolving it moves it to resolved actions. These are the stocks and flows.
+- **The shaded boxes are where the system is held to account.** Each is the part of a stock that has waited too long: alerts unassigned for more than 7 days, actions with no update for 30 days, and actions handed to the customer success (CS) team for more than 2 days. Each carries a target of zero and says how often it is read. P1-2 on the diagram means priority 1 and 2 faults.
+- **The diamonds are who acts.** Each reads the gap from its shaded box along a dotted signal and does work along a solid pipe: a customer success engineer (CSE) assigns an owner, the AI Agent follows up, the CSE resolves or reassigns. A fourth diamond, the AI Agent's review, reads open and resolved actions and reassigns the ones that need help to the CS team.
+
+Above the loops sits one outcome: 80% of priority actions completed each month.
+
+Each section below opens by returning to this system and looking at one part of it more closely. `references/worked-example-ai-governance-stack.md` has the full treatment, with its boundary, its measures and the four levels that run it.
 
 ## The building blocks
+
+### In the governance stack: the building blocks
+
+- **The system.** Its elements are alerts, actions, site teams, contractors, CSEs and the AI Agent. Its interconnections are assignment, follow-up, review and escalation. Its purpose is priority faults resolved, measured as 80% completed each month. Its designers described it as a new system, not another workflow.
+- **The stocks.** Unassigned alerts, open actions and resolved actions. The first two together are the unresolved risk the system exists to shrink.
+- **The flows.** New alerts fill the first stock. Assigning an owner moves an alert into open actions, and resolving it moves it out. Ageing moves items into the shaded boxes.
+- **Inflow and outflow.** The inflow is faults occurring in buildings, which whoever runs the stack cannot turn down. So the design works on the outflow: it speeds resolution and makes the stock visible at every level.
+- **Equilibrium.** Before the stack, detection ran ahead of resolution, so the stock rose. It stops rising only when the outflow matches the inflow.
 
 ### System
 
@@ -141,6 +166,28 @@ The level stops at whatever it had reached when the two flows became equal. Noth
 - *Source:* `01-the-basics.md` › Bathtubs 101, Figures 5 to 7; `08-appendix.md` › System Definitions: A Glossary
 
 ## Feedback
+
+### In the governance stack: feedback
+
+Apply the test for a closed loop, set out under Feedback loop below, to the first shaded box:
+
+1. **Stock:** priority alerts unassigned and in fault for more than 7 days.
+2. **Target and gap:** the target is zero, so the gap is the count.
+3. **Decision point:** CSE triage, every week.
+4. **Flow:** assigning an owner, which is the New actions flow that drains unassigned alerts.
+
+All four are present, so the loop is closed. The stack has three loops of this kind:
+
+| Stock with a target | Target, and how often it is read | Decision point | What it does, and the flow that changes |
+|---|---|---|---|
+| Priority alerts unassigned for more than 7 days | 0, weekly | CSE triage | Assigns an owner: New actions |
+| Priority actions with no update for 30 days | 0, monthly | AI Agent and CSE | Follows up: Resolve actions |
+| Actions with the CS team for more than 2 days | 0, weekly | CSE | Resolves the action, or reassigns it back to open actions |
+
+- **Target and gap.** Every target is zero, so each gap is a number anyone can read off the queue.
+- **A decision point with no target.** The AI Agent's review holds nothing to a level. It reads resolved actions whose linked alerts are still in fault, and open or resolved actions that need support, and sends them to the CS team. It catches what the three loops would miss, such as an action closed while the fault is still there.
+- **Delay.** The weekly and monthly cadences are the loops' delays, and the 7, 30 and 2 day limits decide when an item counts as late. The AI Agent's review shortens the time between something going wrong and someone seeing it.
+- **Balancing and reinforcing.** Every loop in the diagram is balancing: each holds a stock to a target. None feeds itself.
 
 ### Feedback loop
 
@@ -420,6 +467,11 @@ The oscillation comes from the structure, not from her judgement, and the delay 
 
 ## Why systems hold together
 
+### In the governance stack: what holds it together
+
+- **Hierarchy.** Four levels each run a loop at their own pace. The detection platform works in real time, the AI Agent reviews on a schedule, CSEs triage and escalate daily and weekly, and a manager reports and governs monthly. Site teams and contractors own the resolution itself.
+- **Resilience.** The AI Agent's review exists to catch failures of the other loops. The rollout also includes a step called Stabilise: return to a portfolio after its first push and check that the gains have held, because a loop left unattended drifts.
+
 ### Resilience
 
 “The ability of a system to recover from perturbation; the ability to restore or repair or bounce back after a change due to an outside force.”
@@ -475,6 +527,13 @@ Suboptimization in the book is the team member who cares more for personal glory
 - *Source:* `03-why-systems-work-so-well.md` › Hierarchy; Interlude: Why the Universe Is Organized into Hierarchies—a Fable
 
 ## Why systems surprise us
+
+### In the governance stack: where it can surprise
+
+- **Events and structure.** A stuck ticket is an event. The structure behind it was an ageing stock that nobody was assigned to read. The fix was structural: targets and decision points, in place of chasing individual tickets.
+- **Boundaries.** Inside the boundary are visibility of unresolved risk, alert quality, assurance, escalation and governance. Outside it are contractor schedules, purchase approvals, parts lead times and a facility manager's willingness to engage. The stack cannot resolve a fault. It can make sure someone owns it.
+- **Limiting factors.** At the old volume the limit was manual review of every priority item, by six engineers overseeing 340 sites. The AI Agent removes that limit by handling volume and leaving judgement to people. The next limit is likely to sit outside the boundary.
+- **Bounded rationality.** Each person acts on what they can see. An assignee can close an action while the fault is still present, so the review reads the alert data and reopens it. Making the unresolved stock visible at every level changes what each person is able to act on.
 
 ### Events, behaviour, structure
 

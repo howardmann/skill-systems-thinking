@@ -1,6 +1,6 @@
 # Drawing with the elements
 
-The six elements (stock, stock with a target, flow, decision point, pipe, signal) and the other marks are defined in `core-concepts.md` under "Reading the diagrams". This file is about using them: how each kind of loop is drawn, how the gap is labelled, the Mermaid for each element, and what makes a diagram worth showing.
+The six elements (stock, stock with a target, flow, decision point, pipe, signal) and the other marks are defined in `core-concepts.md` under "Reading the diagrams". This file is about using them: how each kind of loop is drawn, how the gap is labelled, the Mermaid for each element, and what makes a diagram worth showing. The AI Governance Stack, introduced in `core-concepts.md`, is the fullest example of all of it in one diagram.
 
 A diagram is never required. Use one when it helps someone see where a problem accumulates, what moves it and who is meant to act, or when one is asked for. The same elements also work as a way to describe a system in words.
 
@@ -32,12 +32,6 @@ The signal leaving a stock with a target is labelled **Δ gap**. It carries one 
 - A stock can have a second gap, against a level nobody chose, as a heated room has against the outdoor temperature. Write it as a plain label where the two signals meet and run one signal on to the flow it drives. The thermostat diagram in `core-concepts.md` shows both gaps on one stock.
 
 A decision point shown the level without the target, or the target without the level, has nothing to act on. That is a common way for a loop to exist on paper and do nothing, and it is worth drawing when you find it.
-
-## A full example
-
-![AI Governance Stack](references/images/ai-governance-stack.png)
-
-Three stocks carry targets, and each sends its gap to a decision point that names who acts. A fourth decision point reads two stocks that have no target. `references/worked-example-ai-governance-stack.md` walks through it.
 
 ## In Mermaid
 

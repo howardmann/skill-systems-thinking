@@ -44,7 +44,7 @@ Let the need set the form. A conversational question deserves a conversational a
 
 ## What to read
 
-**Read first, once per conversation:** `core-concepts.md` and `diagram-elements.md`, which sit beside this file and come to about 13,000 tokens. The first holds the vocabulary, the test for a real feedback loop and fifteen principles to check an analysis against. The second covers drawing and describing a system with the six elements. Everything else assumes them.
+**Read first, once per conversation:** `core-concepts.md` and `diagram-elements.md`, which sit beside this file and come to about 15,000 tokens. The first holds the vocabulary, a leading example that runs through it (the AI Governance Stack), the test for a real feedback loop and fifteen principles to check an analysis against. The second covers drawing and describing a system with the six elements. Everything else assumes them.
 
 **Open only when needed:** the files in `references/`. Together they are about 145,000 tokens, most of it the book, so read the part that answers the question and no more.
 
