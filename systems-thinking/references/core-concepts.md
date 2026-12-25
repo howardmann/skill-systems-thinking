@@ -1,6 +1,6 @@
 # Core concepts
 
-The working vocabulary from *Thinking in Systems*. Each term has the book's definition, what it means in practice, an example from the book, and a diagram where the structure is easier to see than to describe. Text in curly quotes is verbatim from the glossary or "Summary of Systems Principles" in `thinking-in-systems/08-appendix.md`; cite the appendix for these quotations, because the chapter call-outs word some of them differently. *Source* lines name the chapter section in `thinking-in-systems/` where the idea is discussed; open that section before quoting from it. Examples are paraphrased from the book. The stock-and-flow diagrams use the notation in `diagramming.md`: rectangle for a stock, pill for a flow, solid arrow for work moving, dashed arrow for feedback, B for balancing, R for reinforcing. The diagrams under Hierarchy, Events, Limiting factor and Bounded rationality are plain sketches of an idea, not stock-and-flow diagrams.
+The working vocabulary from *Thinking in Systems*. Each term has the book's definition, what it means in practice, an example from the book, and a diagram where the structure is easier to see than to describe. Text in curly quotes is verbatim from the glossary or "Summary of Systems Principles" in `thinking-in-systems/08-appendix.md`; cite the appendix for these quotations, because the chapter call-outs word some of them differently. *Source* lines name the chapter section in `thinking-in-systems/` where the idea is discussed; open that section before quoting from it. Examples are paraphrased from the book. Where the book draws the concept, its own figure is shown, followed by the same structure in Mermaid: a rectangle for a stock, a rounded shape for a flow, thick arrows for the pipe that carries material, a cloud for a source or sink, plain labels for variables, dotted arrows for information links, and B or R on the link that closes a balancing or reinforcing loop. The book draws an information link as a thin arrow that leaves its source from a small circle. Mermaid cannot draw that, so the dotted arrow stands for it. The diagrams under Hierarchy, Events, Limiting factor and Bounded rationality are plain sketches of an idea, not stock-and-flow diagrams.
 
 ## Contents
 
@@ -40,11 +40,17 @@ A stock is what you could count if time stopped: inventory, backlog, cash, headc
 
 **Example: inventories in a supply chain.** Stock held by distributors, wholesalers and retailers lets factories run steadily while demand jumps about, and lets customers be served while production varies. Each inventory absorbs the mismatch between what arrives and what leaves.
 
+![Book, Figure 1](thinking-in-systems/figures/fig-01.png)
+
+*Book, Figure 1: how to read a stock-and-flow diagram. Boxes are stocks, pipes with faucets are flows, clouds are sources and sinks left out of the picture.*
+
+The supply chain in the same notation:
+
 ```mermaid
 flowchart LR
-  make([Production]) --> dist[Distributor inventory]
-  dist --> ship([Shipments]) --> shop[Retail inventory]
-  shop --> sales([Sales])
+  src((☁)) ==> make([production]) ==> dist[distributor inventory]:::stock ==> ship([shipments]) ==> shop[retail inventory]:::stock ==> sales([sales]) ==> sink((☁))
+  classDef stock stroke-width:2px;
+  classDef aux fill:none,stroke:none;
 ```
 
 - “Stocks act as delays or buffers or shock absorbers in systems.”
@@ -62,9 +68,16 @@ Flows are rates: arrivals, completions, hires, departures, spend. People watch i
 
 ```mermaid
 flowchart LR
-  hire([Hiring]) --> staff[Workforce]
-  staff --> leave([Quitting and firing])
+  src((☁)) ==> hire([hiring]) ==> staff[workforce]:::stock ==> leave([quitting and firing]) ==> sink((☁))
+  classDef stock stroke-width:2px;
+  classDef aux fill:none,stroke:none;
 ```
+
+A stock can have several of each. The book's reservoir:
+
+![Book, Figure 3](thinking-in-systems/figures/fig-03.png)
+
+*Book, Figure 3: a reservoir with two inflows and two outflows.*
 
 - *Ask:* What fills this stock and what drains it? Which of those can we actually influence?
 - *Source:* `01-the-basics.md` › Bathtubs 101
@@ -84,6 +97,10 @@ A steady backlog is not an idle one. Work may be pouring through it. A level tha
 
 The level stops at whatever it had reached when the two flows became equal. Nothing about the tub is at rest.
 
+![Book, Figure 7](thinking-in-systems/figures/fig-07.png)
+
+*Book, Figure 7: the flows (top) and the water in the tub (bottom).*
+
 - *Source:* `01-the-basics.md` › Bathtubs 101, Figures 5 to 7; `08-appendix.md` › System Definitions: A Glossary
 
 ## Feedback
@@ -102,11 +119,18 @@ If any of the three is missing, the loop is open and the stock is unmanaged.
 
 **Example: a checking account.** As the cash in the account falls, you decide to work more hours, which raises the money coming in. When the balance is comfortable you ease off. You could act on spending instead. Either way the level of the stock, read by you, changes one of its own flows.
 
+![Book, Figure 8](thinking-in-systems/figures/fig-08.png)
+
+*Book, Figure 8: how the book draws feedback. The thin curved arrow is an information link: it leaves the stock from a small circle and points at the flow it adjusts.*
+
+The checking account in the same notation:
+
 ```mermaid
 flowchart LR
-  earn([Earnings]) --> cash[Cash in account]
-  cash --> spend([Spending])
+  src((☁)) ==> earn([earnings]) ==> cash[cash in account]:::stock ==> spend([spending]) ==> sink((☁))
   cash -. "B: balance low, work more hours" .-> earn
+  classDef stock stroke-width:2px;
+  classDef aux fill:none,stroke:none;
 ```
 
 - Feedback cannot fix the past: “The information delivered by a feedback loop—even nonphysical feedback—can affect only future behavior; it can’t deliver a signal fast enough to correct behavior that drove the current feedback.”
@@ -121,12 +145,21 @@ A balancing loop pulls a stock toward a goal: a thermostat, a reorder point, an 
 
 **Example: the thermostat.** The furnace loop pulls the room toward the setting. A second balancing loop, heat leaking outside, pulls it toward the outdoor temperature. With the thermostat set at 18°C the room levels off slightly below 18°C, because the leak keeps draining heat while the furnace is still responding.
 
+![Book, Figure 15](thinking-in-systems/figures/fig-15.png)
+
+*Book, Figure 15: room temperature regulated by a thermostat and furnace. Each B marks a balancing loop.*
+
 ```mermaid
 flowchart LR
-  heat([Heat from furnace]) --> room[Room temperature]
-  room --> leak([Heat leaking outside])
-  room -. "B: below the setting, furnace on" .-> heat
-  room -. "B: warmer than outdoors, more leaks" .-> leak
+  s((☁)) ==> furnace([heat from furnace]) ==> room[room temperature]:::stock ==> leak([heat to outside]) ==> k((☁))
+  setting(thermostat setting):::aux -.-> gap1(discrepancy between desired and actual room temperatures):::aux
+  room -.-> gap1
+  gap1 -. B .-> furnace
+  room -.-> gap2(discrepancy between inside and outside temperatures):::aux
+  outside(outside temperature):::aux -.-> gap2
+  gap2 -. B .-> leak
+  classDef stock stroke-width:2px;
+  classDef aux fill:none,stroke:none;
 ```
 
 - The goal has to allow for everything else acting on the stock: “A stock-maintaining balancing feedback loop must have its goal set appropriately to compensate for draining or inflowing processes that affect that stock. Otherwise, the feedback process will fall short of or exceed the target for the stock.”
@@ -146,7 +179,24 @@ Every balancing loop holds a desired level. The difference between desired and a
 | Grow the workforce to a new headcount | People keep leaving during the hiring | Headcount falls short |
 | Pay off a credit card | New charges and interest accrue while you pay | The debt does not come down as planned |
 
-- *Source:* `02-a-brief-visit-to-the-systems-zoo.md` › A Stock with Two Competing Balancing Loops—a Thermostat
+The book's first balancing loop shows the goal and the discrepancy as named parts of the loop:
+
+![Book, Figure 9](thinking-in-systems/figures/fig-09.png)
+
+*Book, Figure 9: the energy level of a coffee drinker. The desired level and the actual level meet in the discrepancy, which drives the correction.*
+
+```mermaid
+flowchart LR
+  stored[stored energy in body]:::stock ==> mob([metabolic mobilization of energy]) ==> avail[energy available for work]:::stock ==> spend([energy expenditure]) ==> k((☁))
+  avail -.-> disc(discrepancy):::aux
+  desired(desired energy level):::aux -.-> disc
+  disc -.-> coffee(coffee intake):::aux
+  coffee -. B .-> mob
+  classDef stock stroke-width:2px;
+  classDef aux fill:none,stroke:none;
+```
+
+- *Source:* `01-the-basics.md` › Stabilizing Loops—Balancing Feedback, Figure 9; `02-a-brief-visit-to-the-systems-zoo.md` › A Stock with Two Competing Balancing Loops—a Thermostat
 
 ### Reinforcing loop (R)
 
@@ -156,10 +206,18 @@ More leads to more: interest on savings, capital that produces output that is re
 
 **Example: reinvestment in capital.** The more machines and factories there are, the more output they produce, and the more output there is, the more can be invested in new machines and factories. The book calls this the central engine of growth in an economy.
 
+![Book, Figure 14](thinking-in-systems/figures/fig-14.png)
+
+*Book, Figure 14: reinvestment in capital. R marks the reinforcing loop.*
+
 ```mermaid
 flowchart LR
-  inv([Investment]) --> cap[Capital]
-  cap -. "R: more capital, more output to reinvest" .-> inv
+  s((☁)) ==> inv([investment]) ==> capital[capital]:::stock
+  capital -.-> output(output):::aux
+  output -. R .-> inv
+  frac(fraction of output invested):::aux -.-> inv
+  classDef stock stroke-width:2px;
+  classDef aux fill:none,stroke:none;
 ```
 
 A reinforcing loop grows by a percentage, so it doubles on a schedule. The book's shortcut: doubling time is about 70 divided by the growth rate in percent. $100 at 7% doubles in 10 years; at 5% it takes 14.
@@ -176,12 +234,21 @@ Growth that levels off, or a stable system that suddenly runs away, is usually o
 
 **Example: capital stock.** Investment of output is a reinforcing loop; depreciation is a balancing loop on the same stock. Capital grows while investment outruns depreciation, holds steady when they match, and declines when wear-out wins. Which loop dominates depends on the share of output reinvested and how long the capital lasts.
 
+![Book, Figure 27](thinking-in-systems/figures/fig-27.png)
+
+*Book, Figure 27: a reinforcing loop of investment and a balancing loop of depreciation on one stock.*
+
 ```mermaid
 flowchart LR
-  inv([Investment]) --> cap[Capital stock]
-  cap --> dep([Depreciation])
-  cap -. "R: more capital, more output to reinvest" .-> inv
-  cap -. "B: more capital, more wears out" .-> dep
+  s((☁)) ==> inv([investment]) ==> capital[capital stock]:::stock ==> dep([depreciation]) ==> k((☁))
+  capital -.-> output(annual output):::aux
+  opc(output per unit capital):::aux -.-> output
+  output -. R .-> inv
+  frac(investment fraction):::aux -.-> inv
+  capital -. B .-> dep
+  life(capital lifetime):::aux -.-> dep
+  classDef stock stroke-width:2px;
+  classDef aux fill:none,stroke:none;
 ```
 
 The thermostat shows the same shift over a day: on a very cold night the leak overwhelms the furnace and the room cools with the heating full on; as the outside warms the furnace loop takes over again.
@@ -196,11 +263,27 @@ Delays sit in perceiving a change, deciding to respond, and the response taking 
 
 **Example: the car dealership.** A dealer keeps enough cars on the lot to cover ten days of sales and orders from the factory to close any gap. Her loop has three delays: she averages recent sales before trusting a change, she corrects only part of a shortfall with each order, and the factory takes days to deliver.
 
+![Book, Figure 31](thinking-in-systems/figures/fig-31.png)
+
+*Book, Figure 31: the dealership with its perception, response and delivery delays.*
+
 ```mermaid
 flowchart LR
-  del([Deliveries]) --> lot[Cars on the lot]
-  lot --> sales([Sales])
-  lot -. "B: perceive sales (delay), order to close the gap (delay), factory delivers (delay)" .-> del
+  s((☁)) ==> deliveries([deliveries]) ==> inv[inventory of cars on the lot]:::stock ==> sales([sales]) ==> k((☁))
+  inv -. B .-> sales
+  demand(customer demand):::aux -.-> sales
+  sales -.-> perceived(perceived sales):::aux
+  pdelay(perception delay):::aux -.-> perceived
+  perceived -.-> desired(desired inventory):::aux
+  desired -.-> disc(discrepancy):::aux
+  inv -.-> disc
+  disc -.-> orders(orders to factory):::aux
+  perceived -.-> orders
+  rdelay(response delay):::aux -.-> orders
+  orders -. B .-> deliveries
+  ddelay(delivery delay):::aux -.-> deliveries
+  classDef stock stroke-width:2px;
+  classDef aux fill:none,stroke:none;
 ```
 
 When sales rise by 10 percent and stay there:
@@ -211,6 +294,10 @@ When sales rise by 10 percent and stay there:
 | Reacts faster by trusting sales changes sooner | Much the same, if anything slightly worse |
 | Reacts faster by correcting shortfalls more quickly | Swings get much worse |
 | Reacts more gently, spreading the correction out | Swings damp and the lot settles at its new level |
+
+![Book, Figure 32](thinking-in-systems/figures/fig-32.png)
+
+*Book, Figure 32: inventory after a 10 percent rise in sales, with the delays in place.*
 
 The oscillation comes from the structure, not from her judgement, and the delay she cannot change (the factory's) matters most. The book's comment on the third row is that she found a strong lever and pulled it the wrong way.
 
@@ -240,8 +327,14 @@ The capacity of people and teams to invent new ways of working. It needs freedom
 
 **Example: from coal and steam to the assembly plant.** The book's picture of a society self-organizing is a handful of ideas elaborated over time into assembly plants, cities and a worldwide communications network. Its picture of the opposite is the organisation that treats workers as mechanical parts of a production process, and economic policy that favours established enterprises over upstarts.
 
+The book's image for complex structure growing from a simple rule is the Koch snowflake: add a smaller triangle to the middle of every side, and repeat.
+
+![Book, Figure 46](thinking-in-systems/figures/fig-46.png)
+
+*Book, Figure 46: a Koch snowflake.*
+
 - *Ask:* Where can people here change how the work is done, and what stops them?
-- *Source:* `03-why-systems-work-so-well.md` › Self-Organization
+- *Source:* `03-why-systems-work-so-well.md` › Self-Organization, Figure 46
 
 ### Hierarchy and suboptimization
 
@@ -312,13 +405,20 @@ The clouds in a diagram mark where you chose to stop looking. Draw the boundary 
 
 ```mermaid
 flowchart LR
-  c1((☁)) --> del([Deliveries]) --> lot[Dealer inventory] --> sales([Sales]) --> c2((☁))
+  c1((☁)) ==> del([deliveries]) ==> lot[inventory of cars on the lot]:::stock ==> sales([sales]) ==> c2((☁))
+  classDef stock stroke-width:2px;
+  classDef aux fill:none,stroke:none;
 ```
+
+![Book, Figure 47](thinking-in-systems/figures/fig-47.png)
+
+*Book, Figure 47: some of the stocks behind the clouds.*
 
 ```mermaid
 flowchart LR
-  raw[Raw materials] --> prod([Production]) --> lot[Inventory]
-  lot --> sales([Sales]) --> home[Consumers' stocks] --> out([Depreciation or discard])
+  s((☁)) ==> proc([raw materials processing]) ==> raw[raw materials]:::stock ==> prod([production]) ==> inv[inventory]:::stock ==> sales([sales]) ==> home[consumers' home stocks]:::stock ==> discard([depreciation or discard]) ==> k((☁))
+  classDef stock stroke-width:2px;
+  classDef aux fill:none,stroke:none;
 ```
 
 Whether the wider chain matters depends on the question. The book warns against both errors: a boundary too narrow (highways built to relieve traffic that attract housing along their length) and one too wide (diagrams that connect everything to everything).

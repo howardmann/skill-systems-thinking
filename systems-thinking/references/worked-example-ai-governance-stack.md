@@ -47,21 +47,21 @@ The same structure in Mermaid, using the notation in `diagramming.md`:
 
 ```mermaid
 flowchart LR
-  na([New alerts]) --> ua[Unassigned alerts]
-  ua --> nact([New actions]) --> oa[Open actions]
-  oa --> ra([Resolve actions]) --> res[Resolved actions]
+  na([New alerts]) ==> ua[Unassigned alerts]
+  ua ==> nact([New actions]) ==> oa[Open actions]
+  oa ==> ra([Resolve actions]) ==> res[Resolved actions]
 
-  ua --> a7(["Aging P1-2 alerts > 7d"]) --> s7["Unassigned P1-2 alerts > 7d"]:::target
+  ua ==> a7(["Aging P1-2 alerts > 7d"]) ==> s7["Unassigned P1-2 alerts > 7d"]:::target
   s7 -. "B1: CSE assigns" .-> nact
 
-  oa --> a30(["Aging stale P1-2 actions > 30d"]) --> s30["Open P1-2 actions > 30d,<br/>no update > 30d"]:::target
+  oa ==> a30(["Aging stale P1-2 actions > 30d"]) ==> s30["Open P1-2 actions > 30d,<br/>no update > 30d"]:::target
   s30 -. "B2: Hannah follows up" .-> oa
   oa -. "Hannah resolves" .-> res
 
   ua -. "Hannah QA" .-> fq([Flag QA])
   oa -. "Hannah QA" .-> fq
   res -. "Hannah QA" .-> fq
-  fq --> qa[QA actions]:::target
+  fq ==> qa[QA actions]:::target
   qa -. "B3: CSE resolves" .-> res
 
   t7["Weekly target 0<br/>CSE owns"]:::annotation --- s7

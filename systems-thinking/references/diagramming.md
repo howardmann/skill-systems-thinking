@@ -18,7 +18,7 @@ Two additions are often useful:
 - **Target stocks** are filled (pink) and annotated with the target, the owner and the review cadence. These are the stocks someone has promised to keep near a number.
 - **Loop tags** `B` (balancing) or `R` (reinforcing) go on the dashed arrow that closes the loop.
 
-The book draws the same structures with boxes, pipes with faucets, clouds and thin curved arrows (Chapter 1, Figures 1 and 8). A cloud is a source or sink deliberately left outside the boundary; show one only when the reader needs reminding that the chain continues.
+The book draws the same structures with boxes, pipes with faucets, clouds, and thin curved arrows that leave their source from a small circle (Chapter 1, Figures 1 and 8). Mermaid cannot draw that circle, so the dashed arrow stands for the book's information link. A cloud is a source or sink deliberately left outside the boundary; show one only when the reader needs reminding that the chain continues.
 
 ## A Mermaid starting point
 
@@ -26,9 +26,9 @@ Mermaid renders in GitHub, most Markdown viewers and many chat interfaces. This 
 
 ```mermaid
 flowchart LR
-  arrive([Work arrives]) --> backlog[Open work]
-  backlog --> finish([Complete work]) --> done[Completed work]
-  backlog --> age([Ages past limit]) --> stale[Open work older than limit]:::target
+  arrive([Work arrives]) ==> backlog[Open work]
+  backlog ==> finish([Complete work]) ==> done[Completed work]
+  backlog ==> age([Ages past limit]) ==> stale[Open work older than limit]:::target
   stale -. "B: owner follows up" .-> finish
   note["Target: 0 older than limit<br/>Owner: team lead · weekly"]:::annotation
   stale --- note
@@ -36,9 +36,9 @@ flowchart LR
   classDef annotation fill:none,stroke:none,color:#c0392b;
 ```
 
-- `[text]` is a stock, `([text])` a flow, `-->` a causal link, `-. "label" .->` feedback.
+- `[text]` is a stock, `([text])` a flow, `==>` the pipe that carries work between them, `-. "label" .->` feedback.
 - `:::target` marks a stock with a target. Attaching its annotation with `---` keeps the two together.
-- `((☁))` shows a source or sink outside the boundary.
+- `((☁))` shows a source or sink outside the boundary, and `(text)` with no border is a variable such as a goal or a rate.
 - A chain of more than about four stocks gets too wide to read left to right; `flowchart TB` handles it better.
 
 Where Mermaid will not render, the same structure reads well as a short list: the stocks, the flows, then each loop on a line as `stock → who sees it → what they do → flow it changes`.
@@ -73,4 +73,4 @@ Where Mermaid will not render, the same structure reads well as a short list: th
 | Reinforcing and balancing loop on one stock | Chapter 2, Figures 21 and 27 | Growth with a limit |
 | Loops with perception, response and delivery delays | Chapter 2, Figures 29 and 31 | Ordering, staffing, any decision made on old data |
 
-Each is in `thinking-in-systems/` as the original image with a Mermaid redraw beneath it. The redraws follow the book (`==>` for material flows, `(name)` for variables; see that folder's `README.md`). Convert to the notation above when reusing one.
+Each is in `thinking-in-systems/` as the original image with a Mermaid redraw beneath it. The redraws use the same notation, with plain labels for the variables the book names (goals, discrepancies, rates).

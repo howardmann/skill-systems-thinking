@@ -29,14 +29,18 @@ Front matter (title pages, publisher details, dedication, contents, notes from t
 
 ## Diagram notation used in the Mermaid redraws
 
-| Mermaid | Meaning | In the book's drawing |
+The redraws follow the book's conventions as closely as Mermaid allows.
+
+| In the book's drawing | Meaning | Mermaid |
 |---|---|---|
-| `[name]` rectangle | Stock | Box |
-| `([name])` rounded pill | Flow | Pipe with a faucet |
-| `(name)` plain label | Variable, goal or parameter that informs a flow | Unboxed label |
-| `((☁))` | Source or sink outside the system boundary | Cloud |
-| `==>` thick arrow | Material moving into or out of a stock | Pipe |
-| `-.->` dotted arrow | Information link; `B` marks a balancing loop, `R` a reinforcing loop | Thin curved arrow |
+| Box | Stock | `[name]` rectangle |
+| Pipe with a faucet | Flow | Thick arrows `==>` through a `([name])` pill that names the flow |
+| Cloud | Source or sink outside the system boundary | `((☁))` |
+| Unboxed label | Variable, goal or parameter that informs a flow | `(name)` plain label |
+| Thin curved arrow that starts from a small circle | Information link | Dotted arrow `-.->` |
+| B or R inside a loop | Balancing or reinforcing loop | `B` or `R` on the link that closes the loop |
+
+Mermaid cannot draw the small circle where an information link leaves its source, so a dotted arrow stands for the link. The original image above each redraw shows the book's exact drawing.
 
 ## Figure index
 
