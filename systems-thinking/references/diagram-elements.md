@@ -19,7 +19,7 @@ A diagram is never required. Use one when it helps someone see where a problem a
 
 Dotted is information. Solid is work. A decision point takes information in and puts work out, and the information it acts on is the gap between a stock and its target.
 
-A source or sink outside the boundary is a small dashed circle. A plain label with no shape is something that feeds a signal from outside, such as customer demand.
+A source or sink outside the boundary is a small dashed circle. A plain label with no shape is something that feeds a signal from outside, such as customer demand, or a gap against an outside level.
 
 The words are the book's. It describes flows of information as “signals that go to decision points or action points within a system”, and says of its own diagrams: “It emphasizes that action or change always proceeds through adjusting flows.” (`thinking-in-systems/01-the-basics.md` › Look Beyond the Players to the Rules of the Game; Figure 8.)
 
@@ -33,6 +33,7 @@ So the signal leaving a stock with a target is labelled **Δ gap**. It carries o
 - Put the numbers on it when they are known: "Δ gap: 14 over target".
 - With a target of zero the gap is the count.
 - A signal out of a stock with no target carries a reading, and is labelled with what is read.
+- A stock can have a second gap, against a level nobody chose. A heated room is held to the thermostat setting and is also drawn toward the outdoor temperature. Write that gap as a plain label where the two signals meet, the stock's and the outside level's, and run one signal on from it to the flow it drives: "Δ gap: room against outside". The thermostat diagram in `core-concepts.md` shows both gaps on one stock.
 
 The size of the gap sets the size of the response: “Usually the greater the discrepancy between the goal and the actual situation, the more emphatic the action will be.” (`thinking-in-systems/05-system-traps-and-opportunities.md` › Policy Resistance—Fixes that Fail.) A decision point that is shown the level without the target, or the target without the level, has nothing to act on. That is a common way for a loop to exist on paper and do nothing.
 
@@ -48,7 +49,7 @@ Four cases cover most loops:
 
 - **A loop that holds a stock to a target** has a Δ gap signal and a decision point. This is nearly every loop in an operating system, and it is what the book calls a balancing loop.
 - **A loop that feeds itself** has no target and nobody deciding, so it has no decision point. Draw one signal from the stock back to its own flow and mark it ↻ with a few words. This is the book's reinforcing loop.
-- **A physical effect** such as heat leaking from a warm room is a signal from the stock to the flow, with a few words on it. No one decides, so there is no diamond.
+- **A physical effect** such as heat leaking from a warm room is a signal from the stock to the flow, with a few words on it. No one decides, so there is no diamond. When the effect depends on a difference, the signal still carries a gap and says so.
 - **Several inputs** are several signals arriving at one decision point.
 
 The letters B and R are not used. A reader can see the difference: a diamond means something is being held to a target, and ↻ means something is feeding itself.
@@ -92,6 +93,7 @@ flowchart LR
 | Signal | `-. "Δ gap" .->` out of a stock with a target; otherwise `-.->` or `-. "what is read" .->` |
 | Outside the boundary | `((☁)):::outside` |
 | Plain label | `(name):::plain` |
+| Gap against an outside level | `("Δ gap: stock against outside level"):::plain`, with a signal in from each and one out to the flow |
 
 A loop that feeds itself:
 

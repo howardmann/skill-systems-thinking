@@ -31,8 +31,8 @@ Dotted is information. Solid is work. A decision point takes information in and 
 Four more marks appear:
 
 - A small dashed circle is a source or sink outside the boundary of the diagram.
-- A plain label with no shape is something outside the system that influences a flow, such as customer demand.
-- Δ gap on a signal marks the discrepancy between a stock and its target, which is what a decision point acts on.
+- A plain label with no shape is something outside the system that influences a flow, such as customer demand. It is also used for a gap against an outside level, where the two signals being compared meet.
+- Δ gap marks a discrepancy: usually between a stock and its target, which is what a decision point acts on, and sometimes between a stock and an outside level, as with a room and the weather.
 - ↻ on a signal marks a loop that feeds itself, and ⏱ marks a delay.
 
 A feedback loop has no symbol of its own. It is the circuit you can trace: out of a stock along a signal that carries the gap to its target, into a decision point, out along a pipe as the action taken, into a flow, and back into the stock. The book marks its loops B for balancing and R for reinforcing. Here a balancing loop is a Δ gap signal into a decision point that holds a stock to a target, and a reinforcing loop is a signal marked ↻.
@@ -193,7 +193,7 @@ A balancing loop pulls a stock toward a goal: a thermostat, a reorder point, an 
 
 *Book, Figure 15: room temperature regulated by a thermostat and furnace. Each B marks a balancing loop.*
 
-With this skill's elements:
+With this skill's elements. The room has two gaps. The gap against the setting goes to the thermostat, which acts on it. The gap against the outside temperature drives the leak directly, with nobody deciding:
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"primaryColor": "#ffffff", "primaryBorderColor": "#1b1f2a", "primaryTextColor": "#1b1f2a", "lineColor": "#1b1f2a", "edgeLabelBackground": "#ffffff", "clusterBkg": "#ffffff", "clusterBorder": "#9aa0a6"}, "flowchart": {"curve": "linear"}}}%%
@@ -203,8 +203,9 @@ flowchart LR
     s((☁)):::outside ==> furnace([heat from furnace]) ==> room["room temperature<br/><b>◎ target: thermostat setting</b>"]:::target ==> leak([heat to outside]) ==> k((☁)):::outside
     room -. "Δ gap: room against setting" .-> t{"Thermostat"}
     t == "furnace on or off" ==> furnace
-    room -. "the warmer than outside, the faster it leaks" .-> leak
-    outside(outside temperature):::plain -.-> leak
+    room -.-> gapout("Δ gap: room against outside"):::plain
+    outside(outside temperature):::plain -.-> gapout
+    gapout -. "bigger gap, faster leak" .-> leak
   end
   style canvas fill:#ffffff,stroke:none
   classDef target fill:#f6d5d5,stroke:#1b1f2a,stroke-width:4px;
